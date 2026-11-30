@@ -1,0 +1,17 @@
+# Cocos Creator 3.8 generated & cache directories
+/library/
+/temp/
+/local/
+/build/
+/native/
+
+# Node dependencies (including extension node_modules)
+node_modules/
+**/node_modules/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

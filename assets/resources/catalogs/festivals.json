@@ -1,0 +1,72 @@
+{
+  "$schema_version": "3.5.0",
+  "festivals": [
+    {
+      "id": "fest_spring",
+      "name": "春节·赤炎年兽来袭",
+      "solarTerms": [
+        "lichun"
+      ],
+      "bossKind": "boss_fest_nian",
+      "bossName": "赤炎年兽",
+      "dropSeedId": "fest_spring_plum_seed",
+      "dropDecorId": "furn_chili_string",
+      "rewardGold": 220,
+      "description": "立春迎岁刷新！击败赤炎年兽必掉【迎春爆竹红梅种子】与【辣椒门串】DIY装扮。"
+    },
+    {
+      "id": "fest_lantern",
+      "name": "元宵·百面走马灯妖",
+      "solarTerms": [
+        "yushui"
+      ],
+      "bossKind": "boss_fest_lantern",
+      "bossName": "百面走马灯妖",
+      "dropSeedId": "fest_lantern_fruit_seed",
+      "dropDecorId": "furn_corn_lamp",
+      "rewardGold": 220,
+      "description": "雨水元宵夜刷新！击败必掉【元宵灯笼果种子】与【玉米暖光灯】DIY装扮。"
+    },
+    {
+      "id": "fest_dragonboat",
+      "name": "端午·江底青鳞蛟",
+      "solarTerms": [
+        "mangzhong",
+        "xiazhi"
+      ],
+      "bossKind": "boss_fest_dragonboat",
+      "bossName": "江底青鳞蛟",
+      "dropSeedId": "fest_dragon_calamus_seed",
+      "dropDecorId": "furn_pumpkin_lantern",
+      "rewardGold": 240,
+      "description": "芒种端午刷新！击败必掉【端午驱邪香蒲种子】与【南瓜雕花门灯】DIY装扮。"
+    },
+    {
+      "id": "fest_midautumn",
+      "name": "中秋·广寒玉兔机甲",
+      "solarTerms": [
+        "qiufen"
+      ],
+      "bossKind": "boss_fest_moon_rabbit",
+      "bossName": "广寒玉兔机甲",
+      "dropSeedId": "fest_midautumn_osmanthus_seed",
+      "dropDecorId": "furn_pumpkin_lantern",
+      "rewardGold": 260,
+      "description": "秋分月圆刷新！击败必掉【中秋广寒丹桂种子】与【金曦时光沙漏】。"
+    },
+    {
+      "id": "fest_christmas",
+      "name": "圣诞·雪橇麋鹿魔王",
+      "solarTerms": [
+        "dongzhi",
+        "dahan"
+      ],
+      "bossKind": "boss_fest_christmas_deer",
+      "bossName": "雪橇麋鹿魔王",
+      "dropSeedId": "fest_christmas_pine_seed",
+      "dropDecorId": "furn_christmas_pine",
+      "rewardGold": 300,
+      "description": "冬至岁末刷新！击败必掉年度终极绝品【圣诞灵松种子】与【圣诞灵松树】永久地标装扮！"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema_version": "3.0.0",
+  "provider": "mock",
+  "mockDelayMs": 1200,
+  "preloadRetries": 3,
+  "placements": [
+    {
+      "id": "ad_dungeon_revive",
+      "name": "地牢原地复活",
+      "enabled": true,
+      "dailyLimit": 0,
+      "runLimit": 1,
+      "adUnitId": "taptap_revive_placeholder",
+      "rewardDesc": "原地满血满盾复活 + 2 秒无敌 + 清屏冲击波"
+    },
+    {
+      "id": "ad_farm_accelerate",
+      "name": "农田紧急催熟",
+      "enabled": true,
+      "dailyLimit": 3,
+      "runLimit": 0,
+      "adUnitId": "taptap_farm_accel_placeholder",
+      "rewardDesc": "单块田立推 1 天，或单株凡/灵品瞬间成熟（打破单日施肥限制）"
+    },
+    {
+      "id": "ad_qi_emergency",
+      "name": "灵脉枯竭急救",
+      "enabled": true,
+      "dailyLimit": 1,
+      "runLimit": 0,
+      "adUnitId": "taptap_qi_emergency_placeholder",
+      "rewardDesc": "立即补充 +30 主岛灵气并解除当日枯竭预警"
+    },
+    {
+      "id": "ad_battle_double",
+      "name": "战后收益翻倍",
+      "enabled": true,
+      "dailyLimit": 3,
+      "runLimit": 0,
+      "adUnitId": "taptap_battle_double_placeholder",
+      "rewardDesc": "本场结算金币、玄铁与基础种子翻倍"
+    },
+    {
+      "id": "ad_merchant_refresh",
+      "name": "云游商人刷新",
+      "enabled": true,
+      "dailyLimit": 2,
+      "runLimit": 0,
+      "adUnitId": "taptap_merchant_refresh_placeholder",
+      "rewardDesc": "免费刷新游商货架，或塔防战前临时借用 1 株试用灵植"
+    }
+  ]
+}

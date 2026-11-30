@@ -1,0 +1,5537 @@
+{
+  "$schema_version": "3.3.0",
+  "protectionDays": 5,
+  "totalStages": 100,
+  "stages": [
+    {
+      "id": "def_stage_1",
+      "stageNumber": 1,
+      "name": "第1关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.85,
+      "speedMult": 0.92,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 59,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_2",
+      "stageNumber": 2,
+      "name": "第2关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.88,
+      "speedMult": 0.93,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 63,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_3",
+      "stageNumber": 3,
+      "name": "第3关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.91,
+      "speedMult": 0.93,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 67,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_4",
+      "stageNumber": 4,
+      "name": "第4关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.95,
+      "speedMult": 0.94,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 71,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_5",
+      "stageNumber": 5,
+      "name": "第5关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.98,
+      "speedMult": 0.94,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 75,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_6",
+      "stageNumber": 6,
+      "name": "第6关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 1.01,
+      "speedMult": 0.95,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 79,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_7",
+      "stageNumber": 7,
+      "name": "第7关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 1.04,
+      "speedMult": 0.95,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 83,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_8",
+      "stageNumber": 8,
+      "name": "第8关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 1.07,
+      "speedMult": 0.96,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 87,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_9",
+      "stageNumber": 9,
+      "name": "第9关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 1.11,
+      "speedMult": 0.96,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 91,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_10",
+      "stageNumber": 10,
+      "name": "第10关 · 三路简地",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路简地",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 4,
+      "hpMult": 1.39,
+      "speedMult": 0.97,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          5,
+          2
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 175,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "新手三路平地，仅有偷菜竹精与重甲石傀，4 槽轻松上手。"
+    },
+    {
+      "id": "def_stage_11",
+      "stageNumber": 11,
+      "name": "第11关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.17,
+      "speedMult": 0.98,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 99,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_12",
+      "stageNumber": 12,
+      "name": "第12关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.2,
+      "speedMult": 0.98,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 103,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_13",
+      "stageNumber": 13,
+      "name": "第13关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.23,
+      "speedMult": 0.99,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 107,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_14",
+      "stageNumber": 14,
+      "name": "第14关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.27,
+      "speedMult": 0.99,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 111,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_15",
+      "stageNumber": 15,
+      "name": "第15关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.3,
+      "speedMult": 1.0,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 115,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_16",
+      "stageNumber": 16,
+      "name": "第16关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.33,
+      "speedMult": 1.0,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 119,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_17",
+      "stageNumber": 17,
+      "name": "第17关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.36,
+      "speedMult": 1.01,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 123,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_18",
+      "stageNumber": 18,
+      "name": "第18关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.39,
+      "speedMult": 1.01,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 127,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_19",
+      "stageNumber": 19,
+      "name": "第19关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.43,
+      "speedMult": 1.02,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 131,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_20",
+      "stageNumber": 20,
+      "name": "第20关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 5,
+      "hpMult": 1.71,
+      "speedMult": 1.02,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 215,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_21",
+      "stageNumber": 21,
+      "name": "第21关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.49,
+      "speedMult": 1.03,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 139,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_22",
+      "stageNumber": 22,
+      "name": "第22关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.52,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 143,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_23",
+      "stageNumber": 23,
+      "name": "第23关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.55,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 147,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_24",
+      "stageNumber": 24,
+      "name": "第24关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.59,
+      "speedMult": 1.05,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 151,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_25",
+      "stageNumber": 25,
+      "name": "第25关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 1.62,
+      "speedMult": 1.05,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 155,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "全开五路并激活灵脉攻速格，跃墙狸妖与飞行墨灵开始出没。"
+    },
+    {
+      "id": "def_stage_26",
+      "stageNumber": 26,
+      "name": "第26关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.65,
+      "speedMult": 1.06,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 159,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_27",
+      "stageNumber": 27,
+      "name": "第27关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.68,
+      "speedMult": 1.06,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 163,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_28",
+      "stageNumber": 28,
+      "name": "第28关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.71,
+      "speedMult": 1.07,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 167,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_29",
+      "stageNumber": 29,
+      "name": "第29关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.75,
+      "speedMult": 1.07,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 171,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_30",
+      "stageNumber": 30,
+      "name": "第30关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 6,
+      "hpMult": 2.03,
+      "speedMult": 1.08,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 255,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_31",
+      "stageNumber": 31,
+      "name": "第31关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.81,
+      "speedMult": 1.08,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 179,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_32",
+      "stageNumber": 32,
+      "name": "第32关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.84,
+      "speedMult": 1.09,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 183,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_33",
+      "stageNumber": 33,
+      "name": "第33关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.87,
+      "speedMult": 1.1,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 187,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_34",
+      "stageNumber": 34,
+      "name": "第34关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.91,
+      "speedMult": 1.1,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 191,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_35",
+      "stageNumber": 35,
+      "name": "第35关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.94,
+      "speedMult": 1.11,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 195,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_36",
+      "stageNumber": 36,
+      "name": "第36关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.97,
+      "speedMult": 1.11,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 199,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_37",
+      "stageNumber": 37,
+      "name": "第37关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 2.0,
+      "speedMult": 1.12,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 203,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_38",
+      "stageNumber": 38,
+      "name": "第38关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 2.03,
+      "speedMult": 1.12,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 207,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_39",
+      "stageNumber": 39,
+      "name": "第39关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 2.07,
+      "speedMult": 1.13,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 211,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_40",
+      "stageNumber": 40,
+      "name": "第40关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 6,
+      "hpMult": 2.35,
+      "speedMult": 1.13,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 295,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_41",
+      "stageNumber": 41,
+      "name": "第41关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 2.13,
+      "speedMult": 1.14,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 219,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_42",
+      "stageNumber": 42,
+      "name": "第42关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 2.16,
+      "speedMult": 1.15,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 223,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_43",
+      "stageNumber": 43,
+      "name": "第43关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 2.19,
+      "speedMult": 1.15,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 227,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_44",
+      "stageNumber": 44,
+      "name": "第44关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 2.23,
+      "speedMult": 1.16,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 231,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_45",
+      "stageNumber": 45,
+      "name": "第45关 · 碧玉水路",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧玉水路",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 2.26,
+      "speedMult": 1.16,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 235,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "中路化为碧玉灵渠，须先铺聚水荷再叠种陆植，钻地土拨妖登场。"
+    },
+    {
+      "id": "def_stage_46",
+      "stageNumber": 46,
+      "name": "第46关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.29,
+      "speedMult": 1.17,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 239,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_47",
+      "stageNumber": 47,
+      "name": "第47关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.32,
+      "speedMult": 1.17,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 243,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_48",
+      "stageNumber": 48,
+      "name": "第48关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.35,
+      "speedMult": 1.18,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 247,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_49",
+      "stageNumber": 49,
+      "name": "第49关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.39,
+      "speedMult": 1.18,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 251,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_50",
+      "stageNumber": 50,
+      "name": "第50关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 6,
+      "hpMult": 2.67,
+      "speedMult": 1.19,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 335,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_gold_hourglass",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_51",
+      "stageNumber": 51,
+      "name": "第51关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.45,
+      "speedMult": 1.2,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 259,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_52",
+      "stageNumber": 52,
+      "name": "第52关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.48,
+      "speedMult": 1.2,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 263,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_53",
+      "stageNumber": 53,
+      "name": "第53关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.51,
+      "speedMult": 1.21,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 267,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_54",
+      "stageNumber": 54,
+      "name": "第54关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.55,
+      "speedMult": 1.21,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 271,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_55",
+      "stageNumber": 55,
+      "name": "第55关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.58,
+      "speedMult": 1.22,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 275,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_56",
+      "stageNumber": 56,
+      "name": "第56关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.61,
+      "speedMult": 1.22,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 279,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_57",
+      "stageNumber": 57,
+      "name": "第57关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.64,
+      "speedMult": 1.23,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 283,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_58",
+      "stageNumber": 58,
+      "name": "第58关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.67,
+      "speedMult": 1.23,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 287,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_59",
+      "stageNumber": 59,
+      "name": "第59关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.71,
+      "speedMult": 1.24,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 291,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_60",
+      "stageNumber": 60,
+      "name": "第60关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 6,
+      "hpMult": 2.99,
+      "speedMult": 1.24,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 375,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_61",
+      "stageNumber": 61,
+      "name": "第61关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.77,
+      "speedMult": 1.25,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 299,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_62",
+      "stageNumber": 62,
+      "name": "第62关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.8,
+      "speedMult": 1.26,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 303,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_63",
+      "stageNumber": 63,
+      "name": "第63关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.83,
+      "speedMult": 1.26,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 307,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_64",
+      "stageNumber": 64,
+      "name": "第64关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.87,
+      "speedMult": 1.27,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 311,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_65",
+      "stageNumber": 65,
+      "name": "第65关 · 迷雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·迷雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 2.9,
+      "speedMult": 1.27,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 315,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "多处焦岩阻挡直线弹道，须善用撑天竹高台越障与炎椒跨行催化。"
+    },
+    {
+      "id": "def_stage_66",
+      "stageNumber": 66,
+      "name": "第66关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 2.93,
+      "speedMult": 1.28,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 319,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_67",
+      "stageNumber": 67,
+      "name": "第67关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 2.96,
+      "speedMult": 1.28,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 323,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_68",
+      "stageNumber": 68,
+      "name": "第68关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 2.99,
+      "speedMult": 1.29,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 327,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_69",
+      "stageNumber": 69,
+      "name": "第69关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.03,
+      "speedMult": 1.29,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 331,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_70",
+      "stageNumber": 70,
+      "name": "第70关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.31,
+      "speedMult": 1.3,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 415,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_71",
+      "stageNumber": 71,
+      "name": "第71关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.09,
+      "speedMult": 1.3,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 339,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_72",
+      "stageNumber": 72,
+      "name": "第72关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.12,
+      "speedMult": 1.31,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 343,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_73",
+      "stageNumber": 73,
+      "name": "第73关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.15,
+      "speedMult": 1.32,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 347,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_74",
+      "stageNumber": 74,
+      "name": "第74关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.19,
+      "speedMult": 1.32,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 351,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_75",
+      "stageNumber": 75,
+      "name": "第75关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.22,
+      "speedMult": 1.33,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 355,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_76",
+      "stageNumber": 76,
+      "name": "第76关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.25,
+      "speedMult": 1.33,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 359,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_77",
+      "stageNumber": 77,
+      "name": "第77关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.28,
+      "speedMult": 1.34,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 363,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_78",
+      "stageNumber": 78,
+      "name": "第78关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.31,
+      "speedMult": 1.34,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 367,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_79",
+      "stageNumber": 79,
+      "name": "第79关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.35,
+      "speedMult": 1.35,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 371,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_80",
+      "stageNumber": 80,
+      "name": "第80关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.63,
+      "speedMult": 1.35,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 455,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_81",
+      "stageNumber": 81,
+      "name": "第81关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.41,
+      "speedMult": 1.36,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 379,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_82",
+      "stageNumber": 82,
+      "name": "第82关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.44,
+      "speedMult": 1.37,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 383,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_83",
+      "stageNumber": 83,
+      "name": "第83关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.47,
+      "speedMult": 1.37,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 387,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_84",
+      "stageNumber": 84,
+      "name": "第84关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.51,
+      "speedMult": 1.38,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 391,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_85",
+      "stageNumber": 85,
+      "name": "第85关 · 冰冻导电轨",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·冰冻导电轨",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 3.54,
+      "speedMult": 1.38,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "dualRift": false,
+      "rewardGold": 395,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "双路导电冰渠开启！水路铺聚水荷配引雷草触发超高感电链清场。"
+    },
+    {
+      "id": "def_stage_86",
+      "stageNumber": 86,
+      "name": "第86关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.57,
+      "speedMult": 1.39,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 399,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_87",
+      "stageNumber": 87,
+      "name": "第87关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.6,
+      "speedMult": 1.39,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 403,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_88",
+      "stageNumber": 88,
+      "name": "第88关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.63,
+      "speedMult": 1.4,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 407,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_89",
+      "stageNumber": 89,
+      "name": "第89关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.67,
+      "speedMult": 1.4,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 411,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_90",
+      "stageNumber": 90,
+      "name": "第90关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.95,
+      "speedMult": 1.41,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 495,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_91",
+      "stageNumber": 91,
+      "name": "第91关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.73,
+      "speedMult": 1.42,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 419,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_92",
+      "stageNumber": 92,
+      "name": "第92关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.76,
+      "speedMult": 1.42,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 423,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_93",
+      "stageNumber": 93,
+      "name": "第93关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.79,
+      "speedMult": 1.43,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 427,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_94",
+      "stageNumber": 94,
+      "name": "第94关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.83,
+      "speedMult": 1.43,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 431,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_95",
+      "stageNumber": 95,
+      "name": "第95关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.86,
+      "speedMult": 1.44,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 435,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_96",
+      "stageNumber": 96,
+      "name": "第96关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.89,
+      "speedMult": 1.44,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 439,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_97",
+      "stageNumber": 97,
+      "name": "第97关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.92,
+      "speedMult": 1.45,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 443,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_98",
+      "stageNumber": 98,
+      "name": "第98关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.95,
+      "speedMult": 1.45,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 447,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_99",
+      "stageNumber": 99,
+      "name": "第99关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 3.99,
+      "speedMult": 1.46,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 451,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    },
+    {
+      "id": "def_stage_100",
+      "stageNumber": 100,
+      "name": "第100关 · 双裂隙终局",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·双裂隙终局",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 4.27,
+      "speedMult": 1.46,
+      "monsterPreview": [
+        "golem",
+        "wall_jumper",
+        "fly_ink",
+        "burrower",
+        "boss"
+      ],
+      "waterRows": [
+        1,
+        3
+      ],
+      "rockCells": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "dualRift": true,
+      "rewardGold": 535,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_gold_hourglass",
+      "description": "双异界裂隙同时狂涌！全 8 槽满编迎战终局百关，守胜赢取珍稀催熟神器。"
+    }
+  ]
+}

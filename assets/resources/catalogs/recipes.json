@@ -1,0 +1,506 @@
+{
+  "$schema_version": "3.5.0",
+  "totalRecipes": 32,
+  "recipes": [
+    {
+      "id": "dish_corn_ribs",
+      "name": "玉米排骨汤",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "golden_corn",
+          "count": 1
+        }
+      ],
+      "qiGain": 6,
+      "buffDesc": "体力恢复+灵脉+6",
+      "description": "甜润暖胃的农家招牌汤。"
+    },
+    {
+      "id": "dish_radish_stew",
+      "name": "萝卜牛腩煲",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "winter_radish",
+          "count": 1
+        }
+      ],
+      "qiGain": 6,
+      "buffDesc": "寒宫防冻+灵脉+6",
+      "description": "冬日暖身硬菜，抵御寒玉冰宫减速。"
+    },
+    {
+      "id": "dish_spring_greens",
+      "name": "清炒青露菜",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "spring_greens",
+          "count": 1
+        }
+      ],
+      "qiGain": 6,
+      "buffDesc": "轻身灵脉+6",
+      "description": "鲜嫩脆爽的日常灵蔬小炒。"
+    },
+    {
+      "id": "dish_spicy_potato",
+      "name": "酸辣土豆丝",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "thunder_potato",
+          "count": 1
+        }
+      ],
+      "qiGain": 7,
+      "buffDesc": "移速+10% · 灵脉+7",
+      "description": "雷火薯切丝爆炒，开胃提速。"
+    },
+    {
+      "id": "dish_garlic_chive",
+      "name": "蒜蓉春韭",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "spring_chive",
+          "count": 1
+        },
+        {
+          "itemId": "purple_garlic",
+          "count": 1
+        }
+      ],
+      "qiGain": 7,
+      "buffDesc": "攻击+8% · 灵脉+7",
+      "description": "头茬春韭配紫皮灵蒜，香气扑鼻。"
+    },
+    {
+      "id": "dish_sweet_potato_porridge",
+      "name": "红薯甜粥",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "honey_sweet_potato",
+          "count": 1
+        }
+      ],
+      "qiGain": 6,
+      "buffDesc": "生命上限+1 · 灵脉+6",
+      "description": "蜜心红薯慢熬，温和滋补。"
+    },
+    {
+      "id": "dish_kungpao_peanut",
+      "name": "宫保花生鸡丁",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "peanut",
+          "count": 1
+        },
+        {
+          "itemId": "flame_pepper",
+          "count": 1
+        }
+      ],
+      "qiGain": 8,
+      "buffDesc": "暴击+8% · 灵脉+8",
+      "description": "香脆落花生与炎椒同炒，提振斗志。"
+    },
+    {
+      "id": "dish_yam_duck_soup",
+      "name": "山药老鸭汤",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "iron_yam",
+          "count": 1
+        }
+      ],
+      "qiGain": 8,
+      "buffDesc": "生命上限+2 · 灵脉+8",
+      "description": "铁棍山药滋补老汤，长线探险必备。"
+    },
+    {
+      "id": "dish_mapo_tofu",
+      "name": "麻婆豆腐",
+      "group": "eight_cuisines",
+      "ingredients": [
+        {
+          "itemId": "flame_pepper",
+          "count": 1
+        },
+        {
+          "itemId": "edamame",
+          "count": 1
+        }
+      ],
+      "qiGain": 9,
+      "buffDesc": "火伤+18% · 灵脉+9",
+      "description": "川菜名肴，麻辣鲜香点燃全武器火意。"
+    },
+    {
+      "id": "dish_osmanthus_lotus",
+      "name": "桂花糯米藕",
+      "group": "eight_cuisines",
+      "ingredients": [
+        {
+          "itemId": "jade_lotus_root",
+          "count": 1
+        },
+        {
+          "itemId": "golden_rice",
+          "count": 1
+        }
+      ],
+      "qiGain": 9,
+      "buffDesc": "灵力上限+30 · 灵脉+9",
+      "description": "江南名点，软糯清甜滋养灵力。"
+    },
+    {
+      "id": "dish_chestnut_chicken",
+      "name": "板栗烧鸡",
+      "group": "eight_cuisines",
+      "ingredients": [
+        {
+          "itemId": "qianxi_chestnut",
+          "count": 1
+        }
+      ],
+      "qiGain": 9,
+      "buffDesc": "全伤+12% · 灵脉+9",
+      "description": "迁西板栗焖鸡，浓郁咸甜。"
+    },
+    {
+      "id": "dish_buddha_jumps",
+      "name": "灵珍佛跳墙",
+      "group": "eight_cuisines",
+      "ingredients": [
+        {
+          "itemId": "winter_bamboo_shoot",
+          "count": 1
+        },
+        {
+          "itemId": "venom_mushroom",
+          "count": 1
+        }
+      ],
+      "qiGain": 12,
+      "buffDesc": "全属性+12% · 灵脉+12",
+      "description": "闽菜压轴大菜，开坛十里飘香。"
+    },
+    {
+      "id": "dish_dongpo_pork",
+      "name": "东坡肉",
+      "group": "eight_cuisines",
+      "ingredients": [
+        {
+          "itemId": "aged_ginger",
+          "count": 1
+        },
+        {
+          "itemId": "autumn_rice",
+          "count": 1
+        }
+      ],
+      "qiGain": 10,
+      "buffDesc": "护盾+2 · 灵脉+10",
+      "description": "浙菜经典，肥而不腻强健体魄。"
+    },
+    {
+      "id": "dish_drypot_mushroom",
+      "name": "干锅茶树菇",
+      "group": "eight_cuisines",
+      "ingredients": [
+        {
+          "itemId": "venom_mushroom",
+          "count": 1
+        },
+        {
+          "itemId": "flame_pepper",
+          "count": 1
+        }
+      ],
+      "qiGain": 10,
+      "buffDesc": "破甲+15% · 灵脉+10",
+      "description": "湘菜干锅风味，鲜辣过瘾。"
+    },
+    {
+      "id": "dish_sweet_sour_ribs",
+      "name": "糖醋灵果排骨",
+      "group": "eight_cuisines",
+      "ingredients": [
+        {
+          "itemId": "fuji_spirit_apple",
+          "count": 1
+        }
+      ],
+      "qiGain": 9,
+      "buffDesc": "攻速+12% · 灵脉+9",
+      "description": "鲁菜/沪菜融合，酸甜开胃。"
+    },
+    {
+      "id": "dish_wax_gourd_soup",
+      "name": "老火冬瓜汤",
+      "group": "eight_cuisines",
+      "ingredients": [
+        {
+          "itemId": "iron_wax_gourd",
+          "count": 1
+        }
+      ],
+      "qiGain": 10,
+      "buffDesc": "减伤+15% · 灵脉+10",
+      "description": "粤式老火靓汤，清热固盾。"
+    },
+    {
+      "id": "dish_peach_mandarin",
+      "name": "清蒸桃花鳜",
+      "group": "fish_feast",
+      "ingredients": [
+        {
+          "itemId": "peach_mandarin_fish",
+          "count": 1
+        }
+      ],
+      "qiGain": 11,
+      "buffDesc": "暴击+12% · 灵脉+11",
+      "description": "上游寒溪名鱼清蒸，鲜嫩绝伦。"
+    },
+    {
+      "id": "dish_perilla_eel",
+      "name": "紫苏爆炒河鳗",
+      "group": "fish_feast",
+      "ingredients": [
+        {
+          "itemId": "thunder_eel",
+          "count": 1
+        }
+      ],
+      "qiGain": 12,
+      "buffDesc": "雷伤+25% · 灵脉+12",
+      "description": "惊蛰雷鳗爆炒，大幅增幅雷系神兵。"
+    },
+    {
+      "id": "dish_crucian_tofu",
+      "name": "鲫鱼豆腐奶汤",
+      "group": "fish_feast",
+      "ingredients": [
+        {
+          "itemId": "lotus_crucian",
+          "count": 1
+        }
+      ],
+      "qiGain": 10,
+      "buffDesc": "每房回血+10 · 灵脉+10",
+      "description": "白露莲鲫熬成乳白鲜汤，续航神菜。"
+    },
+    {
+      "id": "dish_yangcheng_crab",
+      "name": "清蒸阳澄灵蟹",
+      "group": "fish_feast",
+      "ingredients": [
+        {
+          "itemId": "yangcheng_crab",
+          "count": 1
+        }
+      ],
+      "qiGain": 12,
+      "buffDesc": "护盾上限+3 · 灵脉+12",
+      "description": "霜降青壳大闸蟹，蟹黄满膏护体。"
+    },
+    {
+      "id": "dish_songjiang_bass",
+      "name": "松江莼菜鲈鱼脍",
+      "group": "fish_feast",
+      "ingredients": [
+        {
+          "itemId": "storm_bass",
+          "count": 1
+        }
+      ],
+      "qiGain": 12,
+      "buffDesc": "法器减耗蓝30% · 灵脉+12",
+      "description": "下游入海口灵鲈名脍，法器流核心续航。"
+    },
+    {
+      "id": "dish_spicy_crayfish",
+      "name": "十三香小龙虾",
+      "group": "fish_feast",
+      "ingredients": [
+        {
+          "itemId": "spicy_crayfish",
+          "count": 1
+        },
+        {
+          "itemId": "flame_pepper",
+          "count": 1
+        }
+      ],
+      "qiGain": 10,
+      "buffDesc": "攻速+20% · 灵脉+10",
+      "description": "夏夜宵夜之王，食后出招快如闪电。"
+    },
+    {
+      "id": "dish_chopped_chili_fish",
+      "name": "剁椒大鱼头",
+      "group": "fish_feast",
+      "ingredients": [
+        {
+          "itemId": "bighead_carp",
+          "count": 1
+        },
+        {
+          "itemId": "flame_pepper",
+          "count": 1
+        }
+      ],
+      "qiGain": 13,
+      "buffDesc": "全伤+22% · 灵脉+13",
+      "description": "秘境花鲢胖头鱼配剁椒，霸气全伤加成。"
+    },
+    {
+      "id": "dish_westlake_fish",
+      "name": "西湖糖醋鱼",
+      "group": "fish_feast",
+      "ingredients": [
+        {
+          "itemId": "taihu_whitefish",
+          "count": 1
+        }
+      ],
+      "qiGain": 12,
+      "buffDesc": "双倍渔获与宝箱率+15% · 灵脉+12",
+      "description": "江南传世鱼鲜名菜，吉运亨通。"
+    },
+    {
+      "id": "dish_spring_rolls",
+      "name": "立春春卷",
+      "group": "festival",
+      "ingredients": [
+        {
+          "itemId": "spring_greens",
+          "count": 1
+        },
+        {
+          "itemId": "spring_chive",
+          "count": 1
+        }
+      ],
+      "qiGain": 8,
+      "buffDesc": "移速+12% · 灵脉+8",
+      "description": "咬春习俗名点，迎春纳福。"
+    },
+    {
+      "id": "dish_lantern_tangyuan",
+      "name": "元宵灵汤圆",
+      "group": "festival",
+      "ingredients": [
+        {
+          "itemId": "fest_lantern_fruit",
+          "count": 1
+        }
+      ],
+      "qiGain": 14,
+      "buffDesc": "灵力回复翻倍 · 灵脉+14",
+      "description": "元宵灯笼果入馅，团圆暖心。"
+    },
+    {
+      "id": "dish_qingming_qingtuan",
+      "name": "清明青团",
+      "group": "festival",
+      "ingredients": [
+        {
+          "itemId": "qingming_mugwort",
+          "count": 1
+        }
+      ],
+      "qiGain": 10,
+      "buffDesc": "免疫墨瘴毒雾 · 灵脉+10",
+      "description": "清明艾草青团，专克墨瘴泽渊。"
+    },
+    {
+      "id": "dish_dragon_zongzi",
+      "name": "端午鲜肉粽",
+      "group": "festival",
+      "ingredients": [
+        {
+          "itemId": "golden_rice",
+          "count": 1
+        },
+        {
+          "itemId": "fest_dragon_calamus",
+          "count": 1
+        }
+      ],
+      "qiGain": 14,
+      "buffDesc": "驱邪全伤+20% · 灵脉+14",
+      "description": "端午香蒲裹金稻，驱邪避瘴。"
+    },
+    {
+      "id": "dish_midautumn_mooncake",
+      "name": "中秋广寒月饼",
+      "group": "festival",
+      "ingredients": [
+        {
+          "itemId": "fest_midautumn_osmanthus",
+          "count": 1
+        }
+      ],
+      "qiGain": 15,
+      "buffDesc": "全队暴击+18% · 灵脉+15",
+      "description": "广寒丹桂秘制月饼，月圆灵盛。"
+    },
+    {
+      "id": "dish_chongyang_cake",
+      "name": "重阳菊花糕",
+      "group": "festival",
+      "ingredients": [
+        {
+          "itemId": "fest_chongyang_chrysanthemum",
+          "count": 1
+        }
+      ],
+      "qiGain": 14,
+      "buffDesc": "护盾+3 · 灵脉+14",
+      "description": "九瓣金菊蒸糕，登高延寿护体。"
+    },
+    {
+      "id": "dish_solstice_dumplings",
+      "name": "冬至羊肉饺",
+      "group": "festival",
+      "ingredients": [
+        {
+          "itemId": "aged_ginger",
+          "count": 1
+        },
+        {
+          "itemId": "jade_cabbage",
+          "count": 1
+        }
+      ],
+      "qiGain": 10,
+      "buffDesc": "免疫霜冻打滑 · 灵脉+10",
+      "description": "冬至暖身水饺，寒玉冰宫通行证。"
+    },
+    {
+      "id": "dish_christmas_wine",
+      "name": "圣诞热红酒",
+      "group": "festival",
+      "ingredients": [
+        {
+          "itemId": "fest_christmas_pine",
+          "count": 1
+        },
+        {
+          "itemId": "kumquat",
+          "count": 1
+        }
+      ],
+      "qiGain": 18,
+      "buffDesc": "全伤+25% · 灵脉+18",
+      "description": "圣诞灵松与冬日金桔热煮，岁末终极狂欢。"
+    }
+  ]
+}

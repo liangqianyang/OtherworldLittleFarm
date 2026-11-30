@@ -1,0 +1,1978 @@
+{
+  "$schema_version": "3.2.0",
+  "calendar_rule": {
+    "yearDays": 48,
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "daysPerSeason": 12,
+    "daysPerSolarTerm": 2
+  },
+  "plants": [
+    {
+      "id": "spring_greens",
+      "name": "青露菜",
+      "category": "daily",
+      "rarity": "common",
+      "seasons": [
+        "spring",
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 1,
+      "waterNeed": true,
+      "seedCost": 6,
+      "sellPrice": 18,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "vegetable",
+        "stamina"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "清脆鲜嫩的初春灵蔬，生长迅速，是前期最稳妥的日常收入与灵膳基底。",
+      "tier": "common",
+      "qiYield": 4,
+      "multiHarvest": false,
+      "battleSlot": 1
+    },
+    {
+      "id": "golden_rice",
+      "name": "金穗灵稻",
+      "category": "daily",
+      "rarity": "common",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 10,
+      "sellPrice": 28,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "grain",
+        "stamina"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "稻穗泛着淡淡金光的日常主粮，常与河鱼同烹制作高阶灵膳。",
+      "tier": "common",
+      "qiYield": 5,
+      "multiHarvest": false
+    },
+    {
+      "id": "jade_melon",
+      "name": "翠玉瓜",
+      "category": "daily",
+      "rarity": "uncommon",
+      "seasons": [
+        "summer"
+      ],
+      "solarTerms": [],
+      "growDays": 4,
+      "waterNeed": true,
+      "seedCost": 16,
+      "sellPrice": 48,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "source": [
+        "npc_lubo",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "melon",
+        "cooling"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "瓜瓤如碧玉般清凉，除高价出货外，更是制作抗暑灵饮的核心原料。",
+      "tier": "spirit",
+      "qiYield": 8,
+      "multiHarvest": false
+    },
+    {
+      "id": "winter_radish",
+      "name": "雪玉萝卜",
+      "category": "daily",
+      "rarity": "common",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [],
+      "growDays": 1,
+      "waterNeed": true,
+      "seedCost": 12,
+      "sellPrice": 36,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "root",
+        "warming"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "霜雪越重越清甜的冬日灵根，炖汤可带来温和的御寒与回血效果。",
+      "tier": "common",
+      "qiYield": 4,
+      "multiHarvest": false,
+      "battleSlot": 1
+    },
+    {
+      "id": "thunder_potato",
+      "name": "雷火薯",
+      "category": "amphibious",
+      "rarity": "uncommon",
+      "seasons": [
+        "spring",
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 18,
+      "sellPrice": 42,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "source": [
+        "npc_xuanmo",
+        "dungeon_bamboo_ruin"
+      ],
+      "cookingTags": [
+        "spicy",
+        "root"
+      ],
+      "defense": {
+        "role": "mine",
+        "perennialRegrowSec": 15,
+        "damage": 65,
+        "aoeRadiusTiles": 1.6,
+        "knockback": 1.2,
+        "canStackOn": false,
+        "allowsStackAbove": false,
+        "synergies": [
+          {
+            "neighborId": "flame_pepper",
+            "effect": "burn_aoe",
+            "bonusMult": 1.3
+          }
+        ]
+      },
+      "dungeonUse": {
+        "type": "throwable_grenade",
+        "damage": 75,
+        "aoeRadiusTiles": 2.0,
+        "breaksCrackedWall": true,
+        "cooldownSec": 1.5,
+        "stackLimit": 5
+      },
+      "weaponEnchant": {
+        "element": "fire",
+        "effect": "explosive_hit",
+        "durationRuns": 1
+      },
+      "description": "俗称爆炎土豆。埋在防线受踏即爆且宿根自动再生；收获后装进背包就是能炸怪炸暗墙的土豆手雷。",
+      "tier": "spirit",
+      "qiYield": 10,
+      "multiHarvest": false,
+      "battleSlot": 2
+    },
+    {
+      "id": "cloud_bamboo_shoot",
+      "name": "穿云笋",
+      "category": "amphibious",
+      "rarity": "uncommon",
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "solarTerms": [],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 22,
+      "sellPrice": 52,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "source": [
+        "npc_xuanmo",
+        "dungeon_bamboo_ruin"
+      ],
+      "cookingTags": [
+        "bamboo",
+        "agility"
+      ],
+      "defense": {
+        "role": "archer",
+        "perennialRegrowSec": 0,
+        "damage": 18,
+        "attackIntervalSec": 1.1,
+        "rangeTiles": 4.5,
+        "canHitAir": false,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "elevatedBonus": {
+          "rangeMult": 1.35,
+          "canHitAir": true,
+          "immuneGroundMelee": true
+        },
+        "synergies": [
+          {
+            "neighborId": "flame_pepper",
+            "effect": "flaming_arrows",
+            "bonusMult": 1.25
+          },
+          {
+            "neighborId": "spirit_tea",
+            "effect": "haste_aura",
+            "attackSpeedMult": 1.25
+          }
+        ]
+      },
+      "dungeonUse": {
+        "type": "portable_turret",
+        "damage": 14,
+        "attackIntervalSec": 0.9,
+        "durationSec": 18,
+        "cooldownSec": 4.0,
+        "stackLimit": 3
+      },
+      "weaponEnchant": null,
+      "description": "自带锐利竹箭的灵笋。叠种在撑天竹高台上可进化为防空狙击塔；拔起成袖珍盆栽可带进地牢就地扎根吐弹。",
+      "tier": "spirit",
+      "qiYield": 10,
+      "multiHarvest": false,
+      "battleSlot": 2
+    },
+    {
+      "id": "frost_melon",
+      "name": "霜露瓜",
+      "category": "amphibious",
+      "rarity": "rare",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [
+        "shuangjiang",
+        "lidong",
+        "xiaoxue"
+      ],
+      "growDays": 5,
+      "waterNeed": true,
+      "seedCost": 35,
+      "sellPrice": 95,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "source": [
+        "npc_atang",
+        "dungeon_bamboo_ruin"
+      ],
+      "cookingTags": [
+        "melon",
+        "frost"
+      ],
+      "defense": {
+        "role": "slow_aura",
+        "perennialRegrowSec": 0,
+        "slowFactor": 0.45,
+        "aoeRadiusTiles": 2.4,
+        "canStackOn": false,
+        "allowsStackAbove": false,
+        "synergies": [
+          {
+            "neighborId": "water_lotus",
+            "effect": "freeze_pulse",
+            "bonusMult": 1.2
+          }
+        ]
+      },
+      "dungeonUse": {
+        "type": "throwable_frost_ring",
+        "freezeSec": 3.0,
+        "aoeRadiusTiles": 2.6,
+        "cooldownSec": 3.0,
+        "stackLimit": 4
+      },
+      "weaponEnchant": {
+        "element": "frost",
+        "effect": "slow_on_hit",
+        "durationRuns": 1
+      },
+      "description": "仅在霜降前后与寒冬出没的奇珍瓜果。防线可展开大范围寒霜减速，带进地牢捏碎即可冰封群怪。",
+      "tier": "rare",
+      "qiYield": 14,
+      "multiHarvest": false,
+      "battleSlot": 2
+    },
+    {
+      "id": "spirit_tea",
+      "name": "谷雨灵茶",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [
+        "guyu",
+        "lixia"
+      ],
+      "growDays": 4,
+      "waterNeed": true,
+      "seedCost": 40,
+      "sellPrice": 120,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "source": [
+        "npc_atang",
+        "solar_event_guyu"
+      ],
+      "cookingTags": [
+        "tea",
+        "mana"
+      ],
+      "defense": {
+        "role": "support_aura",
+        "perennialRegrowSec": 0,
+        "aoeRadiusTiles": 1.8,
+        "allyAttackSpeedMult": 1.25,
+        "canStackOn": false,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
+      "dungeonUse": {
+        "type": "instant_elixir",
+        "restoreMana": 60,
+        "clearBulletsRadiusTiles": 3.0,
+        "cooldownSec": 6.0,
+        "stackLimit": 3
+      },
+      "weaponEnchant": {
+        "element": "spirit",
+        "effect": "mana_cost_down_25pct",
+        "durationRuns": 1
+      },
+      "description": "谷雨节气限定灵茶，错过须待来年返场。防线可鼓舞四周灵植提速，进地牢轻啜一口可回灵力并震散身周弹幕。",
+      "tier": "rare",
+      "qiYield": 14,
+      "multiHarvest": true,
+      "battleSlot": 3
+    },
+    {
+      "id": "sky_bamboo",
+      "name": "撑天竹",
+      "category": "combo",
+      "rarity": "uncommon",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "solarTerms": [],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 15,
+      "sellPrice": 30,
+      "harvestCount": [
+        1,
+        1
+      ],
+      "source": [
+        "npc_xuanmo",
+        "npc_lubo"
+      ],
+      "cookingTags": [],
+      "defense": {
+        "role": "platform",
+        "perennialRegrowSec": 0,
+        "elevationLevel": 1,
+        "canStackOn": false,
+        "allowsStackAbove": true,
+        "synergies": []
+      },
+      "dungeonUse": {
+        "type": "deployable_cover",
+        "blockBulletsSec": 8.0,
+        "cooldownSec": 5.0,
+        "stackLimit": 3
+      },
+      "weaponEnchant": null,
+      "description": "成熟后笔直拔高半格形成稳固高台，可托举穿云笋等远程灵植获得俯瞰射程与对空能力。",
+      "tier": "spirit",
+      "qiYield": 9,
+      "multiHarvest": false,
+      "battleSlot": 2
+    },
+    {
+      "id": "flame_pepper",
+      "name": "炎椒藤",
+      "category": "combo",
+      "rarity": "uncommon",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "solarTerms": [
+        "lixia",
+        "xiaoshu"
+      ],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 20,
+      "sellPrice": 46,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "source": [
+        "npc_lubo",
+        "dungeon_bamboo_ruin"
+      ],
+      "cookingTags": [
+        "spicy",
+        "warming"
+      ],
+      "defense": {
+        "role": "catalyst_fire",
+        "perennialRegrowSec": 0,
+        "adjacentAura": "ignite_allies",
+        "burnDps": 8,
+        "burnSec": 3.0,
+        "canStackOn": false,
+        "allowsStackAbove": false,
+        "synergies": [
+          {
+            "neighborId": "cloud_bamboo_shoot",
+            "effect": "flaming_arrows",
+            "bonusMult": 1.25
+          },
+          {
+            "neighborId": "thunder_potato",
+            "effect": "burn_aoe",
+            "bonusMult": 1.3
+          }
+        ]
+      },
+      "dungeonUse": null,
+      "weaponEnchant": {
+        "element": "fire",
+        "effect": "melee_flame_wave",
+        "durationRuns": 1
+      },
+      "description": "辛辣炽热的火系催化灵植。种在射手或雷火薯旁即可触发灼烧连携；摘果可为近战武器附魔火浪。",
+      "tier": "spirit",
+      "qiYield": 10,
+      "multiHarvest": true,
+      "battleSlot": 2
+    },
+    {
+      "id": "water_lotus",
+      "name": "聚水荷",
+      "category": "combo",
+      "rarity": "uncommon",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "solarTerms": [
+        "xiazhi",
+        "bailu"
+      ],
+      "growDays": 3,
+      "waterNeed": false,
+      "seedCost": 20,
+      "sellPrice": 45,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "source": [
+        "npc_jianglao",
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "cooling",
+        "lotus"
+      ],
+      "defense": {
+        "role": "catalyst_water",
+        "perennialRegrowSec": 0,
+        "slowFactor": 0.25,
+        "aoeRadiusTiles": 1.8,
+        "wetGround": true,
+        "canStackOn": false,
+        "allowsStackAbove": false,
+        "synergies": [
+          {
+            "neighborId": "thunder_grass",
+            "effect": "chain_electro",
+            "bonusMult": 1.5
+          },
+          {
+            "neighborId": "frost_melon",
+            "effect": "freeze_pulse",
+            "bonusMult": 1.2
+          }
+        ]
+      },
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "无需浇水便能润湿周边石板的灵荷，与引雷草相邻可形成大范围感电链，与霜露瓜相邻则触发冰冻脉冲。",
+      "tier": "spirit",
+      "qiYield": 10,
+      "multiHarvest": false
+    },
+    {
+      "id": "thunder_grass",
+      "name": "引雷草",
+      "category": "combo",
+      "rarity": "solar_limited",
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "solarTerms": [
+        "jingzhe",
+        "chunfen"
+      ],
+      "growDays": 5,
+      "waterNeed": true,
+      "seedCost": 38,
+      "sellPrice": 110,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "source": [
+        "npc_atang",
+        "solar_event_jingzhe"
+      ],
+      "cookingTags": [
+        "lightning"
+      ],
+      "defense": {
+        "role": "lightning_turret",
+        "perennialRegrowSec": 0,
+        "damage": 32,
+        "attackIntervalSec": 1.8,
+        "rangeTiles": 3.8,
+        "chainTargets": 1,
+        "wetChainTargets": 3,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": [
+          {
+            "neighborId": "water_lotus",
+            "effect": "chain_electro",
+            "bonusMult": 1.5
+          }
+        ]
+      },
+      "dungeonUse": null,
+      "weaponEnchant": {
+        "element": "lightning",
+        "effect": "chain_lightning_3",
+        "durationRuns": 1
+      },
+      "description": "惊蛰春雷催生的奇草，错过须待来年。防线单体落雷，雨天或邻接聚水荷时立刻进化为三目标链式感电。",
+      "tier": "rare",
+      "qiYield": 15,
+      "multiHarvest": false,
+      "battleSlot": 3
+    },
+    {
+      "id": "spring_chive",
+      "name": "春韭",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [
+        "lichun",
+        "yushui"
+      ],
+      "growDays": 1,
+      "waterNeed": true,
+      "seedCost": 7,
+      "sellPrice": 16,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 4,
+      "multiHarvest": true,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "vegetable",
+        "stamina"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "instant_elixir",
+        "restoreMana": 25,
+        "cooldownSec": 4.0,
+        "stackLimit": 4
+      },
+      "weaponEnchant": null,
+      "description": "立春头茬鲜韭，1天快熟且宿根多茬再生，是新手保护期稳产利器。",
+      "battleSlot": 1
+    },
+    {
+      "id": "sweet_pea",
+      "name": "甜豌豆",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 9,
+      "sellPrice": 24,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 5,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "vegetable",
+        "bean"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "饱满清甜的春日豆荚，清炒炖汤皆宜，也是前期攒金币的好帮手。"
+    },
+    {
+      "id": "red_strawberry",
+      "name": "红颜草莓",
+      "category": "daily",
+      "rarity": "uncommon",
+      "tier": "spirit",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [
+        "chunfen",
+        "qingming"
+      ],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 18,
+      "sellPrice": 46,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 8,
+      "multiHarvest": true,
+      "source": [
+        "npc_lubo",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "fruit",
+        "sweet"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "instant_elixir",
+        "restoreMana": 35,
+        "cooldownSec": 4.5,
+        "stackLimit": 4
+      },
+      "weaponEnchant": null,
+      "description": "色泽红润的多茬灵果，收获后留株续结，深受雅居访客喜爱。",
+      "battleSlot": 1
+    },
+    {
+      "id": "rapeseed_flower",
+      "name": "油菜花",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [
+        "jingzhe",
+        "chunfen"
+      ],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 8,
+      "sellPrice": 22,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 6,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "flower",
+        "oil"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "春日金黄花海，盛开时能温和滋养主岛灵脉并榨取灵油。"
+    },
+    {
+      "id": "qingming_mugwort",
+      "name": "清明艾草",
+      "category": "amphibious",
+      "rarity": "uncommon",
+      "tier": "spirit",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [
+        "qingming",
+        "guyu"
+      ],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 16,
+      "sellPrice": 40,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 9,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo",
+        "npc_xuanmo"
+      ],
+      "cookingTags": [
+        "herb",
+        "detox"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "instant_elixir",
+        "restoreMana": 40,
+        "clearBulletsRadiusTiles": 2.4,
+        "cooldownSec": 5.0,
+        "stackLimit": 3
+      },
+      "weaponEnchant": null,
+      "description": "清明节气灵草，可做青团亦可随身驱散墨瘴与负面状态。",
+      "battleSlot": 2
+    },
+    {
+      "id": "golden_corn",
+      "name": "黄金玉米",
+      "category": "amphibious",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "summer"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 12,
+      "sellPrice": 30,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 6,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo",
+        "dungeon_ch2"
+      ],
+      "cookingTags": [
+        "grain",
+        "burst"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "portable_turret",
+        "damage": 16,
+        "attackIntervalSec": 0.8,
+        "durationSec": 14,
+        "cooldownSec": 4.5,
+        "stackLimit": 3
+      },
+      "weaponEnchant": null,
+      "description": "颗粒饱满的金黄玉蜀黍，既是爆米花玉米炮核心材料，也能做玉米暖光灯。",
+      "battleSlot": 2
+    },
+    {
+      "id": "peanut",
+      "name": "落花生",
+      "category": "amphibious",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 10,
+      "sellPrice": 26,
+      "harvestCount": [
+        2,
+        4
+      ],
+      "qiYield": 5,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "nut",
+        "shield"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "deployable_cover",
+        "blockBulletsSec": 5.0,
+        "cooldownSec": 5.0,
+        "stackLimit": 4
+      },
+      "weaponEnchant": null,
+      "description": "壳脆仁香的灵花生，进地牢可化作「花生替身」抵挡致命一击。",
+      "battleSlot": 1
+    },
+    {
+      "id": "jade_lotus_root",
+      "name": "碧玉莲藕",
+      "category": "amphibious",
+      "rarity": "uncommon",
+      "tier": "spirit",
+      "seasons": [
+        "summer"
+      ],
+      "solarTerms": [
+        "xiazhi",
+        "xiaoshu"
+      ],
+      "growDays": 3,
+      "waterNeed": false,
+      "seedCost": 20,
+      "sellPrice": 52,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 9,
+      "multiHarvest": false,
+      "source": [
+        "npc_jianglao",
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "lotus",
+        "root"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "生于灵泉浅滩的脆嫩莲藕，可制桂花糯米藕与莲藕连环炮。"
+    },
+    {
+      "id": "bitter_melon",
+      "name": "清心苦瓜",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "summer"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 11,
+      "sellPrice": 28,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 6,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "melon",
+        "cooling"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "清热败火的夏日灵蔬，食用后可提升丹砂熔窟灼烧抗性。"
+    },
+    {
+      "id": "edamame",
+      "name": "鲜嫩毛豆",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "summer"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 9,
+      "sellPrice": 24,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 5,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "bean",
+        "stamina"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "夏夜下酒佳品，生长期短、产量稳健。"
+    },
+    {
+      "id": "autumn_rice",
+      "name": "金秋晚稻",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [
+        "liqiu",
+        "chushu"
+      ],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 12,
+      "sellPrice": 34,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 6,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "grain",
+        "stamina"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "秋分成熟的金黄晚稻，香气浓郁，是八大菜系主食基底。"
+    },
+    {
+      "id": "honey_sweet_potato",
+      "name": "蜜心红薯",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 11,
+      "sellPrice": 30,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 5,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "root",
+        "sweet"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "烤后流蜜的红心灵薯，暖胃回血且极易丰收。"
+    },
+    {
+      "id": "iron_wax_gourd",
+      "name": "铁壳冬瓜",
+      "category": "amphibious",
+      "rarity": "uncommon",
+      "tier": "spirit",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [
+        "bailu",
+        "qiufen"
+      ],
+      "growDays": 4,
+      "waterNeed": true,
+      "seedCost": 24,
+      "sellPrice": 62,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 10,
+      "multiHarvest": false,
+      "source": [
+        "npc_xuanmo",
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "melon",
+        "shield"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "deployable_cover",
+        "blockBulletsSec": 7.0,
+        "clearBulletsRadiusTiles": 2.8,
+        "cooldownSec": 5.0,
+        "stackLimit": 4
+      },
+      "weaponEnchant": null,
+      "description": "外壳坚硬如铁的巨型冬瓜，带入地牢可化作「铁壳冬瓜盾」挡弹幕保命。",
+      "battleSlot": 1
+    },
+    {
+      "id": "golden_pumpkin",
+      "name": "金丝南瓜",
+      "category": "amphibious",
+      "rarity": "uncommon",
+      "tier": "spirit",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [
+        "hanlu",
+        "shuangjiang"
+      ],
+      "growDays": 4,
+      "waterNeed": true,
+      "seedCost": 24,
+      "sellPrice": 64,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 10,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "melon",
+        "decor"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "硕大圆润的金纹灵瓜，既可炖汤也能雕作秋夜南瓜门灯。"
+    },
+    {
+      "id": "qianxi_chestnut",
+      "name": "迁西板栗",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 15,
+      "sellPrice": 42,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 7,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "nut",
+        "warming"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "糯甜飘香的北方名栗，板栗烧鸡的核心主料。"
+    },
+    {
+      "id": "iron_yam",
+      "name": "铁棍山药",
+      "category": "daily",
+      "rarity": "uncommon",
+      "tier": "spirit",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 18,
+      "sellPrice": 48,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 8,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "root",
+        "stamina"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "质地绵密的滋补灵根，炖鸭汤可显著提高地牢生命上限。"
+    },
+    {
+      "id": "agate_pomegranate",
+      "name": "玛瑙石榴",
+      "category": "daily",
+      "rarity": "uncommon",
+      "tier": "spirit",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [
+        "qiufen",
+        "hanlu"
+      ],
+      "growDays": 4,
+      "waterNeed": true,
+      "seedCost": 22,
+      "sellPrice": 60,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 9,
+      "multiHarvest": false,
+      "source": [
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "fruit",
+        "sweet"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "晶莹如红玛瑙的多籽灵果，寓意多福多灵。"
+    },
+    {
+      "id": "fuji_spirit_apple",
+      "name": "红富士灵果",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 14,
+      "sellPrice": 38,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 7,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "fruit",
+        "stamina"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "脆甜多汁的秋日灵果，也是糖葫芦连珠枪的锻造素材。"
+    },
+    {
+      "id": "venom_mushroom",
+      "name": "幽毒菇",
+      "category": "amphibious",
+      "rarity": "rare",
+      "tier": "rare",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [
+        "hanlu",
+        "shuangjiang"
+      ],
+      "growDays": 5,
+      "waterNeed": true,
+      "seedCost": 34,
+      "sellPrice": 92,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 13,
+      "multiHarvest": false,
+      "source": [
+        "dungeon_ch4",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "mushroom",
+        "poison"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "throwable_grenade",
+        "damage": 65,
+        "aoeRadiusTiles": 2.4,
+        "cooldownSec": 3.5,
+        "stackLimit": 3
+      },
+      "weaponEnchant": null,
+      "description": "生长在墨瘴泽渊边缘的紫斑灵菇，投掷可释放剧毒迷雾。",
+      "battleSlot": 2
+    },
+    {
+      "id": "frost_plum",
+      "name": "寒霜梅",
+      "category": "amphibious",
+      "rarity": "rare",
+      "tier": "rare",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "solarTerms": [
+        "shuangjiang",
+        "lidong"
+      ],
+      "growDays": 5,
+      "waterNeed": true,
+      "seedCost": 36,
+      "sellPrice": 98,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 14,
+      "multiHarvest": false,
+      "source": [
+        "npc_atang",
+        "dungeon_ch3"
+      ],
+      "cookingTags": [
+        "flower",
+        "frost"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "霜降绽放的冰心梅果，可淬炼寒系兵器或制防寒灵饮。"
+    },
+    {
+      "id": "jade_cabbage",
+      "name": "翡翠大白菜",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [],
+      "growDays": 1,
+      "waterNeed": true,
+      "seedCost": 6,
+      "sellPrice": 18,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 4,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "vegetable",
+        "stamina"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "冬日 1 天快熟的枯竭期保底救急菜，清甜耐寒。"
+    },
+    {
+      "id": "winter_bamboo_shoot",
+      "name": "冬笋",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [
+        "lidong",
+        "xiaoxue"
+      ],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 12,
+      "sellPrice": 34,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 6,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "bamboo",
+        "root"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "深埋冬土的鲜嫩竹笋，煲汤鲜美异常。"
+    },
+    {
+      "id": "aged_ginger",
+      "name": "老姜",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "winter",
+        "autumn"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 10,
+      "sellPrice": 28,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 5,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "spice",
+        "warming"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "辛辣驱寒的老姜，煮姜汤可免疫寒玉冰宫霜冻减速。"
+    },
+    {
+      "id": "purple_garlic",
+      "name": "紫皮灵蒜",
+      "category": "daily",
+      "rarity": "common",
+      "tier": "common",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "solarTerms": [],
+      "growDays": 2,
+      "waterNeed": true,
+      "seedCost": 10,
+      "sellPrice": 26,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 5,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo"
+      ],
+      "cookingTags": [
+        "spice",
+        "warming"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "香气辛烈的紫皮灵蒜，兼具驱邪与提鲜之效。"
+    },
+    {
+      "id": "mystic_ice_lotus",
+      "name": "玄冰莲",
+      "category": "amphibious",
+      "rarity": "rare",
+      "tier": "rare",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [
+        "daxue",
+        "dongzhi"
+      ],
+      "growDays": 5,
+      "waterNeed": true,
+      "seedCost": 42,
+      "sellPrice": 118,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 16,
+      "multiHarvest": false,
+      "source": [
+        "dungeon_ch3",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "lotus",
+        "frost"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "throwable_frost_ring",
+        "freezeSec": 3.5,
+        "aoeRadiusTiles": 3.0,
+        "cooldownSec": 4.0,
+        "stackLimit": 2
+      },
+      "weaponEnchant": null,
+      "description": "生于极寒冰潭的稀有灵莲，捏碎可瞬间冰封全屋妖魔。",
+      "battleSlot": 2
+    },
+    {
+      "id": "kumquat",
+      "name": "金桔",
+      "category": "daily",
+      "rarity": "uncommon",
+      "tier": "spirit",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [
+        "xiaohan",
+        "dahan"
+      ],
+      "growDays": 3,
+      "waterNeed": true,
+      "seedCost": 20,
+      "sellPrice": 56,
+      "harvestCount": [
+        2,
+        3
+      ],
+      "qiYield": 9,
+      "multiHarvest": false,
+      "source": [
+        "npc_lubo",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "fruit",
+        "sweet"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "冬末挂枝的吉祥金果，清润止渴且颇具观赏价值。"
+    },
+    {
+      "id": "purple_thunder_bamboo",
+      "name": "紫霄竹",
+      "category": "combo",
+      "rarity": "rare",
+      "tier": "rare",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [
+        "dongzhi",
+        "xiaohan"
+      ],
+      "growDays": 5,
+      "waterNeed": true,
+      "seedCost": 40,
+      "sellPrice": 112,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 15,
+      "multiHarvest": false,
+      "source": [
+        "dungeon_ch5",
+        "npc_xuanmo"
+      ],
+      "cookingTags": [
+        "bamboo",
+        "lightning"
+      ],
+      "defense": null,
+      "dungeonUse": null,
+      "weaponEnchant": null,
+      "description": "蕴含紫霄神雷的高阶竹材，是终局雷系兵器与高阶防线核心。"
+    },
+    {
+      "id": "taixu_star_orchid",
+      "name": "太虚星兰",
+      "category": "amphibious",
+      "rarity": "rare",
+      "tier": "rare",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [
+        "dahan"
+      ],
+      "growDays": 6,
+      "waterNeed": true,
+      "seedCost": 52,
+      "sellPrice": 150,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 18,
+      "multiHarvest": false,
+      "source": [
+        "dungeon_ch6",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "flower",
+        "spirit"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "throwable_grenade",
+        "damage": 130,
+        "aoeRadiusTiles": 4.2,
+        "clearBulletsRadiusTiles": 4.5,
+        "cooldownSec": 8.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "裂隙天坛孕育的星辉奇兰，放入 3 号槽可释放星陨清屏。",
+      "battleSlot": 3
+    },
+    {
+      "id": "fest_spring_plum",
+      "name": "迎春爆竹红梅",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "tier": "legend",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [
+        "lichun"
+      ],
+      "growDays": 7,
+      "waterNeed": true,
+      "seedCost": 88,
+      "sellPrice": 260,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 24,
+      "multiHarvest": false,
+      "source": [
+        "festival_spring",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "festival",
+        "fire"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "throwable_grenade",
+        "damage": 160,
+        "aoeRadiusTiles": 5.0,
+        "clearBulletsRadiusTiles": 5.0,
+        "cooldownSec": 9.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "春节限定绝品灵梅，3 号槽激活触发「爆竹红梅清屏爆裂」，并可装点年味庭院。",
+      "battleSlot": 3
+    },
+    {
+      "id": "fest_lantern_fruit",
+      "name": "元宵灯笼果",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "tier": "legend",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [
+        "yushui"
+      ],
+      "growDays": 7,
+      "waterNeed": true,
+      "seedCost": 85,
+      "sellPrice": 250,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 22,
+      "multiHarvest": false,
+      "source": [
+        "festival_lantern",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "festival",
+        "light"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "instant_elixir",
+        "restoreMana": 120,
+        "clearBulletsRadiusTiles": 4.5,
+        "cooldownSec": 8.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "元宵限定发光灵果，照亮幽暗秘境并回复大量灵力与护盾。",
+      "battleSlot": 3
+    },
+    {
+      "id": "fest_qingming_jade_ai",
+      "name": "清明青玉艾",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "tier": "legend",
+      "seasons": [
+        "spring"
+      ],
+      "solarTerms": [
+        "qingming"
+      ],
+      "growDays": 7,
+      "waterNeed": true,
+      "seedCost": 82,
+      "sellPrice": 240,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 22,
+      "multiHarvest": false,
+      "source": [
+        "festival_qingming",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "festival",
+        "herb"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "instant_elixir",
+        "restoreMana": 90,
+        "clearBulletsRadiusTiles": 5.5,
+        "cooldownSec": 8.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "清明限定绝品灵艾，可净化全屏弹幕与毒瘴。",
+      "battleSlot": 3
+    },
+    {
+      "id": "fest_dragon_calamus",
+      "name": "端午驱邪香蒲",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "tier": "legend",
+      "seasons": [
+        "summer"
+      ],
+      "solarTerms": [
+        "mangzhong"
+      ],
+      "growDays": 8,
+      "waterNeed": true,
+      "seedCost": 92,
+      "sellPrice": 275,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 24,
+      "multiHarvest": false,
+      "source": [
+        "festival_dragonboat",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "festival",
+        "detox"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "throwable_grenade",
+        "damage": 155,
+        "aoeRadiusTiles": 4.8,
+        "clearBulletsRadiusTiles": 4.8,
+        "cooldownSec": 9.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "端午限定绝品香蒲，抵消墨瘴扣血并对妖魔造成强力驱邪重创。",
+      "battleSlot": 3
+    },
+    {
+      "id": "fest_qixi_star_vine",
+      "name": "七夕鹊桥星藤",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "tier": "legend",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [
+        "liqiu"
+      ],
+      "growDays": 8,
+      "waterNeed": true,
+      "seedCost": 95,
+      "sellPrice": 285,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 24,
+      "multiHarvest": false,
+      "source": [
+        "festival_qixi",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "festival",
+        "spirit"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "throwable_frost_ring",
+        "freezeSec": 4.5,
+        "aoeRadiusTiles": 5.0,
+        "cooldownSec": 9.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "七夕限定星辉灵藤，缠绕定身全屏妖魔并回复灵气。",
+      "battleSlot": 3
+    },
+    {
+      "id": "fest_midautumn_osmanthus",
+      "name": "中秋广寒丹桂",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "tier": "legend",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [
+        "qiufen"
+      ],
+      "growDays": 8,
+      "waterNeed": true,
+      "seedCost": 96,
+      "sellPrice": 290,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 26,
+      "multiHarvest": false,
+      "source": [
+        "festival_midautumn",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "festival",
+        "moon"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "instant_elixir",
+        "restoreMana": 140,
+        "clearBulletsRadiusTiles": 5.0,
+        "cooldownSec": 9.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "中秋限定广寒丹桂，酿制月饼与丹桂酒的绝佳灵材，主岛常驻飘香增灵。",
+      "battleSlot": 3
+    },
+    {
+      "id": "fest_chongyang_chrysanthemum",
+      "name": "重阳九瓣金菊",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "tier": "legend",
+      "seasons": [
+        "autumn"
+      ],
+      "solarTerms": [
+        "shuangjiang"
+      ],
+      "growDays": 8,
+      "waterNeed": true,
+      "seedCost": 94,
+      "sellPrice": 280,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 24,
+      "multiHarvest": false,
+      "source": [
+        "festival_chongyang",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "festival",
+        "shield"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "deployable_cover",
+        "blockBulletsSec": 8.0,
+        "clearBulletsRadiusTiles": 5.0,
+        "cooldownSec": 9.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "重阳限定金菊，服之延寿护体，地牢内触发满盾+清屏金光。",
+      "battleSlot": 3
+    },
+    {
+      "id": "fest_christmas_pine",
+      "name": "圣诞灵松",
+      "category": "amphibious",
+      "rarity": "solar_limited",
+      "tier": "legend",
+      "seasons": [
+        "winter"
+      ],
+      "solarTerms": [
+        "dongzhi"
+      ],
+      "growDays": 9,
+      "waterNeed": true,
+      "seedCost": 120,
+      "sellPrice": 360,
+      "harvestCount": [
+        1,
+        2
+      ],
+      "qiYield": 30,
+      "multiHarvest": false,
+      "source": [
+        "festival_christmas",
+        "npc_atang"
+      ],
+      "cookingTags": [
+        "festival",
+        "frost"
+      ],
+      "defense": null,
+      "dungeonUse": {
+        "type": "throwable_grenade",
+        "damage": 185,
+        "aoeRadiusTiles": 5.5,
+        "clearBulletsRadiusTiles": 5.5,
+        "cooldownSec": 10.0,
+        "stackLimit": 1
+      },
+      "weaponEnchant": null,
+      "description": "年度终极绝品圣诞灵松！成长 9 天，3 号槽激活触发星雪礼炮全屏轰击，并可装饰主岛永久地标。",
+      "battleSlot": 3
+    }
+  ]
+}

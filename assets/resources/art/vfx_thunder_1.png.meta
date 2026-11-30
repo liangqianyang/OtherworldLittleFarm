@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "bc476e02-0524-4481-b6de-19502b7f4d2e",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "bc476e02-0524-4481-b6de-19502b7f4d2e",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "bc476e02-0524-4481-b6de-19502b7f4d2e@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_thunder_1"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 1,
+        "offsetY": -0.5,
+        "trimX": 10,
+        "trimY": 9,
+        "width": 46,
+        "height": 47,
+        "rawWidth": 64,
+        "rawHeight": 64,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "bc476e02-0524-4481-b6de-19502b7f4d2e@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -23,
+            -23.5,
+            0,
+            23,
+            -23.5,
+            0,
+            -23,
+            23.5,
+            0,
+            23,
+            23.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            10,
+            55,
+            56,
+            55,
+            10,
+            8,
+            56,
+            8
+          ],
+          "nuv": [
+            0.15625,
+            0.125,
+            0.875,
+            0.125,
+            0.15625,
+            0.859375,
+            0.875,
+            0.859375
+          ],
+          "minPos": [
+            -23,
+            -23.5,
+            0
+          ],
+          "maxPos": [
+            23,
+            23.5,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "bc476e02-0524-4481-b6de-19502b7f4d2e@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_thunder_1"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "bc476e02-0524-4481-b6de-19502b7f4d2e@6c48a"
+  }
+}

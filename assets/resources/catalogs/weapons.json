@@ -1,0 +1,544 @@
+{
+  "$schema_version": "3.2.0",
+  "weapon_classes": [
+    "melee",
+    "ranged",
+    "laser",
+    "plant_art"
+  ],
+  "weapons": [
+    {
+      "id": "bamboo_sword",
+      "name": "青竹斩灵剑",
+      "class": "melee",
+      "rarity": "common",
+      "damage": 14,
+      "attackIntervalSec": 0.3,
+      "manaCost": 0,
+      "rangeTiles": 2.2,
+      "arcDeg": 125,
+      "canDestroyBullets": true,
+      "canReflectBullets": false,
+      "critChance": 0.18,
+      "unlockType": "starter",
+      "craftGold": 0,
+      "craftRecipe": [],
+      "recommendedEnchants": [
+        "flame_pepper",
+        "thunder_grass"
+      ],
+      "description": "主角开局默认佩剑，0 耗蓝挥砍轻快，可劈碎迎面飞来的异界弹幕。",
+      "artKey": "wpn_bamboo_sword"
+    },
+    {
+      "id": "wind_crossbow",
+      "name": "疾风竹连弩",
+      "class": "ranged",
+      "rarity": "common",
+      "damage": 11,
+      "attackIntervalSec": 0.16,
+      "manaCost": 1,
+      "rangeTiles": 7.5,
+      "projectileSpeed": 16.0,
+      "projectilesPerShot": 1,
+      "spreadDeg": 5,
+      "critChance": 0.26,
+      "unlockType": "blueprint",
+      "craftGold": 60,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 4
+        },
+        {
+          "itemId": "cloud_bamboo_shoot",
+          "count": 2
+        }
+      ],
+      "recommendedEnchants": [
+        "frost_melon",
+        "flame_pepper"
+      ],
+      "description": "低耗蓝高频连射青羽箭，弹道轻快、暴击率极高。",
+      "artKey": "wpn_wind_crossbow"
+    },
+    {
+      "id": "flame_shotgun",
+      "name": "爆炎赤火铳",
+      "class": "ranged",
+      "rarity": "uncommon",
+      "damage": 10,
+      "attackIntervalSec": 0.52,
+      "manaCost": 3,
+      "rangeTiles": 5.5,
+      "projectileSpeed": 13.5,
+      "projectilesPerShot": 5,
+      "spreadDeg": 36,
+      "critChance": 0.16,
+      "unlockType": "blueprint",
+      "craftGold": 90,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 6
+        },
+        {
+          "itemId": "flame_pepper",
+          "count": 3
+        },
+        {
+          "itemId": "thunder_potato",
+          "count": 2
+        }
+      ],
+      "recommendedEnchants": [
+        "flame_pepper",
+        "thunder_potato"
+      ],
+      "description": "扇形 5 发赤焰火弹齐射，贴脸爆发并附带灼烧冲击波。",
+      "artKey": "wpn_flame_shotgun"
+    },
+    {
+      "id": "thunder_staff",
+      "name": "九天惊雷杖",
+      "class": "laser",
+      "rarity": "rare",
+      "damage": 24,
+      "attackIntervalSec": 0.48,
+      "manaCost": 4,
+      "rangeTiles": 7.2,
+      "chainTargets": 3,
+      "chainRangeTiles": 3.0,
+      "critChance": 0.22,
+      "unlockType": "blueprint",
+      "craftGold": 140,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 8
+        },
+        {
+          "itemId": "thunder_grass",
+          "count": 3
+        }
+      ],
+      "recommendedEnchants": [
+        "spirit_tea",
+        "thunder_grass"
+      ],
+      "description": "瞬发锯齿天雷，命中后自动向周围 3 名敌人弹射链式雷电。",
+      "artKey": "wpn_thunder_staff"
+    },
+    {
+      "id": "frost_fan",
+      "name": "玄冰散华扇",
+      "class": "melee",
+      "rarity": "rare",
+      "damage": 13,
+      "attackIntervalSec": 0.36,
+      "manaCost": 2,
+      "rangeTiles": 6.5,
+      "projectilesPerShot": 3,
+      "spreadDeg": 26,
+      "canDestroyBullets": true,
+      "critChance": 0.2,
+      "unlockType": "blueprint",
+      "craftGold": 120,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 7
+        },
+        {
+          "itemId": "frost_melon",
+          "count": 3
+        }
+      ],
+      "recommendedEnchants": [
+        "frost_melon",
+        "spirit_tea"
+      ],
+      "description": "扇形挥出 3 枚穿透寒冰棱刃，命中减速并有概率冻结群怪。",
+      "artKey": "wpn_frost_fan"
+    },
+    {
+      "id": "spirit_blade_box",
+      "name": "青云飞剑匣",
+      "class": "plant_art",
+      "rarity": "rare",
+      "damage": 12,
+      "attackIntervalSec": 0.34,
+      "manaCost": 2,
+      "rangeTiles": 8.0,
+      "projectilesPerShot": 2,
+      "spreadDeg": 32,
+      "critChance": 0.22,
+      "unlockType": "blueprint",
+      "craftGold": 150,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 9
+        },
+        {
+          "itemId": "sky_bamboo",
+          "count": 4
+        },
+        {
+          "itemId": "spirit_tea",
+          "count": 2
+        }
+      ],
+      "recommendedEnchants": [
+        "spirit_tea",
+        "thunder_grass"
+      ],
+      "description": "放出 2 柄青光追踪飞剑绕掩体穿刺敌人，走位省心流畅。",
+      "artKey": "wpn_spirit_blade_box"
+    },
+    {
+      "id": "golden_hoe",
+      "name": "金箍灵锄",
+      "class": "melee",
+      "rarity": "uncommon",
+      "damage": 22,
+      "attackIntervalSec": 0.44,
+      "manaCost": 0,
+      "rangeTiles": 2.4,
+      "arcDeg": 140,
+      "canDestroyBullets": true,
+      "critChance": 0.22,
+      "unlockType": "blueprint",
+      "craftGold": 80,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 5
+        },
+        {
+          "itemId": "spring_greens",
+          "count": 4
+        },
+        {
+          "itemId": "winter_radish",
+          "count": 2
+        }
+      ],
+      "recommendedEnchants": [
+        "thunder_potato",
+        "flame_pepper"
+      ],
+      "description": "农具神兵！重劈自带破韧冲击波，专克地牢霸体铁甲怪。",
+      "artKey": "wpn_golden_hoe"
+    },
+    {
+      "id": "popcorn_cannon",
+      "name": "爆米花玉米炮",
+      "class": "ranged",
+      "rarity": "uncommon",
+      "damage": 13,
+      "attackIntervalSec": 0.46,
+      "manaCost": 3,
+      "rangeTiles": 6.2,
+      "projectilesPerShot": 4,
+      "spreadDeg": 30,
+      "aoeRadiusTiles": 1.5,
+      "critChance": 0.18,
+      "unlockType": "blueprint",
+      "craftGold": 100,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 6
+        },
+        {
+          "itemId": "golden_corn",
+          "count": 6
+        }
+      ],
+      "recommendedEnchants": [
+        "flame_pepper",
+        "thunder_potato"
+      ],
+      "description": "以黄金玉米为弹药的爆裂重炮，命中炸出漫天炽热玉米花清场。",
+      "artKey": "wpn_popcorn_cannon"
+    },
+    {
+      "id": "ink_judge_brush",
+      "name": "泼墨判官笔",
+      "class": "melee",
+      "rarity": "rare",
+      "damage": 19,
+      "attackIntervalSec": 0.34,
+      "manaCost": 2,
+      "rangeTiles": 3.0,
+      "canDestroyBullets": true,
+      "critChance": 0.24,
+      "unlockType": "blueprint",
+      "craftGold": 130,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 7
+        },
+        {
+          "itemId": "jade_minnow",
+          "count": 3
+        },
+        {
+          "itemId": "qingming_mugwort",
+          "count": 3
+        }
+      ],
+      "recommendedEnchants": [
+        "spirit_tea",
+        "frost_melon"
+      ],
+      "description": "挥毫泼墨斩断弹幕，同时挥出穿透墨痕剑气。",
+      "artKey": "wpn_ink_judge_brush"
+    },
+    {
+      "id": "fuxi_guqin",
+      "name": "伏羲古琴",
+      "class": "laser",
+      "rarity": "rare",
+      "damage": 20,
+      "attackIntervalSec": 0.42,
+      "manaCost": 3,
+      "rangeTiles": 7.5,
+      "pierce": true,
+      "critChance": 0.22,
+      "unlockType": "blueprint",
+      "craftGold": 160,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 10
+        },
+        {
+          "itemId": "sky_bamboo",
+          "count": 4
+        },
+        {
+          "itemId": "crimson_koi",
+          "count": 2
+        }
+      ],
+      "recommendedEnchants": [
+        "spirit_tea",
+        "thunder_grass"
+      ],
+      "description": "抚弦激荡穿透音波，同时附带群体减速与共鸣暴击。",
+      "artKey": "wpn_fuxi_guqin"
+    },
+    {
+      "id": "bagua_chakram",
+      "name": "八卦乾坤圈",
+      "class": "ranged",
+      "rarity": "rare",
+      "damage": 16,
+      "attackIntervalSec": 0.32,
+      "manaCost": 2,
+      "rangeTiles": 7.2,
+      "wallBounceCount": 2,
+      "critChance": 0.25,
+      "unlockType": "blueprint",
+      "craftGold": 150,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 9
+        },
+        {
+          "itemId": "iron_wax_gourd",
+          "count": 3
+        },
+        {
+          "itemId": "tide_grouper",
+          "count": 2
+        }
+      ],
+      "recommendedEnchants": [
+        "thunder_grass",
+        "frost_melon"
+      ],
+      "description": "抛出自动追踪回旋的八卦金环，狭窄房间内弹射清场极强。",
+      "artKey": "wpn_bagua_chakram"
+    },
+    {
+      "id": "lion_dance_hammer",
+      "name": "舞狮绣球锤",
+      "class": "melee",
+      "rarity": "rare",
+      "damage": 28,
+      "attackIntervalSec": 0.56,
+      "manaCost": 2,
+      "rangeTiles": 2.6,
+      "canDestroyBullets": true,
+      "aoeRadiusTiles": 2.2,
+      "critChance": 0.2,
+      "unlockType": "blueprint",
+      "craftGold": 155,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 10
+        },
+        {
+          "itemId": "golden_pumpkin",
+          "count": 3
+        },
+        {
+          "itemId": "peanut",
+          "count": 5
+        }
+      ],
+      "recommendedEnchants": [
+        "flame_pepper",
+        "thunder_potato"
+      ],
+      "description": "舞狮庆典重锤，蓄力砸地掀起全向震荡波并粉碎周围弹幕。",
+      "artKey": "wpn_lion_dance_hammer"
+    },
+    {
+      "id": "drunken_gourd",
+      "name": "醉仙酒葫芦",
+      "class": "plant_art",
+      "rarity": "rare",
+      "damage": 18,
+      "attackIntervalSec": 0.45,
+      "manaCost": 3,
+      "rangeTiles": 6.4,
+      "lobArc": true,
+      "aoeRadiusTiles": 2.0,
+      "leaveBurnZoneSec": 3.0,
+      "critChance": 0.19,
+      "unlockType": "blueprint",
+      "craftGold": 145,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 8
+        },
+        {
+          "itemId": "golden_rice",
+          "count": 5
+        },
+        {
+          "itemId": "lotus_crucian",
+          "count": 2
+        }
+      ],
+      "recommendedEnchants": [
+        "flame_pepper",
+        "spirit_tea"
+      ],
+      "description": "喷吐烈焰仙酿，落地爆燃并自带微弱回蓝酒气。",
+      "artKey": "wpn_drunken_gourd"
+    },
+    {
+      "id": "tanghulu_repeater",
+      "name": "糖葫芦连珠枪",
+      "class": "ranged",
+      "rarity": "uncommon",
+      "damage": 12,
+      "attackIntervalSec": 0.2,
+      "manaCost": 1,
+      "rangeTiles": 7.0,
+      "projectilesPerShot": 2,
+      "spreadDeg": 10,
+      "critChance": 0.24,
+      "unlockType": "blueprint",
+      "craftGold": 110,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 6
+        },
+        {
+          "itemId": "fuji_spirit_apple",
+          "count": 4
+        },
+        {
+          "itemId": "red_strawberry",
+          "count": 3
+        }
+      ],
+      "recommendedEnchants": [
+        "frost_melon",
+        "flame_pepper"
+      ],
+      "description": "串满红果的机关连珠枪，双发连射清脆爽快。",
+      "artKey": "wpn_tanghulu_repeater"
+    },
+    {
+      "id": "lotus_cannon",
+      "name": "莲藕连环炮",
+      "class": "ranged",
+      "rarity": "rare",
+      "damage": 15,
+      "attackIntervalSec": 0.42,
+      "manaCost": 3,
+      "rangeTiles": 6.6,
+      "projectilesPerShot": 4,
+      "spreadDeg": 28,
+      "critChance": 0.21,
+      "unlockType": "blueprint",
+      "craftGold": 165,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 10
+        },
+        {
+          "itemId": "jade_lotus_root",
+          "count": 4
+        },
+        {
+          "itemId": "water_lotus",
+          "count": 3
+        }
+      ],
+      "recommendedEnchants": [
+        "thunder_grass",
+        "frost_melon"
+      ],
+      "description": "七孔莲藕重炮齐射水雷弹，配合雷电附魔伤害翻倍。",
+      "artKey": "wpn_lotus_cannon"
+    },
+    {
+      "id": "christmas_pine_staff",
+      "name": "圣诞星铃松枝杖",
+      "class": "laser",
+      "rarity": "solar_limited",
+      "damage": 30,
+      "attackIntervalSec": 0.44,
+      "manaCost": 4,
+      "rangeTiles": 8.0,
+      "chainTargets": 4,
+      "critChance": 0.28,
+      "unlockType": "blueprint",
+      "craftGold": 260,
+      "craftRecipe": [
+        {
+          "itemId": "iron_ore",
+          "count": 14
+        },
+        {
+          "itemId": "fest_christmas_pine",
+          "count": 1
+        },
+        {
+          "itemId": "mystic_ice_lotus",
+          "count": 2
+        }
+      ],
+      "recommendedEnchants": [
+        "frost_melon",
+        "spirit_tea"
+      ],
+      "description": "以年度绝品圣诞灵松锻造的终极法杖，召唤星雪雷链横扫全屏。",
+      "artKey": "wpn_christmas_pine_staff"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "e397b5c7-b4c2-438a-acf9-85a957af847a",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "e397b5c7-b4c2-438a-acf9-85a957af847a",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "e397b5c7-b4c2-438a-acf9-85a957af847a@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_explode_4"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 10,
+        "offsetY": 0.5,
+        "trimX": 26,
+        "trimY": 20,
+        "width": 32,
+        "height": 23,
+        "rawWidth": 64,
+        "rawHeight": 64,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "e397b5c7-b4c2-438a-acf9-85a957af847a@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -16,
+            -11.5,
+            0,
+            16,
+            -11.5,
+            0,
+            -16,
+            11.5,
+            0,
+            16,
+            11.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            26,
+            44,
+            58,
+            44,
+            26,
+            21,
+            58,
+            21
+          ],
+          "nuv": [
+            0.40625,
+            0.328125,
+            0.90625,
+            0.328125,
+            0.40625,
+            0.6875,
+            0.90625,
+            0.6875
+          ],
+          "minPos": [
+            -16,
+            -11.5,
+            0
+          ],
+          "maxPos": [
+            16,
+            11.5,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "e397b5c7-b4c2-438a-acf9-85a957af847a@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_explode_4"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "e397b5c7-b4c2-438a-acf9-85a957af847a@6c48a"
+  }
+}

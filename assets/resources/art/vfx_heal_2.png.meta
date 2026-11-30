@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "33fa9a39-249f-4aa7-a7fb-fd8d1aff83ea",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "33fa9a39-249f-4aa7-a7fb-fd8d1aff83ea",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "33fa9a39-249f-4aa7-a7fb-fd8d1aff83ea@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_heal_2"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0.5,
+        "offsetY": -1,
+        "trimX": 14,
+        "trimY": 23,
+        "width": 37,
+        "height": 20,
+        "rawWidth": 64,
+        "rawHeight": 64,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "33fa9a39-249f-4aa7-a7fb-fd8d1aff83ea@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -18.5,
+            -10,
+            0,
+            18.5,
+            -10,
+            0,
+            -18.5,
+            10,
+            0,
+            18.5,
+            10,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            14,
+            41,
+            51,
+            41,
+            14,
+            21,
+            51,
+            21
+          ],
+          "nuv": [
+            0.21875,
+            0.328125,
+            0.796875,
+            0.328125,
+            0.21875,
+            0.640625,
+            0.796875,
+            0.640625
+          ],
+          "minPos": [
+            -18.5,
+            -10,
+            0
+          ],
+          "maxPos": [
+            18.5,
+            10,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "33fa9a39-249f-4aa7-a7fb-fd8d1aff83ea@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_heal_2"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "33fa9a39-249f-4aa7-a7fb-fd8d1aff83ea@6c48a"
+  }
+}

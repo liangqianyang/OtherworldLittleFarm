@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "e50f4579-7522-476b-b547-e0d4ddf33b27",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "e50f4579-7522-476b-b547-e0d4ddf33b27",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "e50f4579-7522-476b-b547-e0d4ddf33b27@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_vortex_7"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 3.5,
+        "offsetY": -1.5,
+        "trimX": 9,
+        "trimY": 22,
+        "width": 181,
+        "height": 151,
+        "rawWidth": 192,
+        "rawHeight": 192,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "e50f4579-7522-476b-b547-e0d4ddf33b27@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -90.5,
+            -75.5,
+            0,
+            90.5,
+            -75.5,
+            0,
+            -90.5,
+            75.5,
+            0,
+            90.5,
+            75.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            9,
+            170,
+            190,
+            170,
+            9,
+            19,
+            190,
+            19
+          ],
+          "nuv": [
+            0.046875,
+            0.09895833333333333,
+            0.9895833333333334,
+            0.09895833333333333,
+            0.046875,
+            0.8854166666666666,
+            0.9895833333333334,
+            0.8854166666666666
+          ],
+          "minPos": [
+            -90.5,
+            -75.5,
+            0
+          ],
+          "maxPos": [
+            90.5,
+            75.5,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "e50f4579-7522-476b-b547-e0d4ddf33b27@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_vortex_7"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "e50f4579-7522-476b-b547-e0d4ddf33b27@6c48a"
+  }
+}

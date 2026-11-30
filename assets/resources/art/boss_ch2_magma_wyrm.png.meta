@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "c86cd5cf-2d23-4ea0-99ee-66bad0863514",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "c86cd5cf-2d23-4ea0-99ee-66bad0863514",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "c86cd5cf-2d23-4ea0-99ee-66bad0863514@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "boss_ch2_magma_wyrm"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0.5,
+        "trimX": 2,
+        "trimY": 5,
+        "width": 196,
+        "height": 189,
+        "rawWidth": 200,
+        "rawHeight": 200,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "c86cd5cf-2d23-4ea0-99ee-66bad0863514@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -98,
+            -94.5,
+            0,
+            98,
+            -94.5,
+            0,
+            -98,
+            94.5,
+            0,
+            98,
+            94.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            2,
+            195,
+            198,
+            195,
+            2,
+            6,
+            198,
+            6
+          ],
+          "nuv": [
+            0.01,
+            0.03,
+            0.99,
+            0.03,
+            0.01,
+            0.975,
+            0.99,
+            0.975
+          ],
+          "minPos": [
+            -98,
+            -94.5,
+            0
+          ],
+          "maxPos": [
+            98,
+            94.5,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "c86cd5cf-2d23-4ea0-99ee-66bad0863514@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "boss_ch2_magma_wyrm"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "c86cd5cf-2d23-4ea0-99ee-66bad0863514@6c48a"
+  }
+}

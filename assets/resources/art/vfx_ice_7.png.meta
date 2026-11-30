@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "7aad6144-5b78-4afb-b6a0-8b181bb4d81e",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "7aad6144-5b78-4afb-b6a0-8b181bb4d81e",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "7aad6144-5b78-4afb-b6a0-8b181bb4d81e@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_ice_7"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 1.5,
+        "offsetY": -10.5,
+        "trimX": 12,
+        "trimY": 32,
+        "width": 43,
+        "height": 21,
+        "rawWidth": 64,
+        "rawHeight": 64,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "7aad6144-5b78-4afb-b6a0-8b181bb4d81e@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -21.5,
+            -10.5,
+            0,
+            21.5,
+            -10.5,
+            0,
+            -21.5,
+            10.5,
+            0,
+            21.5,
+            10.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            12,
+            32,
+            55,
+            32,
+            12,
+            11,
+            55,
+            11
+          ],
+          "nuv": [
+            0.1875,
+            0.171875,
+            0.859375,
+            0.171875,
+            0.1875,
+            0.5,
+            0.859375,
+            0.5
+          ],
+          "minPos": [
+            -21.5,
+            -10.5,
+            0
+          ],
+          "maxPos": [
+            21.5,
+            10.5,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "7aad6144-5b78-4afb-b6a0-8b181bb4d81e@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_ice_7"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "7aad6144-5b78-4afb-b6a0-8b181bb4d81e@6c48a"
+  }
+}
