@@ -1,10 +1,53 @@
 # 异界小农场 2.0 | OtherworldLittleFarmV2
 
-全新 Cocos Creator 3.8.8 独立工程（不含任何旧版像素脚本），已完成 **阶段 0** 全部底座搭建并预置好 `launch.scene`。
+> 国风奇幻水彩绘本风 · **种田经营 × 元气地牢 × PvZ 策略封印防线**（Cocos Creator **3.8.8** · TypeScript · `1280×720` 横屏 · 面向 TapTap / 微信小游戏）
 
-## 3 步直接运行
-1. 解压本文件夹到任意干净目录（不要放进老项目）。
-2. 打开 **Cocos Dashboard** → 点击「打开」导入 `OtherworldLittleFarmV2` 文件夹（选择 Cocos Creator **3.8.8**）。
-3. 编辑器中打开 `assets/scenes/launch.scene`，直接点顶部「运行预览」：
-   - 顶部会显示青瓷背景与 `DBG` 调试条（已自动挂载 `GameApp` 与 `DebugPanel`）。
-   - 点 `DBG` 展开后可直接测试 `+1天 / +6天 / +100金 / +全灵植 / 印存档 / 重置档`，控制台会输出 `DataManager` 校验通过与当前节气状态。
+## 核心玩法与当前实装进度（V2.0 / V9）
+
+- **阔境国风主岛与节气种田**（`2880×1620` 拼装水彩大地图）
+  - 48 天四季 × 二十四节气生态，30 块分阶开荒耕地，支持长按连片浇水/播种/收获、离线上限生长与双槽安全存档。
+  - **三向无缝原画骨骼主角（`OverworldPlayerRigView`）**：基于手绘三视图像素级拆层，正面/侧面/背面平滑阻尼步态与挥臂交互；与地牢 360° 武器瞄准骨骼（`PlayerRigView`）解耦。
+  - **伴生灵宠「青云灵狐」（`SpiritFoxRigView`）**：主岛随行润田寻珍献礼、地牢自动吸附战利品、塔防自动跑动拾取天罡灵露。
+- **雅居室内装扮、灶棚灵膳与三河段垂钓**
+  - 独立室内网格家具摆放与舒心度祝福；室外灶棚烹饪灵膳/鱼汤；上游寒溪、中游荷塘（动态游鱼）、下游入海口 QTE 垂钓。
+  - 4 位核心 NPC（陆伯、江老、玄墨、阿棠）对话商店、万物图鉴与南岸码头修缮出海远航。
+- **异世界元气地牢**
+  - 双拇指战斗 HUD、多章节房间链、近战/远程/雷杖/飞剑匣等多派系国风武器、360° 团身翻滚与便携灵植；全章节小怪、精英统领与 20+ 首领均配备原生 Cocos 2D 骨骼动画。
+- **百关六大地形「封印防线」（V9 平衡完全体）**
+  - **100 关六大交互地形**：三路灵茵、五路灵脉（✦聚灵+32%）、碧玉水路、夜雾焦岩、玄冰导电径、太虚共鸣星坪（★星阵共鸣），悬停/点格即时显示精确数值提示。
+  - **27 种守卫灵植 + 一体融合哨塔**：含 8 大节庆绝品灵植；「撑天竹 / 紫霄竹 × 穿云笋」融合进化为一体手绘 **穿云翠竹哨塔 / 紫霄雷羽哨塔**（双发连矢 + 3 路跨行防空 1.5× 暴击 + 越障透雾 + 链雷弹射）。
+  - **48 种防线妖物/统领/妖王全骨骼**：校准全部原画朝向，22 种双腿交替真迈步（`rig3_*`）+ 3 种 360° 旋转车轮/抛石臂（`rig3w_*`）+ 驻足射击状态机。
+  - **四维平衡与战术道具**：黄金灵露经济曲线 + 四段式波次暖机 + 3×3 范围青花瓷鲜鱼香饵（每局限 2 次 + 1 次广告救急位）。
+- **激励广告与音频瘦身**
+  - 统一 `AdService` 与 [ad_config.json](assets/resources/catalogs/ad_config.json)（已配 7 个激励广告点位，当前为 `mock` 模式，可零代码改配置切换 TapTap 真实广告位）。
+  - 全目录 37 份音频已完成 96 kbps MP3 压缩（总计 `7.14 MB`）。
+
+## 工程目录概览
+
+```text
+assets/
+├── scenes/launch.scene              # 唯一入口场景（1280×720 横屏 Fit Height）
+├── resources/
+│   ├── art/                         # 858 份手绘水彩精灵与骨骼贴图（含 rig_ow_* / rig2_* / rig3_* / rig3w_*）
+│   ├── audio/                       # 4 首 96k MP3 BGM + 33 份低延迟 WAV 音效（7.14 MB）
+│   └── catalogs/                    # 静态配表（plants / fish / weapons / defense_stages / ad_config 等）
+└── scripts/
+    ├── app/                         # GameApp 启动入口
+    ├── core/                        # ArtLoader / AudioManager / DataManager / RigAnimator / Rig3Metadata / AdService / SaveManager
+    ├── gameplay/                    # farm / overworld / dungeon / defense / islands 核心系统
+    └── ui/                          # OverworldHUD / DefenseOverlay / DungeonOverlay / FishingOverlay / IndoorOverlay / VoyageOverlay
+docs/                                # 开发计划与美术规范文档
+extensions/taptap-minigame-tools/    # TapTap 小游戏构建转换插件
+```
+
+## 快速运行（Cocos Creator 3.8.8）
+
+1. 打开 **Cocos Dashboard** → 导入本项目目录，引擎版本选择 **Cocos Creator 3.8.8**。
+2. 打开场景 `assets/scenes/launch.scene`，点击顶部 **运行预览** 即可体验完整主岛、地牢与百关封印防线。
+3. 开发预览模式下右上角提供 `DBG` 调试条（支持跳天、加金币/全灵植、开关防线全卡试用、打印/重置存档）；正式构建发布版自动裁剪隐藏。
+
+## 相关文档
+
+- 开发进度与路线图：[docs/design/otherworld-little-farm-v2-dev-plan.md](docs/design/otherworld-little-farm-v2-dev-plan.md)
+- TapTap 小游戏构建与提审清单：[TAPTAP_RELEASE_CHECKLIST.md](TAPTAP_RELEASE_CHECKLIST.md)
+- 美术画风提示词参考：[docs/assets/v1-guofeng-art-assets-and-prompts.md](docs/assets/v1-guofeng-art-assets-and-prompts.md)
