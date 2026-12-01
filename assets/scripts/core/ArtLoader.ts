@@ -62,7 +62,16 @@ export class ArtLoader {
             ut.setContentSize(width, height);
             const sp = spNode.getComponent(Sprite) ?? spNode.addComponent(Sprite);
             sp.sizeMode = Sprite.SizeMode.CUSTOM;
-            sp.trim = !(artKey.startsWith('rig2_') || artKey.startsWith('boss_') || artKey.startsWith('fx_amb_'));
+            sp.trim = !(
+                artKey.startsWith('rig2_') ||
+                artKey.startsWith('rig3_') ||
+                artKey.startsWith('rig3w_') ||
+                artKey.startsWith('rig_ow_') ||
+                artKey.startsWith('rig_fox_') ||
+                artKey.startsWith('boss_') ||
+                artKey.startsWith('fx_amb_') ||
+                artKey.startsWith('def_unit_')
+            );
             sp.spriteFrame = sf;
             onLoaded?.();
         });

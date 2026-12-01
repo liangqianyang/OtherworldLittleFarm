@@ -36,7 +36,7 @@ import { ELITE_AFFIX_LABELS, getEnemyAttackPattern, type EliteAffixId, type Enem
 import { SpiritQiSystem } from '../gameplay/farm/SpiritQiSystem';
 import { AdService } from '../platform/AdService';
 import { CodexSystem } from '../core/CodexSystem';
-import { MonsterRigView, PlayerRigView } from '../core/RigAnimator';
+import { MonsterRigView, PlayerRigView, SpiritFoxRigView } from '../core/RigAnimator';
 import {
     DUNGEON_BIOMES,
     DUNGEON_TOTAL_STAGES,
@@ -589,6 +589,10 @@ export class DungeonOverlay extends Component {
     private _spriteBursts: SpriteFxBurst[] = [];
     private _hitStopTimer = 0;
     private _drops: DropOrb[] = [];
+    private _dngPetNode!: Node;
+    private _dngPetRig!: SpiritFoxRigView;
+    private _dngPetX = 0;
+    private _dngPetY = 0;
     private _floatTexts: FloatTextFx[] = [];
     private _crateNodes: { crateIdx: number; node: Node }[] = [];
     private _chestNode: Node | null = null;
@@ -890,6 +894,10 @@ export class DungeonOverlay extends Component {
         this._playerWeaponPivot = this._uiNode('LegacyWpnPivot', this._playerNode);
         this._playerWeaponPivot.active = false;
         this._playerWeaponSpriteNode = this._uiNode('LegacyWpnSpr', this._playerWeaponPivot);
+
+        // 伴生灵宠·青云灵狐（地牢无敌三向五关节骨骼随行，自动飞扑拾取全屋掉落物！）
+        this._dngPetNode = this._uiNode('DungeonSpiritFox', this._entityLayer);
+        this._dngPetRig = new SpiritFoxRigView(this._dngPetNode, 0.94);
 
         // 左侧触控摇杆
         const joyPad = this._uiNode('JoyPad', this._root);
@@ -1475,6 +1483,9 @@ export class DungeonOverlay extends Component {
         this._spikeNodes = this._roomSpikeMap.get(startRoom.key) ?? [];
         this._px = startRoom.worldX;
         this._py = startRoom.worldY;
+        this._dngPetX = this._px - 38;
+        this._dngPetY = this._py - 12;
+        if (this._dngPetNode) this._dngPetNode.setPosition(this._dngPetX, this._dngPetY, 0);
         this._camX = this._px;
         this._camY = this._py;
         this._playerNode.setPosition(this._px, this._py, 0);
@@ -1482,6 +1493,8 @@ export class DungeonOverlay extends Component {
 
         this._rebuildDoorLabels();
         this._redrawMinimap();
+        for (const s of this._bagSlots) s.cd = 0;
+        this._refreshBagHudLabels();
         this._refreshHud();
         this._showBanner(`${this._stageCfg.biome.name} ${this._stageCfg.label} · 整层无缝探索`);
     }
@@ -1932,6 +1945,7 @@ export class DungeonOverlay extends Component {
         } else if (room.type === 'reforge') {
             this._showBanner('玄铁重铸炉 · 12金随机重铸高阶武器（每炉限用2次，必出更高品质）');
         } else if ((room.type === 'portal' || room.type === 'boss') && room.cleared) {
+            if (room.type === 'boss') this._setRoomGatesLocked(room.key, true);
             room.portalActive = true;
             this._spawnPortalVisual();
         }
@@ -1944,7 +1958,7 @@ export class DungeonOverlay extends Component {
     private _rebuildDoorLabels(): void {
         this._doorLabelsLayer.removeAllChildren();
         const room = this._floorMap.rooms.get(this._curRoomKey);
-        if (!room) return;
+        if (!room || room.type === 'boss') return;
         const dirs: Dir4[] = ['N', 'S', 'W', 'E'];
         for (const d of dirs) {
             const targetKey = room.doors[d];
@@ -1987,7 +2001,7 @@ export class DungeonOverlay extends Component {
     private _isPointWalkable(x: number, y: number, pad: number): boolean {
         const curRoom = this._floorMap?.rooms.get(this._curRoomKey);
         if (!curRoom) return false;
-        if (!curRoom.cleared) {
+        if (!curRoom.cleared || curRoom.type === 'boss') {
             return (
                 Math.abs(x - curRoom.worldX) <= curRoom.halfW - pad &&
                 Math.abs(y - curRoom.worldY) <= curRoom.halfH - pad
@@ -3153,6 +3167,7 @@ export class DungeonOverlay extends Component {
     }
 
     private _stepPlayer(dt: number): void {
+        this._tickPortableBag(dt);
         if (this._atkCd > 0) this._atkCd -= dt;
         if (this._lowManaTipCd > 0) this._lowManaTipCd = Math.max(0, this._lowManaTipCd - dt);
         if (this._dodgeCd > 0) this._dodgeCd -= dt;
@@ -3244,7 +3259,7 @@ export class DungeonOverlay extends Component {
             this._py = nextY;
         }
         const activeRoom = this._floorMap?.rooms.get(this._curRoomKey);
-        if (activeRoom && !activeRoom.cleared) {
+        if (activeRoom && (!activeRoom.cleared || activeRoom.type === 'boss')) {
             this._px = Math.max(activeRoom.worldX - activeRoom.halfW + PLAYER_RADIUS, Math.min(activeRoom.worldX + activeRoom.halfW - PLAYER_RADIUS, this._px));
             this._py = Math.max(activeRoom.worldY - activeRoom.halfH + PLAYER_RADIUS, Math.min(activeRoom.worldY + activeRoom.halfH - PLAYER_RADIUS, this._py));
         }
@@ -4398,6 +4413,48 @@ export class DungeonOverlay extends Component {
     private _stepDropsAndFx(dt: number): void {
         this._stepBiomeAmbientParticles(dt);
         this._stepPortableDeployables(dt);
+
+        const app = GameApp.inst;
+        const petActive = app?.saveData.farm.petAdopted !== false;
+        const petCollar = !!app?.saveData.farm.petCollarUpgraded;
+        if (this._dngPetNode) this._dngPetNode.active = petActive;
+
+        // 寻找最值得青云灵狐飞扑拾取的战利品（回血丹仅在主角不满血时拾取，满血留地绝不浪费！）
+        let petTargetDrop: DropOrb | null = null;
+        if (petActive) {
+            let bestDist = 560;
+            for (const cand of this._drops) {
+                if (cand.z >= 20) continue;
+                if (cand.kind === 'heal' && this._hp >= this._maxHp) continue;
+                const dFox = Math.hypot(cand.x - this._dngPetX, cand.y - this._dngPetY);
+                if (dFox < bestDist && Math.hypot(cand.x - this._px, cand.y - this._py) < 620) {
+                    bestDist = dFox;
+                    petTargetDrop = cand;
+                }
+            }
+            const goalX = petTargetDrop ? petTargetDrop.x : this._px - 38;
+            const goalY = petTargetDrop ? petTargetDrop.y : this._py - 14;
+            const fdx = goalX - this._dngPetX;
+            const fdy = goalY - this._dngPetY;
+            const fd = Math.hypot(fdx, fdy);
+            const foxSpd = (petCollar ? 540 : 390) * (petTargetDrop ? 1.15 : 0.85);
+            const foxMoving = fd > 4;
+            if (foxMoving) {
+                const step = Math.min(fd, foxSpd * dt);
+                this._dngPetX += (fdx / fd) * step;
+                this._dngPetY += (fdy / fd) * step;
+            }
+            this._dngPetNode?.setPosition(this._dngPetX, this._dngPetY, 0);
+            this._dngPetRig?.step({
+                dt,
+                moving: foxMoving,
+                moveDx: fdx,
+                moveDy: fdy,
+                excited: !!petTargetDrop,
+                pickupSnap: !!petTargetDrop && fd < 26,
+            });
+        }
+
         const keptDrops: DropOrb[] = [];
         for (const d of this._drops) {
             d.life -= dt;
@@ -4419,7 +4476,8 @@ export class DungeonOverlay extends Component {
             const dx = this._px - d.x;
             const dy = this._py - d.y;
             const dist = Math.max(1, Math.hypot(dx, dy));
-            if (dist < 185 && d.z < 12) {
+            const skipHealPull = d.kind === 'heal' && this._hp >= this._maxHp;
+            if (!skipHealPull && dist < 185 && d.z < 12) {
                 const pull = (1 - dist / 185) * 480 + 180;
                 d.x += (dx / dist) * pull * dt;
                 d.y += (dy / dist) * pull * dt;
@@ -4433,13 +4491,16 @@ export class DungeonOverlay extends Component {
                 const pulse = 1 + Math.sin(this._fxTime * 6 + d.y) * 0.08;
                 d.node.setScale(pulse, pulse, 1);
             }
-            if (dist < 28) {
+            const foxDist = petActive ? Math.hypot(this._dngPetX - d.x, this._dngPetY - d.y) : 9999;
+            if (!skipHealPull && (dist < 28 || (d.z < 18 && foxDist < 34))) {
+                const fxX = d.x;
+                const fxY = d.y;
                 if (d.node?.isValid) d.node.destroy();
                 AudioManager.inst.playSfx('coin');
-                this._spawnSpriteFx('fx_burst_explosion', this._px, this._py + 8, 34, 34, Math.random() * 360, 0.14, 0.5, 1.0, 90, new Color(255, 240, 165, 200));
+                this._spawnSpriteFx('fx_burst_explosion', fxX, fxY + 8, 34, 34, Math.random() * 360, 0.14, 0.5, 1.0, 90, new Color(255, 240, 165, 200));
                 if (d.kind === 'gold') {
                     this._runGold += d.amount;
-                    this._spawnFloatText(this._px, this._py + 30, `+${d.amount} 金`, new Color(252, 220, 96, 255), 13);
+                    this._spawnFloatText(fxX, fxY + 26, `+${d.amount} 金`, new Color(252, 220, 96, 255), 13);
                 } else if (d.kind === 'energy') {
                     this._energy = Math.min(this._maxEnergy, this._energy + d.amount);
                 } else if (d.kind === 'heal') {
@@ -4447,7 +4508,7 @@ export class DungeonOverlay extends Component {
                     this._spawnFloatText(this._px, this._py + 34, `+${d.amount} 生命`, new Color(102, 244, 146, 255), 14);
                 } else if (d.kind === 'iron') {
                     this._runIron += d.amount;
-                    this._spawnFloatText(this._px, this._py + 36, `+${d.amount} 玄铁`, new Color(180, 224, 255, 255), 14);
+                    this._spawnFloatText(fxX, fxY + 28, `+${d.amount} 玄铁`, new Color(180, 224, 255, 255), 14);
                 }
                 continue;
             }
@@ -4571,7 +4632,11 @@ export class DungeonOverlay extends Component {
                 this._spawnNextWave();
             } else {
                 room.cleared = true;
-                this._setRoomGatesLocked(room.key, false);
+                if (room.type !== 'boss') {
+                    this._setRoomGatesLocked(room.key, false);
+                } else {
+                    this._setRoomGatesLocked(room.key, true);
+                }
                 this._projectiles = this._projectiles.filter((p) => {
                     if (!p.fromPlayer) {
                         if (p.node?.isValid) p.node.destroy();
@@ -4581,7 +4646,7 @@ export class DungeonOverlay extends Component {
                 });
                 this._rebuildDoorLabels();
                 this._redrawMinimap();
-                this._showBanner('房间清理完毕 · 封印门闸已开启');
+                this._showBanner(room.type === 'boss' ? '首领讨伐完毕 · 下层传送门已开启！' : '房间清理完毕 · 封印门闸已开启');
                 AudioManager.inst.playSfx('room_clear');
 
                 if (room.type === 'portal' || room.type === 'boss') {
@@ -4592,7 +4657,7 @@ export class DungeonOverlay extends Component {
             }
         }
 
-        if (room.cleared) {
+        if (room.cleared && room.type !== 'boss') {
             for (const candidate of this._floorMap.rooms.values()) {
                 if (candidate.key === this._curRoomKey) continue;
                 // 玩家走到走廊中段靠近门洞（距房间边界 140px 内）就提前揭开迷雾，绝不出现人走进黑块里的情况！

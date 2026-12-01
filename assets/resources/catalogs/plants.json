@@ -795,7 +795,14 @@
         "herb",
         "detox"
       ],
-      "defense": null,
+      "defense": {
+        "role": "healer_ward",
+        "perennialRegrowSec": 0,
+        "aoeRadiusTiles": 1.8,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "instant_elixir",
         "restoreMana": 40,
@@ -835,7 +842,17 @@
         "grain",
         "burst"
       ],
-      "defense": null,
+      "defense": {
+        "role": "kernel_lobber",
+        "perennialRegrowSec": 0,
+        "damage": 18,
+        "attackIntervalSec": 1.65,
+        "rangeTiles": 8.5,
+        "canHitAir": false,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "portable_turret",
         "damage": 16,
@@ -876,7 +893,23 @@
         "nut",
         "shield"
       ],
-      "defense": null,
+      "defense": {
+        "role": "dual_bruiser",
+        "perennialRegrowSec": 0,
+        "damage": 16,
+        "attackIntervalSec": 1.35,
+        "rangeTiles": 5.5,
+        "canHitAir": false,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": [
+          {
+            "neighborId": "flame_pepper",
+            "effect": "flaming_arrows",
+            "bonusMult": 1.25
+          }
+        ]
+      },
       "dungeonUse": {
         "type": "deployable_cover",
         "blockBulletsSec": 5.0,
@@ -918,7 +951,17 @@
         "lotus",
         "root"
       ],
-      "defense": null,
+      "defense": {
+        "role": "pierce_cannon",
+        "perennialRegrowSec": 0,
+        "damage": 34,
+        "attackIntervalSec": 1.9,
+        "rangeTiles": 6.5,
+        "canHitAir": false,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": null,
       "weaponEnchant": null,
       "description": "生于灵泉浅滩的脆嫩莲藕，可制桂花糯米藕与莲藕连环炮。"
@@ -1085,7 +1128,13 @@
         "melon",
         "shield"
       ],
-      "defense": null,
+      "defense": {
+        "role": "shield_wall",
+        "perennialRegrowSec": 0,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "deployable_cover",
         "blockBulletsSec": 7.0,
@@ -1128,7 +1177,13 @@
         "melon",
         "decor"
       ],
-      "defense": null,
+      "defense": {
+        "role": "outer_shell",
+        "perennialRegrowSec": 0,
+        "canStackOn": true,
+        "allowsStackAbove": true,
+        "synergies": []
+      },
       "dungeonUse": null,
       "weaponEnchant": null,
       "description": "硕大圆润的金纹灵瓜，既可炖汤也能雕作秋夜南瓜门灯。"
@@ -1295,7 +1350,17 @@
         "mushroom",
         "poison"
       ],
-      "defense": null,
+      "defense": {
+        "role": "venom_fume",
+        "perennialRegrowSec": 0,
+        "damage": 20,
+        "attackIntervalSec": 1.45,
+        "rangeTiles": 3.4,
+        "canHitAir": false,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "throwable_grenade",
         "damage": 65,
@@ -1339,7 +1404,19 @@
         "flower",
         "frost"
       ],
-      "defense": null,
+      "defense": {
+        "role": "frost_lobber",
+        "perennialRegrowSec": 0,
+        "damage": 38,
+        "attackIntervalSec": 2.1,
+        "rangeTiles": 8.5,
+        "aoeRadiusTiles": 1.5,
+        "slowFactor": 0.48,
+        "canHitAir": true,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": null,
       "weaponEnchant": null,
       "description": "霜降绽放的冰心梅果，可淬炼寒系兵器或制防寒灵饮。"
@@ -1508,7 +1585,14 @@
         "lotus",
         "frost"
       ],
-      "defense": null,
+      "defense": {
+        "role": "instant_freeze_all",
+        "perennialRegrowSec": 0,
+        "slowFactor": 0.5,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "throwable_frost_ring",
         "freezeSec": 3.5,
@@ -1587,7 +1671,16 @@
         "bamboo",
         "lightning"
       ],
-      "defense": null,
+      "defense": {
+        "role": "thunder_platform",
+        "perennialRegrowSec": 0,
+        "damage": 28,
+        "attackIntervalSec": 2.2,
+        "elevationLevel": 1,
+        "canStackOn": false,
+        "allowsStackAbove": true,
+        "synergies": []
+      },
       "dungeonUse": null,
       "weaponEnchant": null,
       "description": "蕴含紫霄神雷的高阶竹材，是终局雷系兵器与高阶防线核心。"
@@ -1622,7 +1715,17 @@
         "flower",
         "spirit"
       ],
-      "defense": null,
+      "defense": {
+        "role": "star_5way",
+        "perennialRegrowSec": 0,
+        "damage": 24,
+        "attackIntervalSec": 1.6,
+        "rangeTiles": 8.5,
+        "canHitAir": true,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "throwable_grenade",
         "damage": 130,
@@ -1665,7 +1768,15 @@
         "festival",
         "fire"
       ],
-      "defense": null,
+      "defense": {
+        "role": "instant_cherry_bomb",
+        "perennialRegrowSec": 0,
+        "damage": 360,
+        "aoeRadiusTiles": 1.9,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "throwable_grenade",
         "damage": 160,
@@ -1708,7 +1819,15 @@
         "festival",
         "light"
       ],
-      "defense": null,
+      "defense": {
+        "role": "lantern_sun_producer",
+        "perennialRegrowSec": 0,
+        "aoeRadiusTiles": 1.8,
+        "allyAttackSpeedMult": 1.2,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "instant_elixir",
         "restoreMana": 120,
@@ -1750,7 +1869,14 @@
         "festival",
         "herb"
       ],
-      "defense": null,
+      "defense": {
+        "role": "row_cleanse_wave",
+        "perennialRegrowSec": 0,
+        "knockback": 1.2,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "instant_elixir",
         "restoreMana": 90,
@@ -1792,7 +1918,17 @@
         "festival",
         "detox"
       ],
-      "defense": null,
+      "defense": {
+        "role": "homing_cattail",
+        "perennialRegrowSec": 0,
+        "damage": 26,
+        "attackIntervalSec": 1.15,
+        "rangeTiles": 12.0,
+        "canHitAir": true,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "throwable_grenade",
         "damage": 155,
@@ -1835,7 +1971,15 @@
         "festival",
         "spirit"
       ],
-      "defense": null,
+      "defense": {
+        "role": "spikeweed_vine",
+        "perennialRegrowSec": 0,
+        "damage": 22,
+        "attackIntervalSec": 0.9,
+        "canStackOn": false,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "throwable_frost_ring",
         "freezeSec": 4.5,
@@ -1877,7 +2021,14 @@
         "festival",
         "moon"
       ],
-      "defense": null,
+      "defense": {
+        "role": "global_moon_aura",
+        "perennialRegrowSec": 0,
+        "allyAttackSpeedMult": 1.2,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "instant_elixir",
         "restoreMana": 140,
@@ -1919,7 +2070,15 @@
         "festival",
         "shield"
       ],
-      "defense": null,
+      "defense": {
+        "role": "thorns_paladin",
+        "perennialRegrowSec": 0,
+        "damage": 26,
+        "knockback": 1.0,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "deployable_cover",
         "blockBulletsSec": 8.0,
@@ -1961,7 +2120,18 @@
         "festival",
         "frost"
       ],
-      "defense": null,
+      "defense": {
+        "role": "artillery_king",
+        "perennialRegrowSec": 0,
+        "damage": 78,
+        "attackIntervalSec": 2.8,
+        "aoeRadiusTiles": 1.8,
+        "slowFactor": 0.45,
+        "canHitAir": true,
+        "canStackOn": true,
+        "allowsStackAbove": false,
+        "synergies": []
+      },
       "dungeonUse": {
         "type": "throwable_grenade",
         "damage": 185,

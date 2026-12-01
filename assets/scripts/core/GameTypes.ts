@@ -19,6 +19,8 @@ export type SpiritQiTierId = 'abundant' | 'steady' | 'deficit' | 'depleted';
 /** V3 激励广告标准点位 ID */
 export type AdPlacementId =
     | 'ad_dungeon_revive'
+    | 'ad_defense_revive'
+    | 'ad_defense_bait'
     | 'ad_farm_accelerate'
     | 'ad_qi_emergency'
     | 'ad_battle_double'
@@ -38,6 +40,32 @@ export type DefenseBiomeId =
     | 'frost_conduit'
     | 'dual_rift_finale';
 
+export type DefenseMobId =
+    | 'imp'
+    | 'golem'
+    | 'fly_ink'
+    | 'wall_jumper'
+    | 'burrower'
+    | 'cart_boar'
+    | 'bell_shaman'
+    | 'giant_carrier'
+    | 'door_shield'
+    | 'dew_thief'
+    | 'catapult_cart'
+    | 'bamboo_archer'
+    | 'fire_taoist'
+    | 'bomb_ember'
+    | 'clock_bomb'
+    | 'frost_guard'
+    | 'coral_crab'
+    | 'kelp_guard'
+    | 'pearl_jelly'
+    | 'venom_frog'
+    | 'star_knight'
+    | 'void_phoenix'
+    | 'elite'
+    | 'boss';
+
 export interface DefenseStageDef {
     id: string;
     stageNumber: number;
@@ -49,10 +77,18 @@ export interface DefenseStageDef {
     waves: number;
     hpMult: number;
     speedMult: number;
-    monsterPreview: ('imp' | 'golem' | 'fly_ink' | 'wall_jumper' | 'burrower' | 'boss')[];
+    monsterPreview: DefenseMobId[];
     waterRows: number[];
     rockCells: [number, number][];
     leylineCells: [number, number][];
+    /** 四阶夜雾焦岩：右侧迷雾遮蔽列（如 [6, 7, 8]），种灯笼果/炎椒藤/青玉艾可驱散 */
+    fogCols?: number[];
+    /** 五阶玄冰导电径：结冰导电行（如 [1, 3]），滑行怪提速，冰雷攻击增伤+额外弹射 */
+    iceRows?: number[];
+    /** 六阶太虚共鸣星坪：星阵共鸣格，阵眼同种守卫共享攻速与护盾祝福 */
+    starCells?: [number, number][];
+    /** 本关破阵推荐克制守卫 ID（供战前沙盘提示、广告借卡优先推荐与败北复盘） */
+    recommendCards?: string[];
     dualRift: boolean;
     rewardGold: number;
     rewardShards: number;
@@ -359,6 +395,7 @@ export interface SaveDataV2 {
         auraScore: number;
         toolLevel?: 1 | 2 | 3;
         petAdopted?: boolean;
+        petCollarUpgraded?: boolean;
         pondFishIds?: string[];
     };
     indoor: {
@@ -377,7 +414,10 @@ export interface SaveDataV2 {
         highestClearedStage?: number;
         selectedStage?: number;
         selectedLoadout?: string[];
+        loadoutInitialized?: boolean;
         borrowedTrialPlantId?: string | null;
+        debugUnlockAllCards?: boolean;
+        petAutoDew?: boolean;
     };
     dungeon: {
         unlockedWeapons: string[];

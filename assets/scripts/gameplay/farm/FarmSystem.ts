@@ -75,18 +75,20 @@ export class FarmSystem {
             }
         }
 
-        // V1.1 国风灵宠·青云小狐：晨起自动润泽最多 6 块已播灵植并滋养主岛灵脉
-        if (app.saveData.farm.petAdopted) {
+        // V1.2 国风伴生灵宠·青云灵狐：晨起自动润泽 8 块（佩戴金铃项圈 12 块）已播灵植并滋养主岛灵脉
+        if (app.saveData.farm.petAdopted !== false) {
+            const collar = !!app.saveData.farm.petCollarUpgraded;
+            const maxWater = collar ? 12 : 8;
             let petWatered = 0;
             for (const plot of app.saveData.farm.plots) {
                 if (plot.plantId && !this.isMature(plot) && plot.wateredOnDay !== ev.dayIndex) {
                     plot.wateredOnDay = ev.dayIndex;
                     petWatered += 1;
                     changed = true;
-                    if (petWatered >= 6) break;
+                    if (petWatered >= maxWater) break;
                 }
             }
-            SpiritQiSystem.inst.addQi(4, 'pet_fox');
+            SpiritQiSystem.inst.addQi(collar ? 8 : 5, 'pet_fox');
             changed = true;
         }
 

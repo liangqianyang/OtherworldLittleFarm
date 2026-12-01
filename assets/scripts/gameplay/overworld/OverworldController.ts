@@ -38,7 +38,8 @@ import { SettingsOverlay } from '../../ui/SettingsOverlay';
 import { OverworldHUD } from '../../ui/OverworldHUD';
 import { VoyageOverlay } from '../../ui/VoyageOverlay';
 import { ArtLoader } from '../../core/ArtLoader';
-import { PlayerRigView } from '../../core/RigAnimator';
+import { AudioManager } from '../../core/AudioManager';
+import { OverworldPlayerRigView, SpiritFoxRigView } from '../../core/RigAnimator';
 
 const { ccclass } = _decorator;
 
@@ -241,11 +242,17 @@ export class OverworldController extends Component {
     private _obstaclesLayer!: Node;
     private _playerNode!: Node;
     private _playerBody!: Node;
-    private _playerRig!: PlayerRigView;
+    private _playerRig!: OverworldPlayerRigView;
     private _actionAnimTimer = 0;
     private _bridgeFrontRail!: Node;
     private _petNode!: Node;
+    private _petRig!: SpiritFoxRigView;
     private _petPos = new Vec2(180, -90);
+    private _petGiftBadge!: Node;
+    private _petGiftLbl!: Label;
+    private _petForageTimer = 18;
+    private _petGiftReady = false;
+    private _petRewardShowTimer = 0;
     private _dockOldNode!: Node;
     private _dockSailNode!: Node;
     private _joyBase!: Node;
@@ -416,15 +423,32 @@ export class OverworldController extends Component {
 
         this._buildPlayer();
 
-        // V1.1 国风灵宠·青云小狐随行节点
+        // V1.2 国风伴生灵宠·青云灵狐（主岛三向五关节全骨骼随行 + 嗅探寻珍献礼）
         this._petNode = this._uiNode('SpiritPet', this._worldRoot);
-        this._petNode.setPosition(this._petPos.x, this._petPos.y, 0);
-        const petShadow = this._uiNode('Shadow', this._petNode).addComponent(Graphics);
-        petShadow.fillColor = new Color(24, 38, 32, 65);
-        petShadow.ellipse(0, -18, 15, 6);
-        petShadow.fill();
-        ArtLoader.applySprite(this._petNode, 'pet_spirit_fox', 52, 54);
-        this._petNode.active = false;
+        this._petNode.setPosition(this._petPos.x, this._petPos.y + 20, 0);
+        this._petRig = new SpiritFoxRigView(this._petNode, 1.06);
+
+        this._petGiftBadge = this._uiNode('PetGiftBadge', this._petNode);
+        this._petGiftBadge.setPosition(0, 38, 0);
+        this._petGiftBadge.addComponent(UITransform).setContentSize(116, 26);
+        const pbg = this._petGiftBadge.addComponent(Graphics);
+        pbg.fillColor = new Color(36, 28, 20, 228);
+        pbg.strokeColor = new Color(248, 212, 106, 240);
+        pbg.lineWidth = 1.6;
+        pbg.roundRect(-58, -13, 116, 26, 8);
+        pbg.fill();
+        pbg.stroke();
+        const plNode = this._uiNode('GiftLbl', this._petGiftBadge);
+        plNode.addComponent(UITransform).setContentSize(140, 24);
+        this._petGiftLbl = plNode.addComponent(Label);
+        this._petGiftLbl.string = '✦ 灵狐献宝!';
+        this._petGiftLbl.fontSize = 11;
+        this._petGiftLbl.lineHeight = 16;
+        this._petGiftLbl.isBold = true;
+        this._petGiftLbl.color = new Color(255, 238, 152, 255);
+        this._petGiftBadge.active = false;
+        this._petGiftBadge.on(Node.EventType.TOUCH_END, () => this._claimPetOverworldGift());
+        this._petNode.active = true;
 
         // 木桥前侧栏杆遮挡层（过桥时盖在主角脚踝前）
         this._bridgeFrontRail = this._uiNode('BridgeFrontRail', this._worldRoot);
@@ -678,9 +702,9 @@ export class OverworldController extends Component {
         this._playerNode.setPosition(this._playerPos.x, this._playerPos.y, 0);
 
         this._playerBody = this._uiNode('Body', this._playerNode);
-        this._playerBody.setPosition(0, 26, 0);
-        this._playerBody.setScale(1.18, 1.18, 1);
-        this._playerRig = new PlayerRigView(this._playerBody);
+        this._playerBody.setPosition(0, 38, 0);
+        this._playerBody.setScale(1.04, 1.04, 1);
+        this._playerRig = new OverworldPlayerRigView(this._playerBody);
     }
 
     /** 触发主岛浇水/砍树/收获时的骨骼挥臂交互动画 */
@@ -773,7 +797,7 @@ export class OverworldController extends Component {
         const app = GameApp.inst;
         if (!app?.ready) return;
 
-        if (this._petNode) this._petNode.active = !!app.saveData.farm.petAdopted;
+        if (this._petNode) this._petNode.active = app.saveData.farm.petAdopted !== false;
         const dockOk = !!app.saveData.islands.dockRepaired;
         if (this._dockOldNode) this._dockOldNode.active = !dockOk;
         if (this._dockSailNode) this._dockSailNode.active = dockOk;
@@ -1304,22 +1328,131 @@ export class OverworldController extends Component {
         }
         this._smokePuffs = this._smokePuffs.filter((s) => s.life > 0);
 
-        // 5. 灵宠·青云小狐随行
+        // 5. 伴生灵宠·青云灵狐随行与主岛寻珍献礼
         if (this._petNode && this._petNode.active) {
-            const dx = this._playerPos.x - 44 * this._facingX - this._petPos.x;
-            const dy = this._playerPos.y - 16 - this._petPos.y;
+            const app = GameApp.inst;
+            const collar = !!app?.saveData.farm.petCollarUpgraded;
+            if (this._petRewardShowTimer > 0) {
+                this._petRewardShowTimer -= dt;
+                if (this._petRewardShowTimer <= 0 && !this._petGiftReady) {
+                    this._petGiftBadge.active = false;
+                }
+            } else if (!this._petGiftReady) {
+                this._petForageTimer -= dt;
+                if (this._petForageTimer <= 0) {
+                    this._petGiftReady = true;
+                    this._petGiftLbl.string = '✦ 灵狐献宝!';
+                    this._petGiftLbl.color = new Color(255, 238, 152, 255);
+                    this._petGiftBadge.active = true;
+                }
+            }
+
+            // 按主人正/背/侧朝向智能随行（上下台阶自动切背向/正向，绝不横着蟹行！）
+            let followOffX = -44 * this._facingX;
+            let followOffY = -12;
+            if (this._facingDir === 'back') {
+                followOffX = -18;
+                followOffY = -42;
+            } else if (this._facingDir === 'front') {
+                followOffX = -24;
+                followOffY = 34;
+            }
+            const targetX = this._petGiftReady ? this._petPos.x : this._playerPos.x + followOffX;
+            const targetY = this._petGiftReady ? this._petPos.y : this._playerPos.y + followOffY;
+            const dx = targetX - this._petPos.x;
+            const dy = targetY - this._petPos.y;
             const d = Math.hypot(dx, dy);
-            if (d > 16) {
-                const step = Math.min(d, 185 * dt);
+            const foxMoving = !this._petGiftReady && d > 14;
+            if (foxMoving) {
+                const spd = collar ? 245 : 195;
+                const step = Math.min(d, spd * dt);
                 this._petPos.x += (dx / d) * step;
                 this._petPos.y += (dy / d) * step;
-                const hop = Math.abs(Math.sin(this._ambientTime * 8)) * 4;
-                this._petNode.setPosition(this._petPos.x, this._petPos.y + 22 + hop, 0);
-                this._petNode.setScale(dx < -2 ? -1 : 1, 1, 1);
-            } else {
-                this._petNode.setPosition(this._petPos.x, this._petPos.y + 22, 0);
+            }
+            // 过拱桥时灵狐同步抬升桥拱高度
+            let petArchLift = 0;
+            if (this._petPos.x >= -560 && this._petPos.x <= -250 && this._petPos.y >= -46 && this._petPos.y <= 16) {
+                const pt = (this._petPos.x - -560) / 310;
+                petArchLift = Math.sin(pt * Math.PI) * 14;
+            }
+            this._petNode.setPosition(this._petPos.x, this._petPos.y + 20 + petArchLift, 0);
+
+            // 按 Y 坐标实时校正主角与青云灵狐的前后遮挡层级（Y 越小越靠前，杜绝身后灵狐踩到主角头顶！）
+            const pIdx = this._playerNode.getSiblingIndex();
+            const fIdx = this._petNode.getSiblingIndex();
+            if (this._petPos.y > this._playerPos.y + 2 && fIdx > pIdx) {
+                this._petNode.setSiblingIndex(pIdx);
+            } else if (this._petPos.y < this._playerPos.y - 2 && fIdx < pIdx) {
+                this._playerNode.setSiblingIndex(fIdx);
+            }
+
+            // 停下时侧身与主角同向，正面/背面时温柔朝向主角，不再背对空气！
+            const desiredIdleFace = this._facingDir === 'side'
+                ? this._facingX
+                : (this._playerPos.x >= this._petPos.x ? 1 : -1);
+            this._petRig?.step({
+                dt,
+                moving: foxMoving,
+                moveDx: dx,
+                moveDy: dy,
+                idleFacingX: desiredIdleFace,
+                excited: this._petGiftReady || this._petRewardShowTimer > 0,
+            });
+
+            if (this._petGiftBadge.active) {
+                this._petGiftBadge.setPosition(0, 38 + Math.sin(this._ambientTime * 5) * 2.5, 0);
+            }
+            if (this._petGiftReady && Math.hypot(this._playerPos.x - this._petPos.x, this._playerPos.y - this._petPos.y) < 58) {
+                this._claimPetOverworldGift();
             }
         }
+    }
+
+    private _claimPetOverworldGift(): void {
+        if (!this._petGiftReady) return;
+        const app = GameApp.inst;
+        if (!app?.ready) return;
+        this._petGiftReady = false;
+        const collar = !!app.saveData.farm.petCollarUpgraded;
+        this._petForageTimer = collar ? 26 : 40;
+
+        AudioManager.inst.playSfx('coin');
+        const roll = Math.random();
+        let rewardText = '';
+        if (roll < 0.34) {
+            const g = collar ? 28 : 18;
+            app.addGold(g);
+            rewardText = `🦊 献上铜钱 +${g}金`;
+        } else if (roll < 0.65) {
+            app.addItem('accel_wood_ash', 1);
+            rewardText = '🦊 刨出草木灰×1';
+        } else if (roll < 0.85) {
+            app.addItem('wood', 2);
+            app.addItem('stone', 1);
+            rewardText = '🦊 衔来灵木×2 青石×1';
+        } else {
+            const seeds = FarmSystem.inst.getAvailableSeeds();
+            if (seeds.length > 0) {
+                const pick = seeds[Math.floor(Math.random() * seeds.length)];
+                app.addItem(pick.seedItemId, 1);
+                rewardText = `🦊 觅得${pick.plant.name}种子×1`;
+            } else {
+                const commonPlants = DataManager.inst.getAllPlants().filter((p) => !p.tier || p.tier === 'common' || p.tier === 'spirit');
+                const fallback = commonPlants[Math.floor(Math.random() * Math.max(1, commonPlants.length))];
+                if (fallback) {
+                    app.addItem(`${fallback.id}_seed`, 1);
+                    rewardText = `🦊 觅得${fallback.name}种子×1`;
+                } else {
+                    app.addGold(22);
+                    rewardText = '🦊 献上铜钱 +22金';
+                }
+            }
+        }
+        app.persist('pet_forage_gift');
+        this._petGiftLbl.string = rewardText;
+        this._petGiftLbl.color = new Color(158, 252, 184, 255);
+        this._petGiftBadge.active = true;
+        this._petRewardShowTimer = 2.6;
     }
 
     private _updateNearestTarget(): void {

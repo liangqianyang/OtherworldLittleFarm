@@ -7,6 +7,7 @@
 
 import { Color, Graphics, Layers, Node, Sprite, SpriteFrame } from 'cc';
 import { ArtLoader } from './ArtLoader';
+import { RIG3_BIPED_META, RIG3_WHEELED_META, type Rig3BipedMeta, type Rig3WheeledMeta } from './Rig3Metadata';
 import { type WeaponDef } from '../gameplay/dungeon/DungeonWeapons';
 import { type EnemyArchetype, type EnemyKind } from '../gameplay/dungeon/DungeonConfig';
 
@@ -272,6 +273,11 @@ export class PlayerRigView {
         this._handWeaponSlot.angle = -90;
     }
 
+    private _setLimbTint(joint: Node, color: Color): void {
+        const sp = joint.getChildByName('Spr')?.getChildByName('ArtSprite')?.getComponent(Sprite);
+        if (sp) sp.color = color;
+    }
+
     private _applyDirectionSprites(dir: 'side' | 'front' | 'back'): void {
         const hSp = this._head.getChildByName('ArtSprite')?.getComponent(Sprite);
         const hSf = this._headFrames[dir];
@@ -281,36 +287,66 @@ export class PlayerRigView {
         const tSf = this._torsoFrames[dir];
         if (tSp && tSf && tSp.spriteFrame !== tSf) tSp.spriteFrame = tSf;
 
+        const isFrontOrBack = dir !== 'side';
+        const farShade = new Color(214, 210, 204, 255);
+        this._setLimbTint(this._legBack, isFrontOrBack ? Color.WHITE : farShade);
+        this._setLimbTint(this._armBack, isFrontOrBack ? Color.WHITE : farShade);
+
+        // 确保正/背视角下右臂始终位于无袖马甲肩线之后（与左臂深度对称，消除右肩鼓包）
+        if (isFrontOrBack) {
+            if (this._armFront.getSiblingIndex() !== 0) this._armFront.setSiblingIndex(0);
+        } else {
+            const lastIdx = Math.max(0, this._torso.children.length - 1);
+            if (this._armFront.getSiblingIndex() !== lastIdx) this._armFront.setSiblingIndex(lastIdx);
+        }
+
         if (this._curFacingDir !== dir) {
             this._curFacingDir = dir;
             if (dir === 'side') {
                 this._pack.active = true;
-                this._pack.setPosition(-12, 16, 0);
+                this._pack.setPosition(-12, 14, 0);
+                this._pack.setScale(1, 1, 1);
                 this._pack.setSiblingIndex(0);
                 this._head.setPosition(1, 23, 0);
                 this._legBack.setPosition(-2, -2, 0);
+                this._legBack.setScale(1, 1, 1);
                 this._legFront.setPosition(2, -2, 0);
+                this._legFront.setScale(1, 1, 1);
                 this._armBack.setPosition(2, 18, 0);
+                this._armBack.setScale(1, 1, 1);
                 this._armFront.setPosition(-1, 7, 0);
+                this._armFront.setScale(1, 1, 1);
             } else if (dir === 'front') {
                 this._pack.active = true;
-                this._pack.setPosition(0, 15, 0);
+                this._pack.setPosition(0, 12, 0);
+                this._pack.setScale(0.88, 0.88, 1);
                 this._pack.setSiblingIndex(0);
                 this._head.setPosition(0, 23, 0);
+                // 左腿水平镜像对称（不再双脚齐刷刷朝右顺拐！）
                 this._legBack.setPosition(-5, -2, 0);
+                this._legBack.setScale(-1, 1, 1);
                 this._legFront.setPosition(5, -2, 0);
-                this._armBack.setPosition(-10, 17, 0);
-                this._armFront.setPosition(10, 6, 0);
+                this._legFront.setScale(1, 1, 1);
+                // 双臂严格左右镜像对称、略收袖宽，从青衣马甲两侧肩口自然垂落
+                this._armBack.setPosition(-10.5, 18, 0);
+                this._armBack.setScale(-0.82, 0.92, 1);
+                this._armFront.setPosition(10.5, 7, 0);
+                this._armFront.setScale(0.82, 0.92, 1);
             } else {
-                // 背面朝上行走：行囊背在身前（渲染层级置顶于躯干之后）
+                // 背面朝上行走：草帽行囊下移至腰背肩胛处并微缩，绝不遮挡后脑勺发带！
                 this._pack.active = true;
-                this._pack.setPosition(0, 14, 0);
+                this._pack.setPosition(0, 8.5, 0);
+                this._pack.setScale(0.84, 0.84, 1);
                 this._pack.setSiblingIndex(this._pelvis.children.length - 1);
                 this._head.setPosition(0, 23, 0);
                 this._legBack.setPosition(-5, -2, 0);
+                this._legBack.setScale(-1, 1, 1);
                 this._legFront.setPosition(5, -2, 0);
-                this._armBack.setPosition(-10, 17, 0);
-                this._armFront.setPosition(10, 6, 0);
+                this._legFront.setScale(1, 1, 1);
+                this._armBack.setPosition(-10.5, 18, 0);
+                this._armBack.setScale(-0.82, 0.92, 1);
+                this._armFront.setPosition(10.5, 7, 0);
+                this._armFront.setScale(0.82, 0.92, 1);
             }
         }
     }
@@ -386,6 +422,261 @@ export class PlayerRigView {
             this._torso.angle = (facingDir === 'side' ? -14 : -8) * swing;
             this._armFront.angle = -58 + swing * 128;
             this._armBack.angle = 18 * swing;
+        }
+    }
+}
+
+/**
+ * V8 主岛专用三向无缝手绘骨骼（基于 char_player_front/side/back 112×148 原画逐像素拆层 + 隐缝延展）
+ * - 三套独立方向关节树（正面/侧面/背面），彻底告别圆球关节洞与侧向假肢拼接感；
+ * - 带平滑阻尼停步过渡（_moveBlend），启停收腿自然柔和，侧面 30° 真迈步双臂摆动，正/背面 2.5D 透视抬脚迈步 + 斗笠滞后惯性！
+ */
+export class OverworldPlayerRigView {
+    public readonly root: Node;
+    private readonly _shadow: Node;
+    private readonly _flipRoot: Node;
+
+    private readonly _frontRoot: Node;
+    private readonly _fHat: Node;
+    private readonly _fLegL: Node;
+    private readonly _fLegR: Node;
+    private readonly _fArmL: Node;
+    private readonly _fArmR: Node;
+    private readonly _fTorso: Node;
+    private readonly _fHead: Node;
+
+    private readonly _sideRoot: Node;
+    private readonly _sPack: Node;
+    private readonly _sArmBack: Node;
+    private readonly _sLegBack: Node;
+    private readonly _sLegFront: Node;
+    private readonly _sTorso: Node;
+    private readonly _sHead: Node;
+    private readonly _sArmFront: Node;
+
+    private readonly _backRoot: Node;
+    private readonly _bLegL: Node;
+    private readonly _bLegR: Node;
+    private readonly _bArmL: Node;
+    private readonly _bArmR: Node;
+    private readonly _bTorso: Node;
+    private readonly _bHead: Node;
+    private readonly _bHat: Node;
+
+    private _time = 0;
+    private _walkPhase = 0;
+    private _moveBlend = 0;
+
+    // 原始画布 112×148，按等比 0.57143 缩放到 64×84.57（与主岛 NPC 比例一致）
+    private static readonly SRC_W = 112;
+    private static readonly SRC_H = 148;
+    private static readonly RENDER_W = 64;
+    private static readonly RENDER_H = 84.57;
+    private static readonly PX_SCALE = 64 / 112;
+
+    constructor(parent: Node) {
+        this.root = this._mkNode('OverworldPlayerRigRoot', parent);
+
+        // 柔和接地阴影（随迈步起伏动态微缩，拒绝发黑生硬圆盘）
+        this._shadow = this._mkNode('Shadow', this.root);
+        this._shadow.setPosition(0, -39, 0);
+        const sg = this._shadow.addComponent(Graphics);
+        sg.fillColor = new Color(24, 34, 28, 78);
+        sg.ellipse(0, 0, 17, 5.5);
+        sg.fill();
+
+        this._flipRoot = this._mkNode('FlipRoot', this.root);
+
+        // 1. 正面关节树（严格后→前层级：斗笠 -> 左/右腿 -> 左/右臂 -> 躯干衣摆 -> 头部）
+        this._frontRoot = this._mkNode('FrontRoot', this._flipRoot);
+        this._fHat = this._mkPivotPart('FHat', this._frontRoot, 56, 64, 'rig_ow_f_hat');
+        this._fLegL = this._mkPivotPart('FLegL', this._frontRoot, 46, 108, 'rig_ow_f_leg_l');
+        this._fLegR = this._mkPivotPart('FLegR', this._frontRoot, 65, 108, 'rig_ow_f_leg_r');
+        this._fArmL = this._mkPivotPart('FArmL', this._frontRoot, 42, 69, 'rig_ow_f_arm_l');
+        this._fArmR = this._mkPivotPart('FArmR', this._frontRoot, 70, 69, 'rig_ow_f_arm_r');
+        this._fTorso = this._mkPivotPart('FTorso', this._frontRoot, 56, 98, 'rig_ow_f_torso');
+        this._fHead = this._mkPivotPart('FHead', this._frontRoot, 56, 60, 'rig_ow_f_head');
+
+        // 2. 侧面关节树（严格后→前层级：背篓斗笠 -> 远臂 -> 远腿 -> 近腿 -> 完整躯干 -> 侧头 -> 近臂）
+        this._sideRoot = this._mkNode('SideRoot', this._flipRoot);
+        this._sPack = this._mkPivotPart('SPack', this._sideRoot, 49, 66, 'rig_ow_s_pack');
+        this._sArmBack = this._mkPivotPart('SArmBack', this._sideRoot, 62, 69, 'rig_ow_s_arm_back');
+        this._sLegBack = this._mkPivotPart('SLegBack', this._sideRoot, 58, 108, 'rig_ow_s_leg_back');
+        this._sLegFront = this._mkPivotPart('SLegFront', this._sideRoot, 58, 108, 'rig_ow_s_leg_front');
+        this._sTorso = this._mkPivotPart('STorso', this._sideRoot, 58, 98, 'rig_ow_s_torso');
+        this._sHead = this._mkPivotPart('SHead', this._sideRoot, 61, 59, 'rig_ow_s_head');
+        this._sArmFront = this._mkPivotPart('SArmFront', this._sideRoot, 58, 69, 'rig_ow_s_arm_front');
+
+        // 3. 背面关节树（严格后→前层级：左/右腿 -> 左/右臂 -> 背部躯干 -> 后脑勺 -> 背负大草帽）
+        this._backRoot = this._mkNode('BackRoot', this._flipRoot);
+        this._bLegL = this._mkPivotPart('BLegL', this._backRoot, 46, 108, 'rig_ow_b_leg_l');
+        this._bLegR = this._mkPivotPart('BLegR', this._backRoot, 65, 108, 'rig_ow_b_leg_r');
+        this._bArmL = this._mkPivotPart('BArmL', this._backRoot, 43, 73, 'rig_ow_b_arm_l');
+        this._bArmR = this._mkPivotPart('BArmR', this._backRoot, 69, 73, 'rig_ow_b_arm_r');
+        this._bTorso = this._mkPivotPart('BTorso', this._backRoot, 56, 98, 'rig_ow_b_torso');
+        this._bHead = this._mkPivotPart('BHead', this._backRoot, 56, 56, 'rig_ow_b_head');
+        this._bHat = this._mkPivotPart('BHat', this._backRoot, 56, 64, 'rig_ow_b_hat');
+
+        this._frontRoot.active = true;
+        this._sideRoot.active = false;
+        this._backRoot.active = false;
+    }
+
+    private _mkNode(name: string, parent: Node): Node {
+        const n = new Node(name);
+        n.layer = Layers.Enum.UI_2D;
+        n.parent = parent;
+        return n;
+    }
+
+    /** 将 112×148 原画像素枢轴 (px, py) 映射为 Cocos 精确关节坐标，子节点反向归位实现 0 接缝旋转 */
+    private _mkPivotPart(name: string, parent: Node, px: number, py: number, artKey: string): Node {
+        const sc = OverworldPlayerRigView.PX_SCALE;
+        const jx = (px - OverworldPlayerRigView.SRC_W * 0.5) * sc;
+        const jy = (OverworldPlayerRigView.SRC_H * 0.5 - py) * sc;
+        const joint = this._mkNode(name, parent);
+        joint.setPosition(jx, jy, 0);
+        // 记录初始枢轴位置，供步态抬腿/呼吸位移叠加
+        (joint as unknown as { _baseX: number; _baseY: number })._baseX = jx;
+        (joint as unknown as { _baseX: number; _baseY: number })._baseY = jy;
+
+        const host = this._mkNode('Host', joint);
+        host.setPosition(-jx, -jy, 0);
+        ArtLoader.applySprite(host, artKey, OverworldPlayerRigView.RENDER_W, OverworldPlayerRigView.RENDER_H);
+        return joint;
+    }
+
+    private _setOffset(joint: Node, dx: number, dy: number): void {
+        const base = joint as unknown as { _baseX: number; _baseY: number };
+        joint.setPosition(base._baseX + dx, base._baseY + dy, 0);
+    }
+
+    public stepOverworld(
+        dt: number,
+        moving: boolean,
+        facingDir: 'front' | 'back' | 'side',
+        facingX: number,
+        actionTimer = 0,
+        actionMax = 0.28
+    ): void {
+        this._time += dt;
+        const targetBlend = moving ? 1 : 0;
+        this._moveBlend += (targetBlend - this._moveBlend) * Math.min(1, dt * 11.5);
+        if (this._moveBlend > 0.01) {
+            this._walkPhase += dt * 11.8 * (0.45 + 0.55 * this._moveBlend);
+        }
+
+        const b = this._moveBlend;
+        const stride = Math.sin(this._walkPhase) * b;
+        const hop = Math.abs(Math.cos(this._walkPhase)) * 2.6 * b;
+        const breathe = Math.sin(this._time * 3.0) * (1 - b * 0.65);
+
+        const actP = actionTimer > 0 && actionMax > 0
+            ? Math.sin((1 - Math.max(0, Math.min(1, actionTimer / actionMax))) * Math.PI)
+            : 0;
+
+        this._frontRoot.active = facingDir === 'front';
+        this._sideRoot.active = facingDir === 'side';
+        this._backRoot.active = facingDir === 'back';
+        this._flipRoot.setScale(facingDir === 'side' ? (facingX >= 0 ? 1 : -1) : 1, 1, 1);
+
+        // 脚底阴影随轻跳略微收缩，增强接地实感
+        const shScale = 1 - hop * 0.032;
+        this._shadow.setScale(shScale, shScale, 1);
+
+        if (facingDir === 'side') {
+            const lean = -3.8 * b - 9.0 * actP;
+            const upperY = hop + breathe * 0.75;
+            const legY = hop * 0.30;
+
+            this._setOffset(this._sPack, -b * 0.5, upperY * 1.15);
+            this._sPack.angle = lean + 2.5 * b + Math.sin(this._walkPhase * 2 - 0.7) * 2.8 * b + breathe * 1.2;
+
+            this._setOffset(this._sLegBack, 0, legY);
+            this._sLegBack.angle = -stride * 27;
+
+            this._setOffset(this._sLegFront, 0, legY);
+            this._sLegFront.angle = stride * 27;
+
+            this._setOffset(this._sTorso, 0, upperY);
+            this._sTorso.angle = lean + Math.sin(this._walkPhase * 2) * 1.4 * b + breathe * 1.1;
+
+            this._setOffset(this._sHead, 0, upperY + breathe * 0.35);
+            this._sHead.angle = -lean * 0.55 + Math.cos(this._walkPhase * 2) * 1.2 * b - breathe * 1.0;
+
+            this._setOffset(this._sArmBack, 0, upperY);
+            this._sArmBack.angle = -stride * 25 + breathe * 2.0 + actP * 22;
+
+            this._setOffset(this._sArmFront, 0, upperY);
+            this._sArmFront.angle = actP > 0.01
+                ? (-18 + actP * 78)
+                : (stride * 25 - breathe * 2.0);
+            return;
+        }
+
+        // 正面 / 背面：2.5D 俯视透视步态（抬脚上移 + 微缩透视 + 双臂交替前后透视轻摆 + 斗笠滞后晃动）
+        const liftL = Math.max(0, stride) * 3.6;
+        const liftR = Math.max(0, -stride) * 3.6;
+        const scLY = 1 - Math.max(0, stride) * 0.095;
+        const scRY = 1 - Math.max(0, -stride) * 0.095;
+        const scLX = 1 + Math.max(0, stride) * 0.025;
+        const scRX = 1 + Math.max(0, -stride) * 0.025;
+        const upperY = hop + breathe * 0.7;
+
+        if (facingDir === 'front') {
+            this._setOffset(this._fHat, 0, upperY * 1.18);
+            this._fHat.angle = -stride * 3.2 + breathe * 1.0;
+
+            this._setOffset(this._fLegL, 0, hop * 0.22 + liftL);
+            this._fLegL.setScale(scLX, scLY, 1);
+            this._fLegL.angle = stride * 4.2;
+
+            this._setOffset(this._fLegR, 0, hop * 0.22 + liftR);
+            this._fLegR.setScale(scRX, scRY, 1);
+            this._fLegR.angle = -stride * 4.2;
+
+            this._setOffset(this._fArmL, 0, upperY + stride * 1.3);
+            this._fArmL.setScale(1, 1 - stride * 0.055, 1);
+            this._fArmL.angle = stride * 7.5 + breathe * 1.8 - actP * 14;
+
+            this._setOffset(this._fArmR, 0, upperY - stride * 1.3);
+            this._fArmR.setScale(1, 1 + stride * 0.055, 1);
+            this._fArmR.angle = actP > 0.01
+                ? (actP * 58)
+                : (stride * 7.5 - breathe * 1.8);
+
+            this._setOffset(this._fTorso, 0, upperY);
+            this._fTorso.angle = stride * 2.2 - actP * 5.0;
+
+            this._setOffset(this._fHead, 0, upperY + breathe * 0.35);
+            this._fHead.angle = -stride * 1.8 - breathe * 1.1;
+        } else {
+            this._setOffset(this._bLegL, 0, hop * 0.22 + liftL);
+            this._bLegL.setScale(scLX, scLY, 1);
+            this._bLegL.angle = stride * 4.2;
+
+            this._setOffset(this._bLegR, 0, hop * 0.22 + liftR);
+            this._bLegR.setScale(scRX, scRY, 1);
+            this._bLegR.angle = -stride * 4.2;
+
+            this._setOffset(this._bArmL, 0, upperY + stride * 1.3);
+            this._bArmL.setScale(1, 1 - stride * 0.055, 1);
+            this._bArmL.angle = stride * 7.5 + breathe * 1.8 - actP * 14;
+
+            this._setOffset(this._bArmR, 0, upperY - stride * 1.3);
+            this._bArmR.setScale(1, 1 + stride * 0.055, 1);
+            this._bArmR.angle = actP > 0.01
+                ? (actP * 58)
+                : (stride * 7.5 - breathe * 1.8);
+
+            this._setOffset(this._bTorso, 0, upperY);
+            this._bTorso.angle = stride * 2.2 - actP * 5.0;
+
+            this._setOffset(this._bHead, 0, upperY + breathe * 0.35);
+            this._bHead.angle = -stride * 1.8 - breathe * 1.0;
+
+            this._setOffset(this._bHat, 0, upperY * 1.18);
+            this._bHat.angle = stride * 3.6 + breathe * 1.1;
         }
     }
 }
@@ -511,6 +802,7 @@ const DUAL_FLOATING_PREFIXES = new Set<string>([
     'mob_ch5_arc_sparrow', 'mob_ch6_rift_walker', 'mob_ch6_star_puppet', 'mob_ch6_rift_priest',
     'mob_ch7_dune_wraith', 'mob_ch8_pearl_jelly', 'mob_ch8_coral_healer',
     'mob_ch9_lantern_drone', 'mob_ch10_void_phoenix', 'mob_ch10_astral_orb', 'mob_ch10_star_priest',
+    'def_kite_spirit',
 ]);
 
 const DUAL_PLANT_PREFIXES = new Set<string>([
@@ -529,11 +821,24 @@ const DUAL_BEAST_PREFIXES = new Set<string>([
     'boss_ch2_magma_wyrm', 'boss_ch3_frost_turtle', 'boss_ch4_ghost_spider', 'boss_ch5_thunder_lion',
     'boss_ch8_abyss_dragon', 'boss_fest_nian', 'boss_fest_dragonboat', 'boss_fest_christmas_deer',
     'mob_ch2_magma_turtle', 'mob_ch4_venom_frog', 'mob_ch7_sand_scorpion', 'mob_ch7_sun_scarab',
-    'mob_ch8_coral_crab', 'mob_ch9_gear_hound',
+    'mob_ch8_coral_crab', 'mob_ch9_gear_hound', 'def_burrow_mole', 'def_wheelbarrow_boar',
+    'def_catapult_cart',
+]);
+
+/** V8 视觉逐一核验：原画默认朝左绘制的 8 位防线/首领（确保防线内全部朝左攻向灵植、地牢内正对主角） */
+const LEFT_FACING_DUAL_PREFIXES = new Set<string>([
+    'def_catapult_cart',
+    'mob_ch4_venom_frog',
+    'mob_ch10_void_phoenix',
+    'boss_ch1_stone_spirit',
+    'boss_fest_dragonboat',
+    'boss_fest_moon_rabbit',
+    'boss_fest_christmas_deer',
+    'boss_ch10_star_emperor',
 ]);
 
 function getDualLayerProfile(spritePrefix: string): DualLayerProfile {
-    if (!spritePrefix.startsWith('boss_') && !spritePrefix.startsWith('mob_ch')) return 'none';
+    if (!spritePrefix.startsWith('boss_') && !spritePrefix.startsWith('mob_ch') && !spritePrefix.startsWith('def_')) return 'none';
     if (DUAL_TURRET_PREFIXES.has(spritePrefix)) return 'turret';
     if (DUAL_BOMBER_PREFIXES.has(spritePrefix)) return 'bomber';
     if (DUAL_FLOATING_PREFIXES.has(spritePrefix)) return 'floating';
@@ -558,6 +863,19 @@ export class MonsterRigView {
     private readonly _dualProfile: DualLayerProfile;
     private readonly _dualBaseJoint: Node | null = null;
     private readonly _dualUpperJoint: Node | null = null;
+
+    // V8 升级：22 种双腿真实交替迈步骨骼（rig3_*）+ 3 种 360° 车轮旋转机械骨骼（rig3w_*）
+    private readonly _rig3BipedMeta: Rig3BipedMeta | null = null;
+    private readonly _rig3LegBack: Node | null = null;
+    private readonly _rig3LegFront: Node | null = null;
+    private readonly _rig3Upper: Node | null = null;
+    private readonly _rig3WheelMeta: Rig3WheeledMeta | null = null;
+    private readonly _rig3WheelBody: Node | null = null;
+    private readonly _rig3WheelArm: Node | null = null;
+    private readonly _rig3WheelNodes: Node[] = [];
+    private _wheelAngle = 0;
+    private _moveBlend = 0;
+
     private readonly _bossAuraNode: Node | null = null;
     private readonly _bossBackJoint: Node | null = null;
     private readonly _bossLimbsJoint: Node | null = null;
@@ -590,7 +908,8 @@ export class MonsterRigView {
         archetype: EnemyArchetype,
         spritePrefix: string,
         isBoss: boolean,
-        isElite: boolean
+        isElite: boolean,
+        customBoxSize?: number
     ) {
         this._isBoss = isBoss;
         this._scaleFactor = isElite && !isBoss ? 1.38 : 1.0;
@@ -601,6 +920,8 @@ export class MonsterRigView {
         this._bossAuraBaseColor = getBossAuraColor(spritePrefix);
 
         this._dualProfile = getDualLayerProfile(spritePrefix);
+        this._rig3BipedMeta = RIG3_BIPED_META[spritePrefix] ?? null;
+        this._rig3WheelMeta = RIG3_WHEELED_META[spritePrefix] ?? null;
         if (isBoss && BEAST_BOSS_PREFIXES.has(spritePrefix)) {
             this._bossRigMode = 'beast';
         } else if (isBoss && HUMANOID_BOSS_PREFIXES.has(spritePrefix)) {
@@ -608,10 +929,12 @@ export class MonsterRigView {
         } else {
             this._bossRigMode = 'none';
         }
-        // V7：所有 boss_* 含 16 张新首领图均已统一规范朝右，且不挂载任何小兵武器或假腿！
-        this._artFacesLeft = this._bossRigMode === 'none' && this._dualProfile === 'none' && LEFT_FACING_ART_KINDS.has(kind);
+        // V8：精准校准全部原画默认朝左的 8 位怪物/首领，杜绝塔防中背对植物倒走！
+        this._artFacesLeft =
+            LEFT_FACING_DUAL_PREFIXES.has(spritePrefix) ||
+            (this._bossRigMode === 'none' && this._dualProfile === 'none' && LEFT_FACING_ART_KINDS.has(kind));
 
-        if (isBoss || this._dualProfile !== 'none') {
+        if (isBoss || this._dualProfile !== 'none' || this._rig3BipedMeta || this._rig3WheelMeta) {
             this._weaponMode = 'none';
         } else if (kind === 'paper_golem') {
             this._weaponMode = 'shield_hammer';
@@ -653,9 +976,60 @@ export class MonsterRigView {
         const sprW = Math.round((isBoss ? 132 : 62) * s);
         const sprH = Math.round((isBoss ? 132 : 64) * s);
 
-        // ===== V7 档位 1：全 36 位首领（26 正式 Boss + 10 精英统领）柔和双层无缝骨骼 =====
+        // ===== V8 档位 0A：22 种双腿真实交替迈步 4 关节骨骼（rig3_*） =====
+        if (this._rig3BipedMeta) {
+            const boxSize = customBoxSize ?? (isBoss ? 136 : spritePrefix.startsWith('boss_') ? 116 : isElite ? 96 : 70);
+            this._bodyBaseY = Math.round(boxSize * 0.08);
+            this._bodyPivot = this._mkNode('BodyPivot', this._pelvis);
+            this._bodyPivot.setPosition(0, this._bodyBaseY, 0);
+
+            const hipY = this._rig3BipedMeta.hipY * boxSize;
+            const backX = this._rig3BipedMeta.backX * boxSize;
+            const frontX = this._rig3BipedMeta.frontX * boxSize;
+
+            this._rig3LegBack = this._mkBossPart('Rig3LegBack', this._bodyPivot, backX, hipY, `rig3_${spritePrefix}_leg_back`, boxSize, boxSize);
+            this._rig3LegFront = this._mkBossPart('Rig3LegFront', this._bodyPivot, frontX, hipY, `rig3_${spritePrefix}_leg_front`, boxSize, boxSize);
+            this._rig3Upper = this._mkBossPart('Rig3Upper', this._bodyPivot, 0, hipY, `rig3_${spritePrefix}_upper`, boxSize, boxSize);
+            (this._rig3LegBack as unknown as { _bx: number; _by: number })._bx = backX;
+            (this._rig3LegBack as unknown as { _bx: number; _by: number })._by = hipY;
+            (this._rig3LegFront as unknown as { _bx: number; _by: number })._bx = frontX;
+            (this._rig3LegFront as unknown as { _bx: number; _by: number })._by = hipY;
+            (this._rig3Upper as unknown as { _bx: number; _by: number })._bx = 0;
+            (this._rig3Upper as unknown as { _bx: number; _by: number })._by = hipY;
+
+            this.bodySpriteHost = this._rig3Upper;
+            return;
+        }
+
+        // ===== V8 档位 0B：3 种车轮 360° 真实旋转与投石臂骨骼（rig3w_*） =====
+        if (this._rig3WheelMeta) {
+            const boxSize = customBoxSize ?? (isBoss ? 136 : spritePrefix.startsWith('boss_') ? 116 : isElite ? 96 : 76);
+            this._bodyBaseY = Math.round(boxSize * 0.08);
+            this._bodyPivot = this._mkNode('BodyPivot', this._pelvis);
+            this._bodyPivot.setPosition(0, this._bodyBaseY, 0);
+
+            if (this._rig3WheelMeta.hasArm) {
+                const apx = (this._rig3WheelMeta.armPivotX ?? 0) * boxSize;
+                const apy = (this._rig3WheelMeta.armPivotY ?? 0) * boxSize;
+                this._rig3WheelArm = this._mkBossPart('Rig3wArm', this._bodyPivot, apx, apy, `rig3w_${spritePrefix}_arm`, boxSize, boxSize);
+            }
+            this._rig3WheelBody = this._mkBossPart('Rig3wBody', this._bodyPivot, 0, -0.22 * boxSize, `rig3w_${spritePrefix}_body`, boxSize, boxSize);
+            for (let wi = 0; wi < this._rig3WheelMeta.wheels.length; wi++) {
+                const ws = this._rig3WheelMeta.wheels[wi];
+                const wn = this._mkNode(`Rig3wWheel_${wi}`, this._bodyPivot);
+                wn.setPosition(ws.x * boxSize, ws.y * boxSize, 0);
+                const wDim = Math.max(10, Math.round(ws.sizeRatio * boxSize));
+                ArtLoader.applySprite(wn, `rig3w_${spritePrefix}_wheel`, wDim, wDim);
+                this._bossPartHosts.push(wn);
+                this._rig3WheelNodes.push(wn);
+            }
+            this.bodySpriteHost = this._rig3WheelBody;
+            return;
+        }
+
+        // ===== V7 档位 1：全首领与小怪柔和双层无缝骨骼 =====
         if (this._dualProfile !== 'none') {
-            const boxSize = isBoss ? 136 : spritePrefix.startsWith('boss_') ? 116 : isElite ? 96 : 70;
+            const boxSize = customBoxSize ?? (isBoss ? 136 : spritePrefix.startsWith('boss_') ? 116 : isElite ? 96 : 70);
             this._bodyBaseY = Math.round(boxSize * 0.08);
             this._bodyPivot = this._mkNode('BodyPivot', this._pelvis);
             this._bodyPivot.setPosition(0, this._bodyBaseY, 0);
@@ -794,13 +1168,13 @@ export class MonsterRigView {
     }
 
     public setBodySpriteFrame(frame: SpriteFrame): void {
-        if (this._bossRigMode !== 'none' || this._dualProfile !== 'none') return;
+        if (this._bossRigMode !== 'none' || this._dualProfile !== 'none' || this._rig3BipedMeta || this._rig3WheelMeta) return;
         const sp = this.bodySpriteHost.getChildByName('ArtSprite')?.getComponent(Sprite);
         if (sp) sp.spriteFrame = frame;
     }
 
     private _applyTint(tint: Color): void {
-        if (this._bossRigMode !== 'none' || this._dualProfile !== 'none') {
+        if (this._bossRigMode !== 'none' || this._dualProfile !== 'none' || this._rig3BipedMeta || this._rig3WheelMeta) {
             for (const host of this._bossPartHosts) {
                 const sp = host.getChildByName('ArtSprite')?.getComponent(Sprite);
                 if (sp) sp.color = tint;
@@ -852,7 +1226,9 @@ export class MonsterRigView {
         }
 
         const sq = squashTimer > 0 ? Math.sin((squashTimer / 0.14) * Math.PI) : 0;
-        this.root.setScale(facingX * (1 + sq * 0.18), 1 - sq * 0.14, 1);
+        const isMultiPart = !!(this._rig3BipedMeta || this._rig3WheelMeta || this._dualProfile !== 'none' || this._bossRigMode !== 'none');
+        const visualFacing = isMultiPart && this._artFacesLeft ? -facingX : facingX;
+        this.root.setScale(visualFacing * (1 + sq * 0.18), 1 - sq * 0.14, 1);
 
         const s = this._scaleFactor;
         const localAimRad = facingX > 0 ? aimAngle : Math.atan2(Math.sin(aimAngle), -Math.cos(aimAngle));
@@ -872,7 +1248,19 @@ export class MonsterRigView {
             }
         }
 
-        // ===== V7 档位 1：全 36 位首领柔和双层无缝骨骼实时驱动（4 大解剖形态，0 白缝、0 穿帮） =====
+        // ===== V8 档位 0A：22 种双腿真实交替迈步 4 关节骨骼 =====
+        if (this._rig3BipedMeta) {
+            this._stepRig3Biped(dt, moving, windupTimer, rushTimer, stunTimer, !!bossEnraged);
+            return;
+        }
+
+        // ===== V8 档位 0B：3 种 360° 车轮旋转与投石臂机械骨骼 =====
+        if (this._rig3WheelMeta) {
+            this._stepRig3Wheeled(dt, moving, windupTimer, rushTimer, stunTimer, !!bossEnraged);
+            return;
+        }
+
+        // ===== V7 档位 1：全首领与小怪柔和双层无缝骨骼实时驱动 =====
         if (this._dualProfile !== 'none') {
             this._stepDualLayerBossRig(dt, moving, windupTimer, rushTimer, stunTimer, !!bossEnraged);
             return;
@@ -1173,7 +1561,160 @@ export class MonsterRigView {
         }
     }
 
-    /** V7 档位 1：全 36 位首领柔和双层无缝骨骼（下盘稳健踏步/扎根 + 上半身呼吸/蓄力/劈斩独立错动，限幅 ±11° 绝无接缝） */
+    /** V8 档位 0A：22 种双腿真实交替迈步 4 关节骨骼（接地双腿大跨步 + 平滑停步立定 + 蓄力扎马步/出招猛扑） */
+    private _stepRig3Biped(
+        dt: number,
+        moving: boolean,
+        windupTimer: number,
+        rushTimer: number,
+        stunTimer: number,
+        bossEnraged: boolean
+    ): void {
+        const meta = this._rig3BipedMeta!;
+        const rageMult = bossEnraged ? 1.28 : 1.0;
+        const fwdSign = this._artFacesLeft ? -1 : 1; // +1=原画朝右(前倾为负角), -1=原画朝左(前倾为正角)
+        const targetMove = (moving || rushTimer > 0) && stunTimer <= 0 && windupTimer <= 0 ? 1 : 0;
+        this._moveBlend += (targetMove - this._moveBlend) * Math.min(1, dt * 11.0);
+
+        const strideRate = (this._isBoss ? 7.2 : 9.6) * (rushTimer > 0 ? 1.45 : 1.0) * rageMult;
+        if (this._moveBlend > 0.01) {
+            this._walkPhase += dt * strideRate * (0.45 + 0.55 * this._moveBlend);
+        }
+
+        const b = this._moveBlend;
+        const stride = Math.sin(this._walkPhase) * b;
+        const stepBounce = Math.abs(Math.cos(this._walkPhase)) * (this._isBoss ? 2.6 : 3.2) * b;
+        const breathe = Math.sin(this._time * 3.0 * rageMult) * (1 - b * 0.55);
+        const strikeP = this._strikeTimer > 0 ? Math.sin((this._strikeTimer / 0.24) * Math.PI) : 0;
+        const isStriking = rushTimer > 0 || strikeP > 0;
+        const strikeK = Math.max(strikeP, rushTimer > 0 ? 0.85 : 0);
+
+        const resetLegPos = (leg: Node | null, dy: number) => {
+            if (!leg) return;
+            const base = leg as unknown as { _bx: number; _by: number };
+            leg.setPosition(base._bx, base._by + dy, 0);
+        };
+
+        if (stunTimer > 0) {
+            const wob = Math.sin(this._time * 24) * 6.5;
+            this._pelvis.setPosition(0, 0, 0);
+            this._bodyPivot.angle = wob * 0.35;
+            if (this._rig3LegFront) this._rig3LegFront.angle = 8 * fwdSign;
+            if (this._rig3LegBack) this._rig3LegBack.angle = -8 * fwdSign;
+            resetLegPos(this._rig3LegFront, 0);
+            resetLegPos(this._rig3LegBack, 0);
+            if (this._rig3Upper) {
+                this._rig3Upper.angle = wob;
+                this._rig3Upper.setScale(1, 1, 1);
+            }
+            return;
+        }
+
+        // 脚底接地步态重心：绝不悬空飘浮，仅在跨步峰值轻抬 2~3px
+        const lungeX = isStriking ? strikeK * 5.2 * fwdSign : 0;
+        this._pelvis.setPosition(lungeX, stepBounce, 0);
+        this._bodyPivot.angle = (-2.2 * b + stride * 1.6) * fwdSign;
+
+        const amp = meta.strideAmp * (rushTimer > 0 ? 1.25 : 1.0);
+        if (windupTimer > 0) {
+            // 蓄力/拉弓/举盾：双脚稳稳扎马步定住，上半身后仰蓄势！
+            if (this._rig3LegFront) this._rig3LegFront.angle = 13 * fwdSign;
+            if (this._rig3LegBack) this._rig3LegBack.angle = -14 * fwdSign;
+            resetLegPos(this._rig3LegFront, 0);
+            resetLegPos(this._rig3LegBack, 0);
+            if (this._rig3Upper) {
+                this._rig3Upper.angle = (12.5 + Math.sin(this._time * 22) * 1.8) * fwdSign;
+                this._rig3Upper.setScale(0.94, 1.07, 1);
+            }
+        } else if (isStriking) {
+            // 出招劈斩/放箭回弹：前脚蹬地、上半身猛力前探！
+            if (this._rig3LegFront) this._rig3LegFront.angle = 16 * strikeK * fwdSign;
+            if (this._rig3LegBack) this._rig3LegBack.angle = -18 * strikeK * fwdSign;
+            resetLegPos(this._rig3LegFront, 0);
+            resetLegPos(this._rig3LegBack, 0);
+            if (this._rig3Upper) {
+                this._rig3Upper.angle = -15.0 * strikeK * fwdSign;
+                this._rig3Upper.setScale(1 + 0.09 * strikeK, 1 - 0.06 * strikeK, 1);
+            }
+        } else {
+            // 真实双腿交替跨步（迈出腿微抬离地、支撑腿稳踩地面）
+            const liftF = Math.max(0, stride) * 2.4;
+            const liftB = Math.max(0, -stride) * 2.4;
+            if (this._rig3LegFront) this._rig3LegFront.angle = stride * amp + (1 - b) * 3.5 * fwdSign;
+            if (this._rig3LegBack) this._rig3LegBack.angle = -stride * amp - (1 - b) * 3.5 * fwdSign;
+            resetLegPos(this._rig3LegFront, liftF);
+            resetLegPos(this._rig3LegBack, liftB);
+
+            if (this._rig3Upper) {
+                this._rig3Upper.angle = (-4.0 * b - stride * 3.8 + breathe * 2.2) * fwdSign;
+                this._rig3Upper.setScale(1 + breathe * 0.025, 1 - breathe * 0.02, 1);
+            }
+        }
+    }
+
+    /** V8 档位 0B：3 种机械/推车单位（车轮 360° 随移速真实滚动 + 车身避震颠簸 + 投石臂蓄力后拉与甩石发射！） */
+    private _stepRig3Wheeled(
+        dt: number,
+        moving: boolean,
+        windupTimer: number,
+        rushTimer: number,
+        stunTimer: number,
+        bossEnraged: boolean
+    ): void {
+        const fwdSign = this._artFacesLeft ? -1 : 1;
+        const isRolling = (moving || rushTimer > 0) && stunTimer <= 0 && windupTimer <= 0;
+        const strikeP = this._strikeTimer > 0 ? Math.sin((this._strikeTimer / 0.24) * Math.PI) : 0;
+        const isStriking = rushTimer > 0 || strikeP > 0;
+        const strikeK = Math.max(strikeP, rushTimer > 0 ? 0.85 : 0);
+
+        if (isRolling) {
+            const rollSpeed = (rushTimer > 0 ? 320 : 215) * (bossEnraged ? 1.25 : 1.0);
+            // 原画朝右(scaleX=-1左行)时本地顺时针(-angle) -> 视觉逆时针滚向左；原画朝左(scaleX=+1左行)时本地逆时针(+angle)滚向左
+            this._wheelAngle = (this._wheelAngle + dt * rollSpeed * (this._artFacesLeft ? 1 : -1)) % 360;
+            this._walkPhase += dt * 11.5;
+        }
+        for (const wn of this._rig3WheelNodes) {
+            wn.angle = this._wheelAngle;
+        }
+
+        if (stunTimer > 0) {
+            this._pelvis.setPosition(0, 0, 0);
+            this._bodyPivot.angle = Math.sin(this._time * 24) * 4.5;
+            return;
+        }
+
+        // 车身行驶避震微颠，驻足停射时完全稳锁地面
+        const rumble = isRolling ? Math.abs(Math.sin(this._walkPhase)) * 1.8 : 0;
+        this._pelvis.setPosition(isStriking ? strikeK * 4.0 * fwdSign : 0, rumble, 0);
+        this._bodyPivot.angle = isRolling ? Math.sin(this._walkPhase * 2) * 1.4 : 0;
+
+        if (this._rig3WheelBody) {
+            if (windupTimer > 0) {
+                this._rig3WheelBody.angle = 3.5 * fwdSign;
+                this._rig3WheelBody.setScale(0.97, 1.04, 1);
+            } else if (isStriking) {
+                this._rig3WheelBody.angle = -5.5 * strikeK * fwdSign;
+                this._rig3WheelBody.setScale(1 + 0.06 * strikeK, 1 - 0.05 * strikeK, 1);
+            } else {
+                const br = Math.sin(this._time * 3.4);
+                this._rig3WheelBody.angle = isRolling ? (-2.2 * fwdSign) : 0;
+                this._rig3WheelBody.setScale(1 + br * 0.015, 1 - br * 0.015, 1);
+            }
+        }
+
+        // 投石机关车专属抛石臂：蓄力缓缓向后拉紧 (-24°)，发射瞬间向前猛甩 (+36°)！
+        if (this._rig3WheelArm) {
+            if (windupTimer > 0) {
+                this._rig3WheelArm.angle = (-24 + Math.sin(this._time * 28) * 2.0) * (-fwdSign);
+            } else if (isStriking) {
+                this._rig3WheelArm.angle = 36 * strikeK * (-fwdSign);
+            } else {
+                this._rig3WheelArm.angle = isRolling ? Math.sin(this._walkPhase) * 3.8 : Math.sin(this._time * 2.6) * 1.6;
+            }
+        }
+    }
+
+    /** V7/V8 档位 1：其余双层无缝骨骼（浮空/妖植/四足/长袍施法者，同步校准 fwdSign 与接地节奏） */
     private _stepDualLayerBossRig(
         dt: number,
         moving: boolean,
@@ -1183,6 +1724,7 @@ export class MonsterRigView {
         bossEnraged: boolean
     ): void {
         const rageMult = bossEnraged ? 1.32 : 1.0;
+        const fwdSign = this._artFacesLeft ? -1 : 1;
         const t = this._time * rageMult;
         const strideSpeed = this._dualProfile === 'humanoid' ? 8.2 : this._dualProfile === 'beast' ? 7.4 : 4.8;
         if (moving || rushTimer > 0) {
@@ -1226,27 +1768,26 @@ export class MonsterRigView {
         if (this._dualProfile === 'bomber') {
             const pulse = 1 + Math.sin(this._time * 16.0) * 0.07;
             this._pelvis.setPosition(0, moving ? walkAbs * 4.2 : Math.sin(this._time * 6) * 1.4, 0);
-            this._bodyPivot.angle = moving ? (-8 + walkSin * 4.5) : 0;
+            this._bodyPivot.angle = moving ? ((-8 + walkSin * 4.5) * fwdSign) : 0;
             if (this._dualBaseJoint) this._dualBaseJoint.angle = moving ? walkSin * 6 : 0;
             if (this._dualUpperJoint) {
-                this._dualUpperJoint.angle = moving ? (-5 - walkSin * 4) : Math.sin(this._time * 10) * 3.5;
+                this._dualUpperJoint.angle = moving ? ((-5 - walkSin * 4) * fwdSign) : Math.sin(this._time * 10) * 3.5;
                 this._dualUpperJoint.setScale(pulse, 2 - pulse, 1);
             }
             return;
         }
 
         if (this._dualProfile === 'floating') {
-            // 浮空灵体（赤焰炉灵/冰鹤/双子远程/走马灯妖）：优雅 8 字悬空 + 下摆尾焰/飘带延迟跟随
             const bobY = Math.sin(t * 3.8) * 6.5 + (windupTimer > 0 ? 5.5 : 0);
             const driftX = Math.cos(t * 1.9) * 2.4;
             this._pelvis.setPosition(driftX, bobY, 0);
-            this._bodyPivot.angle = moving ? -4.5 : Math.sin(t * 2.4) * 2.0;
+            this._bodyPivot.angle = moving ? (-4.5 * fwdSign) : Math.sin(t * 2.4) * 2.0;
             if (this._dualUpperJoint) {
                 if (windupTimer > 0) {
-                    this._dualUpperJoint.angle = 8.5;
+                    this._dualUpperJoint.angle = 8.5 * fwdSign;
                     this._dualUpperJoint.setScale(0.95, 1.07, 1);
                 } else if (isStriking) {
-                    this._dualUpperJoint.angle = -10.5 * strikeK;
+                    this._dualUpperJoint.angle = -10.5 * strikeK * fwdSign;
                     this._dualUpperJoint.setScale(1 + 0.07 * strikeK, 1 - 0.05 * strikeK, 1);
                 } else {
                     this._dualUpperJoint.angle = Math.sin(t * 3.0) * 3.2;
@@ -1261,7 +1802,6 @@ export class MonsterRigView {
         }
 
         if (this._dualProfile === 'plant') {
-            // 扎根妖植（百目墨莲）：根须稳锁地面，花冠独立摇曳/蓄力后缩/喷吐前甩
             this._pelvis.setPosition(0, 0, 0);
             this._bodyPivot.angle = 0;
             if (this._dualBaseJoint) {
@@ -1271,10 +1811,10 @@ export class MonsterRigView {
             }
             if (this._dualUpperJoint) {
                 if (windupTimer > 0) {
-                    this._dualUpperJoint.angle = 10 + Math.sin(this._time * 22) * 2.2;
+                    this._dualUpperJoint.angle = (10 + Math.sin(this._time * 22) * 2.2) * fwdSign;
                     this._dualUpperJoint.setScale(0.92, 1.08, 1);
                 } else if (isStriking) {
-                    this._dualUpperJoint.angle = -11 * strikeK;
+                    this._dualUpperJoint.angle = -11 * strikeK * fwdSign;
                     this._dualUpperJoint.setScale(1 + 0.09 * strikeK, 1 - 0.06 * strikeK, 1);
                 } else {
                     this._dualUpperJoint.angle = Math.sin(t * 3.2) * (moving ? 6.5 : 4.2);
@@ -1285,46 +1825,162 @@ export class MonsterRigView {
         }
 
         if (this._dualProfile === 'beast') {
-            // 四足巨兽（冰龟/雷狮/年兽/火蛟/鬼面蛛/古蛟/麋鹿）：贴地沉稳踏步 + 上半身蓄力咆哮/前扑
-            this._pelvis.setPosition(0, moving ? walkAbs * 2.6 : breathe * 0.8, 0);
-            this._bodyPivot.angle = moving ? walkSin * 1.8 : 0;
+            const mobGain = this._isBoss ? 1.0 : 1.45;
+            this._pelvis.setPosition(isStriking ? strikeK * 4.5 * fwdSign : 0, moving ? walkAbs * 2.6 * mobGain : breathe * 0.8, 0);
+            this._bodyPivot.angle = moving ? walkSin * 2.4 * mobGain : 0;
             if (this._dualBaseJoint) {
-                this._dualBaseJoint.angle = moving ? walkSin * 4.8 : 0;
-                this._dualBaseJoint.setScale(1 + (1 - walkAbs) * 0.025, 1 - (1 - walkAbs) * 0.02, 1);
+                this._dualBaseJoint.angle = moving ? walkSin * 6.2 * mobGain : 0;
+                this._dualBaseJoint.setScale(1 + (1 - walkAbs) * 0.04, 1 - (1 - walkAbs) * 0.03, 1);
             }
             if (this._dualUpperJoint) {
                 if (windupTimer > 0) {
-                    this._dualUpperJoint.angle = 9.5 + Math.sin(this._time * 20) * 1.8;
-                    this._dualUpperJoint.setScale(0.95, 1.07, 1);
+                    this._dualUpperJoint.angle = (11.0 + Math.sin(this._time * 22) * 2.0) * fwdSign;
+                    this._dualUpperJoint.setScale(0.94, 1.08, 1);
                 } else if (isStriking) {
-                    this._dualUpperJoint.angle = -10.5 * strikeK;
-                    this._dualUpperJoint.setScale(1 + 0.08 * strikeK, 1 - 0.06 * strikeK, 1);
+                    this._dualUpperJoint.angle = -13.5 * strikeK * fwdSign;
+                    this._dualUpperJoint.setScale(1 + 0.10 * strikeK, 1 - 0.07 * strikeK, 1);
                 } else {
-                    this._dualUpperJoint.angle = moving ? (-2.2 - walkSin * 3.2) : (-breathe * 2.4);
-                    this._dualUpperJoint.setScale(1 + breathe * 0.028, 1 - breathe * 0.022, 1);
+                    this._dualUpperJoint.angle = moving ? ((-2.8 - walkSin * 4.2 * mobGain) * fwdSign) : (-breathe * 2.6 * fwdSign);
+                    this._dualUpperJoint.setScale(1 + breathe * 0.032, 1 - breathe * 0.026, 1);
                 }
             }
             return;
         }
 
-        // 人形重甲武将（10 位精英统领 + 双子近战 + 关底人形大 Boss）：足底踏步稳健 + 腰部蓄力后仰与出招前劈
-        this._pelvis.setPosition(0, moving ? walkAbs * 3.4 : breathe * 0.9, 0);
-        this._bodyPivot.angle = moving ? (-2.0 + walkSin * 1.5) : 0;
+        // 长袍施法者 / 悬浮冥巫（摇铃巫/赤火符师/幽冥精英/紫微星帝/裂隙魔尊）：柔和衣摆飘曳 + 稳固施法蓄力
+        const mobGain = this._isBoss ? 1.0 : 1.45;
+        this._pelvis.setPosition(isStriking ? strikeK * 4.5 * fwdSign : 0, moving ? walkAbs * 2.4 * mobGain : breathe * 1.0, 0);
+        this._bodyPivot.angle = moving ? ((-2.6 + walkSin * 1.8 * mobGain) * fwdSign) : 0;
         if (this._dualBaseJoint) {
-            this._dualBaseJoint.angle = moving ? walkSin * 4.2 : 0;
-            this._dualBaseJoint.setScale(1, 1 + walkAbs * 0.02, 1);
+            this._dualBaseJoint.angle = moving ? walkSin * 5.2 * mobGain : breathe * 1.8;
+            this._dualBaseJoint.setScale(1 + (1 - walkAbs) * 0.03, 1 + walkAbs * 0.025, 1);
         }
         if (this._dualUpperJoint) {
             if (windupTimer > 0) {
-                this._dualUpperJoint.angle = 9.5;
-                this._dualUpperJoint.setScale(0.95, 1.07, 1);
+                this._dualUpperJoint.angle = 11.5 * fwdSign;
+                this._dualUpperJoint.setScale(0.94, 1.08, 1);
             } else if (isStriking) {
-                this._dualUpperJoint.angle = -11.0 * strikeK;
-                this._dualUpperJoint.setScale(1 + 0.08 * strikeK, 1 - 0.05 * strikeK, 1);
+                this._dualUpperJoint.angle = -14.0 * strikeK * fwdSign;
+                this._dualUpperJoint.setScale(1 + 0.10 * strikeK, 1 - 0.06 * strikeK, 1);
             } else {
-                this._dualUpperJoint.angle = moving ? (-3.0 - walkSin * 3.6) : (breathe * 2.2);
-                this._dualUpperJoint.setScale(1 + breathe * 0.024, 1 - breathe * 0.02, 1);
+                this._dualUpperJoint.angle = moving ? ((-3.2 - walkSin * 3.4 * mobGain) * fwdSign) : (breathe * 2.6 * fwdSign);
+                this._dualUpperJoint.setScale(1 + breathe * 0.03, 1 - breathe * 0.024, 1);
             }
         }
+    }
+}
+
+export interface SpiritFoxPoseInput {
+    dt: number;
+    moving: boolean;
+    moveDx: number;
+    moveDy: number;
+    /** 静止时希望保持的水平朝向（1 = 朝右，-1 = 朝左），避免停下时背对主角 */
+    idleFacingX?: number;
+    idleDir?: 'side' | 'front' | 'back';
+    excited?: boolean;
+    pickupSnap?: boolean;
+}
+
+/**
+ * 伴生灵宠「青云灵狐」100% 原画无缝双层骨骼（星露谷式 3/4 柔顺随行版）
+ * - 完整保留 pet_spirit_fox.png 手绘水墨毛发、四爪与红绳金铃质感（彻底告别几何拼接感）；
+ * - 蓬松青云灵尾以真实尾根枢轴 (-9.3, -3.4) 独立正弦摇摆，小跑时叠加弹性起伏、微倾步态与衔宝轻扑！
+ */
+export class SpiritFoxRigView {
+    public readonly root: Node;
+
+    private readonly _flipRoot: Node;
+    private readonly _bodyPivot: Node;
+    private readonly _tailJoint: Node;
+
+    private _time = 0;
+    private _runPhase = 0;
+    private _facingX = 1;
+    private _snapTimer = 0;
+
+    constructor(parent: Node, visualScale = 1.0) {
+        this.root = this._mkNode('SpiritFoxRigRoot', parent);
+        this.root.setScale(visualScale, visualScale, 1);
+
+        // 柔和接地阴影
+        const shadow = this._mkNode('Shadow', this.root).addComponent(Graphics);
+        shadow.fillColor = new Color(18, 30, 26, 74);
+        shadow.ellipse(0, -21, 18, 5.5);
+        shadow.fill();
+
+        // 翻转仅作用于 _flipRoot，确保父节点上的头顶气泡文字绝不被镜像！
+        this._flipRoot = this._mkNode('FlipRoot', this.root);
+        this._bodyPivot = this._mkNode('BodyPivot', this._flipRoot);
+
+        // 1. 蓬松灵尾关节（160x160 居中枢轴 -> 渲染 68x68，精准对齐原画尾根 (-9.3, -3.4)）
+        this._tailJoint = this._mkNode('TailJoint', this._bodyPivot);
+        this._tailJoint.setPosition(-9.3, -3.4, 0);
+        ArtLoader.applySprite(this._tailJoint, 'rig_fox_tail', 68, 68);
+
+        // 2. 100% 原画手绘狐身+狐首+四爪+金铃（128x128 -> 渲染 54x54）
+        const bodySpr = this._mkNode('BodySpr', this._bodyPivot);
+        ArtLoader.applySprite(bodySpr, 'rig_fox_body_full', 54, 54);
+    }
+
+    private _mkNode(name: string, parent: Node): Node {
+        const n = new Node(name);
+        n.layer = Layers.Enum.UI_2D;
+        n.parent = parent;
+        return n;
+    }
+
+    public triggerPickupSnap(): void {
+        this._snapTimer = 0.24;
+    }
+
+    public step(input: SpiritFoxPoseInput): void {
+        const { dt, moving, moveDx, idleFacingX, excited, pickupSnap } = input;
+        this._time += dt;
+        if (pickupSnap) this._snapTimer = 0.24;
+        if (this._snapTimer > 0) this._snapTimer = Math.max(0, this._snapTimer - dt);
+
+        if (moving && Math.abs(moveDx) > 1.2) {
+            this._facingX = moveDx < 0 ? -1 : 1;
+        } else if (!moving && idleFacingX !== undefined && idleFacingX !== 0) {
+            this._facingX = idleFacingX < 0 ? -1 : 1;
+        }
+
+        this._flipRoot.setScale(this._facingX, 1, 1);
+
+        const wagFreq = excited ? 9.2 : moving ? 7.6 : 3.4;
+        const wagAmp = excited ? 17.5 : moving ? 14.5 : 10.0;
+        const wag = Math.sin(this._time * wagFreq) * wagAmp;
+        const breathe = Math.sin(this._time * 3.4);
+        const snapP = this._snapTimer > 0 ? Math.sin((this._snapTimer / 0.24) * Math.PI) : 0;
+
+        if (moving) {
+            this._runPhase += dt * (excited ? 16.5 : 13.5);
+        }
+        const stride = moving ? Math.sin(this._runPhase) : 0;
+        const hopY = moving
+            ? Math.abs(Math.cos(this._runPhase)) * 4.6
+            : excited
+              ? Math.abs(Math.sin(this._time * 8.2)) * 5.0
+              : breathe * 1.1;
+
+        // 柔和弹性拉伸（小跑起跳拉长、落地微压、待机轻呼吸）
+        const sx = moving
+            ? 1.0 + Math.cos(this._runPhase * 2) * 0.045 + snapP * 0.08
+            : 1.0 - breathe * 0.018 + snapP * 0.08;
+        const sy = moving
+            ? 1.0 - Math.cos(this._runPhase * 2) * 0.045 - snapP * 0.06
+            : 1.0 + breathe * 0.022 - snapP * 0.06;
+
+        this._bodyPivot.setPosition(0, hopY, 0);
+        this._bodyPivot.setScale(sx, sy, 1);
+        this._bodyPivot.angle = snapP > 0
+            ? -8.5 * snapP
+            : moving
+              ? (-3.2 + stride * 4.8)
+              : breathe * 1.3;
+
+        // 灵尾自然跟随身体惯性滞后摆动（绝无接缝撕裂）
+        this._tailJoint.angle = wag + (moving ? -stride * 4.5 : -breathe * 1.8);
     }
 }

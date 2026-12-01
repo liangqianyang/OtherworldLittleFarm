@@ -101,6 +101,8 @@ export function createNewSave(nowMs: number): SaveDataV2 {
                 ignoreSeasonPenalty: false,
             })),
             auraScore: 55,
+            petAdopted: true,
+            petCollarUpgraded: false,
             pondFishIds: [],
         },
         indoor: {
@@ -121,7 +123,9 @@ export function createNewSave(nowMs: number): SaveDataV2 {
             highestClearedStage: 0,
             selectedStage: 1,
             selectedLoadout: [],
+            loadoutInitialized: false,
             borrowedTrialPlantId: null,
+            petAutoDew: true,
         },
         dungeon: {
             unlockedWeapons: ['bamboo_sword'],

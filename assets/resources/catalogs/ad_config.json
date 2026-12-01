@@ -14,6 +14,24 @@
       "rewardDesc": "原地满血满盾复活 + 2 秒无敌 + 清屏冲击波"
     },
     {
+      "id": "ad_defense_revive",
+      "name": "防线护印续战",
+      "enabled": true,
+      "dailyLimit": 0,
+      "runLimit": 1,
+      "adUnitId": "taptap_defense_revive_placeholder",
+      "rewardDesc": "保留全盘已种灵植 + 震灭近身群妖 + 恢复65%结界耐久 + 赠150天罡灵露"
+    },
+    {
+      "id": "ad_defense_bait",
+      "name": "防线鲜鱼香饵补给",
+      "enabled": true,
+      "dailyLimit": 3,
+      "runLimit": 0,
+      "adUnitId": "taptap_defense_bait_placeholder",
+      "rewardDesc": "立即获赠 2 条碧玉小鱼，可用于防线摆放 3×3 范围鲜鱼香饵聚怪"
+    },
+    {
       "id": "ad_farm_accelerate",
       "name": "农田紧急催熟",
       "enabled": true,

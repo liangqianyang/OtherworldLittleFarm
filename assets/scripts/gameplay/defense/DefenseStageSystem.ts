@@ -1,8 +1,8 @@
 /**
- * 《异界小农场 2.0》（V3 第三期）：百关塔防配置、新手 5 天种地保护期与 PvZ 选卡校验引擎
+ * 《异界小农场 2.0》（V3 第三期 · 27 守卫满编版）：百关塔防配置、新手 5 天种地保护期与 PvZ 选卡校验引擎
  * - 严格数据驱动：全部 100 关（及未来 101+ 资料片关卡）直读 DataManager / ContentRegistry。
- * - 新手 5 天保护期：第 1–5 天主岛安心种地无强制夜袭，但玩家仍可主动入场演练或备战。
- * - PvZ 战前选卡护栏：仅允许挑选农场已实际种出并解锁的作物（支持看激励广告临时借用 1 株试用灵植）。
+ * - 全满编 27 种守卫灵植（5 奇门连携 + 14 常规两栖奇珍 + 8 节庆绝品），彻底解决 8 槽选卡策略深度。
+ * - 支持战前玄关右上角「试炼全开」快捷测试开关，一键体验全部 27 种灵植搭配。
  */
 
 import type { DefenseStageDef } from '../../core/GameTypes';
@@ -13,25 +13,65 @@ import { AdService } from '../../platform/AdService';
 
 /** 塔防工具 ID -> 农田作物图鉴 ID 映射（兼容 iron_melon 与 48 作物中的 iron_wax_gourd） */
 const TOOL_TO_PLANT_ALIASES: Record<string, string[]> = {
-    iron_melon: ['iron_wax_gourd', 'iron_melon'],
-    sky_bamboo: ['sky_bamboo'],
-    cloud_bamboo_shoot: ['cloud_bamboo_shoot'],
-    thunder_potato: ['thunder_potato'],
-    flame_pepper: ['flame_pepper'],
-    water_lotus: ['water_lotus'],
-    thunder_grass: ['thunder_grass'],
     spirit_tea: ['spirit_tea'],
+    cloud_bamboo_shoot: ['cloud_bamboo_shoot'],
+    iron_melon: ['iron_wax_gourd', 'iron_melon'],
+    thunder_potato: ['thunder_potato'],
+    sky_bamboo: ['sky_bamboo'],
+    water_lotus: ['water_lotus'],
+    flame_pepper: ['flame_pepper'],
+    thunder_grass: ['thunder_grass'],
+    frost_melon: ['frost_melon'],
+    qingming_mugwort: ['qingming_mugwort'],
+    golden_corn: ['golden_corn'],
+    peanut: ['peanut'],
+    jade_lotus_root: ['jade_lotus_root'],
+    golden_pumpkin: ['golden_pumpkin'],
+    venom_mushroom: ['venom_mushroom'],
+    frost_plum: ['frost_plum'],
+    purple_thunder_bamboo: ['purple_thunder_bamboo'],
+    mystic_ice_lotus: ['mystic_ice_lotus'],
+    taixu_star_orchid: ['taixu_star_orchid'],
+    fest_spring_plum: ['fest_spring_plum'],
+    fest_lantern_fruit: ['fest_lantern_fruit'],
+    fest_qingming_jade_ai: ['fest_qingming_jade_ai'],
+    fest_dragon_calamus: ['fest_dragon_calamus'],
+    fest_qixi_star_vine: ['fest_qixi_star_vine'],
+    fest_midautumn_osmanthus: ['fest_midautumn_osmanthus'],
+    fest_chongyang_chrysanthemum: ['fest_chongyang_chrysanthemum'],
+    fest_christmas_pine: ['fest_christmas_pine'],
 };
 
 export const ALL_DEFENSE_CARD_IDS: readonly string[] = [
+    // 基础与四季常规两栖 / 连携（19 种）
+    'spirit_tea',
     'cloud_bamboo_shoot',
     'iron_melon',
-    'sky_bamboo',
     'thunder_potato',
-    'flame_pepper',
+    'golden_corn',
+    'peanut',
+    'sky_bamboo',
     'water_lotus',
+    'flame_pepper',
+    'qingming_mugwort',
+    'golden_pumpkin',
+    'frost_melon',
+    'venom_mushroom',
+    'jade_lotus_root',
     'thunder_grass',
-    'spirit_tea',
+    'frost_plum',
+    'purple_thunder_bamboo',
+    'mystic_ice_lotus',
+    'taixu_star_orchid',
+    // 年度节庆限定绝品（8 种）
+    'fest_lantern_fruit',
+    'fest_spring_plum',
+    'fest_qingming_jade_ai',
+    'fest_qixi_star_vine',
+    'fest_dragon_calamus',
+    'fest_chongyang_chrysanthemum',
+    'fest_midautumn_osmanthus',
+    'fest_christmas_pine',
 ];
 
 export class DefenseStageSystem {
@@ -55,15 +95,14 @@ export class DefenseStageSystem {
         const limit = DataManager.inst.getDefenseProtectionDays();
         const day = app?.ready ? app.time.dayIndex : 1;
         if (day <= limit) {
-            return `🌱 新手安心种地保护期（第 ${day}/${limit} 天）：不会触发强制夜袭，可先回农田种出更多灵植，或随时主动试炼`;
+            return `🌱 新手安心种地保护期（第 ${day}/${limit} 天）：不会触发强制夜袭，可随时试炼 27 守卫`;
         }
-        return `⚔️ 封印警报已解除保护期（第 ${day} 天）：按本关怪物情报精选卡组迎战百关动态地形`;
+        return `⚔️ 封印警报已解除保护期（第 ${day} 天）：按本关妖灵情报从 27 守卫精选卡组迎战`;
     }
 
     public getStage(stageNum: number): DefenseStageDef {
         const cfg = DataManager.inst.getDefenseStage(stageNum);
         if (cfg) return cfg;
-        // 兜底默认第 1 关
         return {
             id: 'def_stage_1',
             stageNumber: 1,
@@ -92,8 +131,25 @@ export class DefenseStageSystem {
         return list.length > 0 ? list.length : 100;
     }
 
-    /** 判断某张塔防灵植卡是否已在农场实际种出解锁（或正处于广告临时借用态） */
+    /** 是否开启「试炼全开」测试解锁模式 */
+    public isDebugUnlockAll(): boolean {
+        const app = GameApp.inst;
+        return !!app?.ready && !!app.saveData.defense.debugUnlockAllCards;
+    }
+
+    public toggleDebugUnlockAll(): boolean {
+        const app = GameApp.inst;
+        if (!app?.ready) return false;
+        const next = !app.saveData.defense.debugUnlockAllCards;
+        app.saveData.defense.debugUnlockAllCards = next;
+        app.persist('def_debug_unlock_all');
+        return next;
+    }
+
+    /** 判断某张塔防灵植卡是否已在农场实际种出解锁（或处于试炼全开 / 广告试用态） */
     public isCardUnlocked(toolId: string): boolean {
+        if (this.isDebugUnlockAll()) return true;
+        if (toolId === 'spirit_tea' || toolId === 'cloud_bamboo_shoot') return true;
         const app = GameApp.inst;
         if (!app?.ready) return false;
         if (app.saveData.defense.borrowedTrialPlantId === toolId) return true;
@@ -112,7 +168,21 @@ export class DefenseStageSystem {
         return ALL_DEFENSE_CARD_IDS.filter((id) => this.isCardUnlocked(id));
     }
 
-    /** 规范化当前关卡的选卡卡组（剔除未解锁、裁剪至槽位上限、空时自动填已解锁主力） */
+    /** 获取灵植获取线索文案（供未解锁剪影卡提示） */
+    public getUnlockClue(toolId: string): string {
+        const aliases = TOOL_TO_PLANT_ALIASES[toolId] ?? [toolId];
+        const plant = DataManager.inst.getPlant(aliases[0]);
+        if (!plant) return '农场收获解锁';
+        const seasonMap: Record<string, string> = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
+        const sTxt = plant.seasons.map((s) => seasonMap[s] ?? s).join('/');
+        return plant.rarity === 'solar_limited' ? `${sTxt}季佳节种出` : `${sTxt}季农田种出`;
+    }
+
+    /**
+     * 规范化当前关卡的选卡卡组：
+     * - 仅在存档首次初始化（loadoutInitialized !== true）且为空时填充一次新手默认卡组；
+     * - 一旦玩家主动卸空或点击「清空重配」，严格保留空槽（0/N），绝不再强塞前 4 卡！
+     */
     public normalizeLoadout(stageNum: number): string[] {
         const app = GameApp.inst;
         const stage = this.getStage(stageNum);
@@ -127,15 +197,27 @@ export class DefenseStageSystem {
                 if (valid.length >= maxSlots) break;
             }
         }
-        if (valid.length === 0) {
+        if (valid.length === 0 && !app.saveData.defense.loadoutInitialized) {
             const unlocked = this.getUnlockedCardIds();
             for (const id of unlocked) {
                 valid.push(id);
                 if (valid.length >= maxSlots) break;
             }
+            app.saveData.defense.loadoutInitialized = true;
+        } else if (valid.length > 0 && !app.saveData.defense.loadoutInitialized) {
+            app.saveData.defense.loadoutInitialized = true;
         }
         app.saveData.defense.selectedLoadout = valid;
         return valid;
+    }
+
+    /** 一键清空当前已选卡组（保持 loadoutInitialized = true，绝不自动回填） */
+    public clearLoadout(): void {
+        const app = GameApp.inst;
+        if (!app?.ready) return;
+        app.saveData.defense.loadoutInitialized = true;
+        app.saveData.defense.selectedLoadout = [];
+        app.persist('def_clear_loadout');
     }
 
     /** 战前通过激励广告（测试期 Mock）临时借用 1 株尚未解锁的主力灵植试用本局 */
@@ -145,7 +227,7 @@ export class DefenseStageSystem {
 
         const locked = ALL_DEFENSE_CARD_IDS.filter((id) => !this.isCardUnlocked(id));
         if (locked.length === 0) {
-            return { ok: false, message: '全部 8 种防线灵植均已种出解锁，无需借用试用卡！' };
+            return { ok: false, message: '全部 27 种防线守卫均已解锁，无需借用试用卡！' };
         }
 
         const res = await AdService.inst.showRewarded('ad_merchant_refresh');
@@ -153,16 +235,19 @@ export class DefenseStageSystem {
             return { ok: false, message: res.message };
         }
 
-        const pick = locked[0];
-        app.saveData.defense.borrowedTrialPlantId = pick;
         const stage = this.getStage(app.saveData.defense.selectedStage ?? 1);
+        const recMatch = (stage.recommendCards ?? []).find((id) => locked.includes(id));
+        const pick = recMatch ?? locked[0];
+        const aliases = TOOL_TO_PLANT_ALIASES[pick] ?? [pick];
+        const pName = DataManager.inst.getPlant(aliases[0])?.name ?? pick;
+        app.saveData.defense.borrowedTrialPlantId = pick;
         const loadout = app.saveData.defense.selectedLoadout ?? [];
         if (!loadout.includes(pick) && loadout.length < stage.cardSlots) {
             loadout.push(pick);
             app.saveData.defense.selectedLoadout = loadout;
         }
         app.persist('def_borrow_trial');
-        return { ok: true, cardId: pick, message: `灵契生效！本局临时借得【${pick}】试用灵植！` };
+        return { ok: true, cardId: pick, message: `灵契生效！本局临时借得【${pName}】参战！` };
     }
 
     /** 消耗本局试用卡（战后收回） */

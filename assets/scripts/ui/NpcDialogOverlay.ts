@@ -249,7 +249,7 @@ export class NpcDialogOverlay extends Component {
                 this._renderShelfCards(items);
             } else {
                 const curLv = app.saveData.farm.toolLevel ?? 1;
-                const hasPet = !!app.saveData.farm.petAdopted;
+                const hasCollar = !!app.saveData.farm.petCollarUpgraded;
                 const items: ShopCardEntry[] = [
                     {
                         artKey: 'def_lotus_pad',
@@ -291,21 +291,22 @@ export class NpcDialogOverlay extends Component {
                         artKey: 'pet_spirit_fox',
                         artW: 68,
                         artH: 70,
-                        title: '国风灵宠 · 青云小狐',
-                        sub: '随行漫步 · 每早自动浇 6 块田',
-                        priceText: hasPet ? '已相伴随行' : '60 金币',
-                        disabled: hasPet,
+                        title: hasCollar ? '灵狐金铃项圈 · 已佩' : '灵狐金铃项圈（升级）',
+                        sub: '拾取疾跑+45% · 每日浇12田 · 寻宝提速',
+                        priceText: hasCollar ? '已佩戴满级' : '60 金币',
+                        disabled: hasCollar,
                         onBuy: () => {
-                            if (hasPet) return;
+                            if (hasCollar) return;
                             if (app.saveData.gold < 60) {
                                 this._onToast?.('金币不足（需要 60 金币）');
                                 return;
                             }
                             app.addGold(-60);
                             app.saveData.farm.petAdopted = true;
-                            app.persist('adopt_pet');
+                            app.saveData.farm.petCollarUpgraded = true;
+                            app.persist('upgrade_pet_collar');
                             AudioManager.inst.playSfx('harvest');
-                            this._onToast?.('领养成功！青云小狐已来到主岛陪你漫步！');
+                            this._onToast?.('升级成功！青云灵狐佩戴金铃项圈，三栖拾取与润田效率大增！');
                             this._renderContent();
                         },
                     },

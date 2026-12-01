@@ -164,10 +164,14 @@ export class SaveMigrator {
             }
         }
 
-        // 防御性数值钳位
+        // 防御性数值钳位与脏键清理
         current.version = CURRENT_SAVE_VERSION;
         current.dayIndex = Math.max(1, Math.floor(Number(current.dayIndex) || 1));
         current.gold = Math.max(0, Math.floor(Number(current.gold) || 0));
+        if (current.inventory && typeof current.inventory === 'object') {
+            delete current.inventory['undefined'];
+            delete current.inventory[''];
+        }
 
         if (current.spiritQi) {
             current.spiritQi.value = Math.max(0, Math.min(100, Math.round(Number(current.spiritQi.value) || 0)));
@@ -176,11 +180,19 @@ export class SaveMigrator {
             }
         }
 
+        if (current.farm) {
+            current.farm.petAdopted = true;
+            current.farm.petCollarUpgraded = Boolean(current.farm.petCollarUpgraded);
+        }
+
         if (current.defense) {
+            const hasSavedCards = Array.isArray(current.defense.selectedLoadout) && current.defense.selectedLoadout.length > 0;
             current.defense = {
                 ...current.defense,
                 altarHp: Math.min(100, Math.max(0, Number(current.defense.altarHp ?? 100))),
                 sealRepairPct: Math.min(100, Math.max(0, Number(current.defense.sealRepairPct ?? 0))),
+                loadoutInitialized: Boolean(current.defense.loadoutInitialized || hasSavedCards),
+                petAutoDew: current.defense.petAutoDew !== false,
             };
         }
 
