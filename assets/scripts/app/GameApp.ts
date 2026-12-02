@@ -17,6 +17,7 @@ import { TimeSystem } from '../core/TimeSystem';
 import { TapAdapter } from '../platform/TapAdapter';
 import { AdService } from '../platform/AdService';
 import { SpiritQiSystem } from '../gameplay/farm/SpiritQiSystem';
+import { ArtLoader, OVERWORLD_CORE_RIG_KEYS } from '../core/ArtLoader';
 
 const { ccclass, property } = _decorator;
 
@@ -58,6 +59,9 @@ export class GameApp extends Component {
         this.platform = new TapAdapter();
         this.saveMgr = new SaveManager(this.platform);
         this.time = new TimeSystem(() => this.platform.nowMs());
+
+        // 启动阶段优先并行预热主角三向骨骼与青云灵狐贴图，点击「继续游玩」进图时 0 延迟整身呈现
+        void ArtLoader.preloadKeys(OVERWORLD_CORE_RIG_KEYS);
 
         try {
             await DataManager.inst.loadAll(<T>(path: string) => this._loadResourceJson<T>(path));

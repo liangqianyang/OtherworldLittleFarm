@@ -821,6 +821,8 @@ export class DefenseOverlay extends Component {
     private _petFoxRig!: SpiritFoxRigView;
     private _petFoxX = -512;
     private _petFoxY = -182;
+    private _petFoxVx = 0;
+    private _petFoxVy = 0;
     private _petToggleLbl!: Label;
 
     // 顶部双联等高 HUD + 技能提示铭牌
@@ -929,7 +931,7 @@ export class DefenseOverlay extends Component {
             'fx_proj_lotus', 'fx_proj_popcorn', 'fx_proj_frost', 'fx_star_beam', 'fx_proj_ink_wave',
             'def_prop_fish_bait', 'def_tile_leyline_rune', 'def_tile_ice_track', 'def_tile_star_link', 'def_fx_burrow_mound',
             'def_unit_bamboo_watchtower', 'def_unit_thunder_watchtower',
-            'rig_fox_tail', 'rig_fox_body_full',
+            'rig_fox_tail', 'rig_fox_leg_bf', 'rig_fox_leg_ff', 'rig_fox_torso', 'rig_fox_leg_bn', 'rig_fox_leg_fn', 'rig_fox_head',
             'rig2_def_basket_imp_base', 'rig2_def_basket_imp_upper',
             'rig2_def_pot_head_base', 'rig2_def_pot_head_upper',
             'rig2_def_kite_spirit_base', 'rig2_def_kite_spirit_upper',
@@ -2475,7 +2477,7 @@ export class DefenseOverlay extends Component {
     private _collectDewOrb(orb: SpiritDewOrb): void {
         if (orb.collecting || !orb.node?.isValid) return;
         orb.collecting = true;
-        AudioManager.inst.playSfx('coin');
+        AudioManager.inst.playSfx('pickup');
     }
 
     private _trySweepCollectDew(uiLoc: { x: number; y: number }): boolean {
@@ -2526,14 +2528,24 @@ export class DefenseOverlay extends Component {
         const dx = goalX - this._petFoxX;
         const dy = goalY - this._petFoxY;
         const d = Math.hypot(dx, dy);
-        const foxSpd = (collar ? 620 : 440) * (targetDew ? 1.0 : 0.65);
-        const foxMoving = d > 5;
+        const maxSpd = (collar ? 580 : 420) * (targetDew ? 1.0 : 0.62);
 
-        if (foxMoving) {
-            const step = Math.min(d, foxSpd * dt);
-            this._petFoxX += (dx / d) * step;
-            this._petFoxY += (dy / d) * step;
+        let tvx = 0;
+        let tvy = 0;
+        if (d > (targetDew ? 3 : 8)) {
+            const slowR = targetDew ? 28 : 52;
+            const desiredSpd = maxSpd * Math.min(1, Math.max(0.22, d / slowR));
+            tvx = (dx / d) * desiredSpd;
+            tvy = (dy / d) * desiredSpd;
         }
+        const steer = Math.min(1, dt * (targetDew ? 11.5 : 8.5));
+        this._petFoxVx += (tvx - this._petFoxVx) * steer;
+        this._petFoxVy += (tvy - this._petFoxVy) * steer;
+        this._petFoxX += this._petFoxVx * dt;
+        this._petFoxY += this._petFoxVy * dt;
+
+        const curSpd = Math.hypot(this._petFoxVx, this._petFoxVy);
+        const foxMoving = curSpd > 16;
         this._petFoxNode.setPosition(this._petFoxX, this._petFoxY, 0);
 
         let snapped = false;
@@ -2546,8 +2558,9 @@ export class DefenseOverlay extends Component {
         this._petFoxRig?.step({
             dt,
             moving: foxMoving,
-            moveDx: foxMoving ? dx : 1,
-            moveDy: foxMoving ? dy : 0,
+            moveDx: foxMoving ? this._petFoxVx : 1,
+            moveDy: foxMoving ? this._petFoxVy : 0,
+            speedRatio: Math.min(1, curSpd / Math.max(1, maxSpd)),
             idleFacingX: 1,
             excited: !!targetDew,
             pickupSnap: snapped,
@@ -2681,7 +2694,7 @@ export class DefenseOverlay extends Component {
 
         if (waveNum === this._maxWaves && (hasBoss || hasElite)) {
             const climaxMeta = this._getMobMeta(hasBoss ? 'boss' : 'elite', this._stageNum);
-            AudioManager.inst.playSfx('boss_warn');
+            AudioManager.inst.playSfx('boss_roar');
             this._showBanner(`🚩 终波警报：【${climaxMeta.name}】率精锐压境！`, 3.8);
         } else {
             this._showBanner(`⚔️ 第 ${waveNum}/${this._maxWaves} 波破印群妖踏入庭院！`, 2.6);
@@ -3073,7 +3086,7 @@ export class DefenseOverlay extends Component {
             d.life -= dt;
             if (d.life <= 0.8) {
                 d.collecting = true;
-                AudioManager.inst.playSfx('coin');
+                AudioManager.inst.playSfx('pickup');
                 kept.push(d);
                 continue;
             }
@@ -3399,16 +3412,19 @@ export class DefenseOverlay extends Component {
                     m.skillCd = 6.2;
                     m.biteAnim = 1;
                     if (bossProfile.skillType === 'quake_slow') {
+                        AudioManager.inst.playSfx('wpn_heavy');
                         this._fxCircles.push({ x: m.x, y: m.y, r: 16, maxR: 185, color: new Color(214, 178, 112, 210), life: 0.4, maxLife: 0.4 });
                         for (const p of this._runtimePlants) {
                             if (p.hp > 0 && Math.abs(p.gy - m.row) <= 1) p.cd += 0.9;
                         }
                     } else if (bossProfile.skillType === 'tidal_shell') {
+                        AudioManager.inst.playSfx('m_water');
                         m.shieldShellTimer = 2.4;
                         this._spawnVfxFlipbook('vfx_water', m.x, m.y + 8, 128, 18);
                     } else if (bossProfile.skillType === 'fireball') {
                         const victim = this._runtimePlants.filter((p) => p.hp > 0 && p.gy === m.row).sort((a, b) => b.gx - a.gx)[0];
                         if (victim) {
+                            AudioManager.inst.playSfx('m_fire');
                             const vp = this._cellPos(victim.gx, victim.gy);
                             this._fxLines.push({ x1: m.x - 24, y1: m.y + 24, x2: vp.x, y2: vp.y + 8, color: new Color(255, 112, 46, 235), width: 6, life: 0.25, maxLife: 0.25 });
                             this._spawnVfxFlipbook('vfx_fire', vp.x, vp.y + 8, 92, 20);
@@ -3417,11 +3433,13 @@ export class DefenseOverlay extends Component {
                     } else if (bossProfile.skillType === 'thunder_stun') {
                         const victim = this._runtimePlants.filter((p) => p.hp > 0 && p.gy === m.row).sort((a, b) => b.gx - a.gx)[0];
                         if (victim) {
+                            AudioManager.inst.playSfx('m_thunder');
                             const vp = this._cellPos(victim.gx, victim.gy);
                             victim.stunnedTimer = 2.0;
                             this._spawnVfxFlipbook('vfx_thunder', vp.x, vp.y + 8, 88, 22);
                         }
                     } else if (bossProfile.skillType === 'rift_summon') {
+                        AudioManager.inst.playSfx('m_beam');
                         const rows = this._stageCfg.activeRows;
                         const sRow = rows[Math.floor(Math.random() * rows.length)] ?? m.row;
                         this._spawnMonsterInstance('imp', sRow, Math.min(SPAWN_X, m.x + 48));
@@ -3496,6 +3514,7 @@ export class DefenseOverlay extends Component {
                         m.biteAnim = 1;
                         const vp = this._cellPos(frontVictim.gx, frontVictim.gy);
                         const isFire = m.kind === 'fire_taoist';
+                        AudioManager.inst.playSfx(isFire ? 'm_fire' : 'wpn_bow');
                         this._fxLines.push({
                             x1: m.x - 16,
                             y1: m.y + 16,
@@ -3527,6 +3546,7 @@ export class DefenseOverlay extends Component {
                         m.skillCd = 3.6;
                         m.rangedWindup = 0;
                         m.biteAnim = 1;
+                        AudioManager.inst.playSfx('wpn_cannon');
                         const vp = this._cellPos(backVictim.gx, backVictim.gy);
                         this._fxLines.push({
                             x1: m.x - 12,
@@ -3587,6 +3607,17 @@ export class DefenseOverlay extends Component {
                         m.kind === 'boss' ? 76 :
                         m.kind === 'elite' || m.kind === 'giant_carrier' ? 52 :
                         m.kind === 'golem' || m.kind === 'door_shield' || m.kind === 'frost_guard' || m.kind === 'coral_crab' ? 30 : 19;
+                    const biteSfx =
+                        m.kind === 'boss' || m.kind === 'elite' || m.kind === 'giant_carrier' || m.kind === 'golem' || m.kind === 'door_shield' || m.kind === 'frost_guard'
+                            ? 'm_cleave'
+                            : m.kind === 'pearl_jelly'
+                              ? 'm_thunder'
+                              : m.kind === 'venom_frog'
+                                ? 'm_poison'
+                                : m.kind === 'coral_crab' || m.kind === 'kelp_guard'
+                                  ? 'm_water'
+                                  : 'hit';
+                    AudioManager.inst.playSfx(biteSfx);
                     this._damagePlant(blocker, biteDmg, m);
                     if (m.kind === 'pearl_jelly') {
                         blocker.stunnedTimer = Math.max(blocker.stunnedTimer, 0.95);
@@ -3719,6 +3750,7 @@ export class DefenseOverlay extends Component {
                 if (p.auxCd <= 0) {
                     const near = this._monsters.find((m) => m.hp > 0 && !m.burrowed && Math.abs(m.row - p.gy) <= 1 && Math.abs(m.x - pos.x) <= CELL_W * 2.2);
                     if (near) {
+                        AudioManager.inst.playSfx('wpn_thunder');
                         near.submerged = false;
                         const iceConduct = onIce || this._iceRowSet.has(near.row) ? 1.25 : 1.0;
                         const tMult = (this._nightEvent.id === 'thunder' ? 1.35 : 1.0) * iceConduct;
@@ -3877,6 +3909,7 @@ export class DefenseOverlay extends Component {
                     if (p.cd <= 0) {
                         const inRange = this._monsters.filter((m) => m.hp > 0 && Math.hypot(m.x - pos.x, m.y - pos.y) <= CELL_W * 2.2);
                         if (inRange.length > 0) {
+                            AudioManager.inst.playSfx('wpn_frost');
                             p.cd = 5.5;
                             p.actionAnim = 1;
                             this._spawnVfxFlipbook('vfx_ice', pos.x, pos.y + 6, 128, 20);
@@ -4009,7 +4042,7 @@ export class DefenseOverlay extends Component {
                         p.burstRem -= 1;
                         p.burstTimer = 0.13;
                         if (fireWatchtowerShot()) {
-                            AudioManager.inst.playSfx('wpn_bow');
+                            AudioManager.inst.playSfx(shockPlatform ? 'wpn_thunder' : 'wpn_bow');
                             p.actionAnim = 1;
                         }
                     }
@@ -4019,7 +4052,7 @@ export class DefenseOverlay extends Component {
                 if (p.cd <= 0) {
                     if (elevated) {
                         if (fireWatchtowerShot()) {
-                            AudioManager.inst.playSfx('wpn_bow');
+                            AudioManager.inst.playSfx(shockPlatform ? 'wpn_thunder' : 'wpn_bow');
                             p.actionAnim = 1;
                             p.cd = 1.15;
                             p.burstRem = 1;
@@ -4076,7 +4109,7 @@ export class DefenseOverlay extends Component {
                             m.x - pos.x <= 7.2 * CELL_W
                     );
                     if (target) {
-                        AudioManager.inst.playSfx('wpn_bow');
+                        AudioManager.inst.playSfx('shoot');
                         p.cd = 1.32;
                         p.burstRem = 1;
                         p.burstTimer = 0.15;
@@ -4094,7 +4127,7 @@ export class DefenseOverlay extends Component {
                 if (p.cd <= 0) {
                     const target = this._monsters.find((m) => m.hp > 0 && !m.burrowed && (!m.flying || elevated) && m.row === p.gy && m.x > pos.x - 6 && m.x - pos.x <= 7.8 * CELL_W);
                     if (target) {
-                        AudioManager.inst.playSfx('wpn_bow');
+                        AudioManager.inst.playSfx('wpn_lotus');
                         p.cd = 1.85;
                         p.actionAnim = 1;
                         const sy = pos.y + (elevated ? 34 : 10);
@@ -4110,6 +4143,7 @@ export class DefenseOverlay extends Component {
                 if (p.cd <= 0) {
                     const victims = this._monsters.filter((m) => m.hp > 0 && !m.burrowed && (!m.flying || elevated) && m.row === p.gy && m.x >= pos.x - 8 && m.x <= pos.x + CELL_W * 3.5);
                     if (victims.length > 0) {
+                        AudioManager.inst.playSfx('m_poison');
                         p.cd = 1.45;
                         p.actionAnim = 1;
                         this._spawnVfxFlipbook('vfx_poison', pos.x + 92, pos.y + 8, 96, 20);
@@ -4135,7 +4169,7 @@ export class DefenseOverlay extends Component {
                         .sort((a, b) => a.x - b.x)
                         .slice(0, maxTargets);
                     if (cands.length > 0) {
-                        AudioManager.inst.playSfx('wpn_laser');
+                        AudioManager.inst.playSfx('wpn_thunder');
                         p.actionAnim = 1;
                         const tMult = (this._nightEvent.id === 'thunder' ? 1.35 : 1.0) * (wet ? 1.35 : 1.0) * (onIce ? 1.25 : 1.0);
                         let prevX = pos.x;
@@ -4164,6 +4198,7 @@ export class DefenseOverlay extends Component {
                     // 优先锁定后排摇铃催雾巫，其次打最前排！
                     const target = rowMobs.find((m) => m.kind === 'bell_shaman') ?? rowMobs.sort((a, b) => a.x - b.x)[0];
                     if (target) {
+                        AudioManager.inst.playSfx('wpn_popcorn');
                         p.cd = 1.65;
                         p.actionAnim = 1;
                         const isButter = Math.random() < 0.28;
@@ -4196,6 +4231,7 @@ export class DefenseOverlay extends Component {
                     const rowMobs = this._monsters.filter((m) => m.hp > 0 && !m.burrowed && m.row === p.gy && m.x > pos.x);
                     const target = rowMobs.find((m) => m.kind === 'bell_shaman') ?? rowMobs.sort((a, b) => a.x - b.x)[0];
                     if (target) {
+                        AudioManager.inst.playSfx('wpn_frost');
                         p.cd = 2.1;
                         p.actionAnim = 1;
                         const leadX = Math.max(pos.x + 24, target.x - target.speed * 0.45);
@@ -4226,6 +4262,7 @@ export class DefenseOverlay extends Component {
                 if (p.cd <= 0) {
                     const anyNear = this._monsters.some((m) => m.hp > 0 && !m.burrowed && Math.hypot(m.x - pos.x, m.y - pos.y) <= 6.2 * CELL_W);
                     if (anyNear) {
+                        AudioManager.inst.playSfx('wpn_starstaff');
                         p.cd = 1.65;
                         p.actionAnim = 1;
                         const sy = pos.y + (elevated ? 34 : 12);
@@ -4246,6 +4283,7 @@ export class DefenseOverlay extends Component {
                         .filter((m) => m.hp > 0 && !m.burrowed)
                         .sort((a, b) => (b.flying ? 1 : 0) - (a.flying ? 1 : 0) || a.x - b.x)[0];
                     if (target) {
+                        AudioManager.inst.playSfx('wpn_homing');
                         p.cd = 1.12;
                         p.actionAnim = 1;
                         this._spawnLinearProjectile('homing_dart', pos.x + 18, pos.y + (elevated ? 36 : 16), 460, 0, -1, Math.round(26 * dmgMult), false, true, false, shockPlatform, 1, 'fx_proj_bamboo_arrow', 40, 40);
@@ -4262,6 +4300,7 @@ export class DefenseOverlay extends Component {
                         .filter((m) => m.hp > 0 && !m.burrowed)
                         .sort((a, b) => b.hp - a.hp || a.x - b.x)[0];
                     if (target) {
+                        AudioManager.inst.playSfx('wpn_cannon');
                         p.cd = 2.75;
                         p.actionAnim = 1;
                         const leadX = Math.max(-360, target.x - target.speed * 0.5);
@@ -4524,6 +4563,7 @@ export class DefenseOverlay extends Component {
                 if (torch) {
                     pr.ignited = true;
                     pr.dmg = Math.round(pr.dmg * 1.38);
+                    AudioManager.inst.playSfx('m_fire');
                     this._destroyChildrenSafe(pr.node);
                     ArtLoader.applySprite(pr.node, 'fx_proj_fire', 54, 22);
                 }
@@ -4592,8 +4632,10 @@ export class DefenseOverlay extends Component {
                     }
                 } else if (hit.kind === 'frost_guard' && !bypassShield && hit.hp > hit.maxHp * 0.35) {
                     // 寒玉镜盾弹开普通平射箭寒芒反馈！
+                    AudioManager.inst.playSfx('ricochet');
                     this._fxCircles.push({ x: hit.x - 14, y: pr.y, r: 6, maxR: 26, color: new Color(148, 238, 255, 225), life: 0.18, maxLife: 0.18 });
                 } else {
+                    AudioManager.inst.playSfx('hit');
                     this._fxCircles.push({ x: hit.x - 8, y: pr.y, r: 4, maxR: 20, color: new Color(216, 248, 196, 175), life: 0.14, maxLife: 0.14 });
                 }
 
@@ -4698,7 +4740,7 @@ export class DefenseOverlay extends Component {
         let firstClearLine = '';
 
         if (won) {
-            AudioManager.inst.playSfx('victory');
+            AudioManager.inst.playSfx('boss_victory');
             // 凯旋庆典烟花与金环绽放！
             for (const [fxX, fxY] of [[-180, 90], [0, 120], [180, 90], [0, -10]]) {
                 this._spawnVfxFlipbook('vfx_star', fxX, fxY, 156, 18);
@@ -4740,7 +4782,7 @@ export class DefenseOverlay extends Component {
                 `💰 凯旋赏赐：金币 +${bonusGold} · 玄铁 +${bonusIron} · 主岛灵脉 +6${firstClearLine}\n` +
                 `🦊 青云灵狐摇头欢鸣，可点击下方按钮翻倍领奖或迎战下一关！`;
         } else {
-            AudioManager.inst.playSfx('hit');
+            AudioManager.inst.playSfx('player_down');
             app.saveData.defense.altarHp = 100;
             app.persist('defense_loss');
 

@@ -593,6 +593,9 @@ export class DungeonOverlay extends Component {
     private _dngPetRig!: SpiritFoxRigView;
     private _dngPetX = 0;
     private _dngPetY = 0;
+    private _dngPetVx = 0;
+    private _dngPetVy = 0;
+    private _dngPetFollowing = false;
     private _floatTexts: FloatTextFx[] = [];
     private _crateNodes: { crateIdx: number; node: Node }[] = [];
     private _chestNode: Node | null = null;
@@ -634,6 +637,7 @@ export class DungeonOverlay extends Component {
     }
 
     private _lowManaTipCd = 0;
+    private _fullHpHealTipCd = 0;
     private _prepFeedback = '';
 
     public applyBuffHp(maxAdd: number, heal: number): void {
@@ -738,7 +742,10 @@ export class DungeonOverlay extends Component {
             void ArtLoader.loadSpriteFrame(k);
         }
         void ArtLoader.loadSpriteFrame('dng_spirit_statue');
-        for (const rk of ['rig_p_head', 'rig_p_torso', 'rig_p_arm', 'rig_p_leg', 'rig_p_pack']) void ArtLoader.loadSpriteFrame(rk);
+        for (const rk of [
+            'rig_p_head', 'rig_p_torso', 'rig_p_arm', 'rig_p_leg', 'rig_p_pack',
+            'rig_fox_tail', 'rig_fox_leg_bf', 'rig_fox_leg_ff', 'rig_fox_torso', 'rig_fox_leg_bn', 'rig_fox_leg_fn', 'rig_fox_head',
+        ]) void ArtLoader.loadSpriteFrame(rk);
         for (const k of [
             'mob_ch1_bamboo_imp', 'mob_ch1_ink_spirit', 'mob_ch1_paper_golem', 'mob_ch1_bamboo_archer',
             'boss_ch1_giant_bamboo', 'boss_ch1_stone_spirit',
@@ -1483,8 +1490,11 @@ export class DungeonOverlay extends Component {
         this._spikeNodes = this._roomSpikeMap.get(startRoom.key) ?? [];
         this._px = startRoom.worldX;
         this._py = startRoom.worldY;
-        this._dngPetX = this._px - 38;
-        this._dngPetY = this._py - 12;
+        this._dngPetX = this._px - 42;
+        this._dngPetY = this._py - 10;
+        this._dngPetVx = 0;
+        this._dngPetVy = 0;
+        this._dngPetFollowing = false;
         if (this._dngPetNode) this._dngPetNode.setPosition(this._dngPetX, this._dngPetY, 0);
         this._camX = this._px;
         this._camY = this._py;
@@ -3849,6 +3859,7 @@ export class DungeonOverlay extends Component {
                 }
             } else if (kind === 'boss_ring') {
                 // 招式 2：双层交错花瓣弹幕（二/三阶叠加专属元素技 + 召唤本洲护卫）
+                if (!p2 || pattern === 'default') AudioManager.inst.playSfx('m_beam');
                 const cnt = p3 ? 18 : p2 ? 14 : 10;
                 for (let i = 0; i < cnt; i++) {
                     const a = ang + (i / cnt) * Math.PI * 2;
@@ -3914,9 +3925,11 @@ export class DungeonOverlay extends Component {
         // 竹精双技能：交替 直线突刺爪击 / 跳劈放出 3 发扇形飞竹刺
         if (e.archetype === 'rush' || e.archetype === 'trail') {
             if (e.skillToggle === 0 || e.isElite) {
+                AudioManager.inst.playSfx('m_cleave');
                 e.rushTimer = 0.34;
             }
             if (e.skillToggle === 1 || e.isElite) {
+                AudioManager.inst.playSfx('shoot');
                 for (const off of [-0.25, 0, 0.25]) {
                     this._spawnEnemyBullet(e.x, e.y, ang + off, 310, 1, new Color(138, 245, 168, 255), 'enemy_sniper');
                 }
@@ -3926,6 +3939,7 @@ export class DungeonOverlay extends Component {
 
         // 墨灵双技能：交替 扇形5连妖弹 / 在玩家脚下埋设 1.2s 延迟引爆「墨印定时雷」
         if (e.archetype === 'danmaku') {
+            AudioManager.inst.playSfx(e.skillToggle === 0 ? 'm_beam' : 'm_poison');
             if (e.skillToggle === 0) {
                 for (const off of [-0.36, -0.18, 0, 0.18, 0.36]) {
                     this._spawnEnemyBullet(e.x, e.y, ang + off, 260, 1, new Color(255, 108, 128, 255), 'enemy_orb');
@@ -3963,12 +3977,14 @@ export class DungeonOverlay extends Component {
         }
         if (e.archetype === 'blink') {
             // 潜行钻地隐身 0.65s
+            AudioManager.inst.playSfx('dodge');
             this._emitParticles(e.x, e.y, 10, new Color(188, 168, 138, 235), 140);
             e.blinkHiddenTimer = 0.65;
             return;
         }
         if (e.archetype === 'summoner') {
             // 给附近队友套灵盾 + 发射慢速追踪灵符
+            AudioManager.inst.playSfx('m_beam');
             for (const ally of this._enemies) {
                 if (ally.hp > 0 && ally.id !== e.id && Math.hypot(ally.x - e.x, ally.y - e.y) < 260) {
                     ally.shieldHp = Math.max(ally.shieldHp, 18);
@@ -4021,7 +4037,7 @@ export class DungeonOverlay extends Component {
                 if (sp) sp.color = new Color(255, 236, 152, 255);
                 this._ringBursts.push({ x: m.x, y: m.y, r: 10, maxR: 88, life: 0.35, maxLife: 0.35, color: new Color(255, 226, 128, 225) });
                 this._spawnFloatText(m.x, m.y + 38, '驱雾古灯已点亮!', new Color(255, 232, 138, 255), 14);
-                AudioManager.inst.playSfx('coin');
+                AudioManager.inst.playSfx('pickup');
                 continue;
             }
             if (m.kind === 'bamboo_clump' || m.kind === 'ice_crystal' || m.kind === 'poison_pod' || m.kind === 'spirit_ore') {
@@ -4432,29 +4448,66 @@ export class DungeonOverlay extends Component {
                     petTargetDrop = cand;
                 }
             }
-            const goalX = petTargetDrop ? petTargetDrop.x : this._px - 38;
-            const goalY = petTargetDrop ? petTargetDrop.y : this._py - 14;
+            // 动态跟随锚点始终落在主角面朝方向的斜后方（主角朝左时灵狐自然跟在右后侧，绝不挡脸！）
+            const goalX = petTargetDrop ? petTargetDrop.x : this._px - this._facingX * 44;
+            const goalY = petTargetDrop ? petTargetDrop.y : this._py - 10;
             const fdx = goalX - this._dngPetX;
             const fdy = goalY - this._dngPetY;
             const fd = Math.hypot(fdx, fdy);
-            const foxSpd = (petCollar ? 540 : 390) * (petTargetDrop ? 1.15 : 0.85);
-            const foxMoving = fd > 4;
-            if (foxMoving) {
-                const step = Math.min(fd, foxSpd * dt);
-                this._dngPetX += (fdx / fd) * step;
-                this._dngPetY += (fdy / fd) * step;
+            const distToPlayer = Math.hypot(this._px - this._dngPetX, this._py - this._dngPetY);
+
+            // 双阈值迟滞舒适圈：距离 >54px 起步追随，<18px 平滑收步停稳，消除 4px 临界原地抽动
+            if (petTargetDrop || distToPlayer < 24) {
+                this._dngPetFollowing = true;
+            } else if (fd > 54) {
+                this._dngPetFollowing = true;
+            } else if (fd < 18) {
+                this._dngPetFollowing = false;
             }
+
+            const maxSpd = (petCollar ? 500 : 375) * (petTargetDrop ? 1.15 : 0.84);
+            let targetVx = 0;
+            let targetVy = 0;
+            if ((petTargetDrop || this._dngPetFollowing) && fd > 2) {
+                const slowR = petTargetDrop ? 28 : 56;
+                const desiredSpd = maxSpd * Math.min(1, Math.max(0.20, fd / slowR));
+                targetVx = (fdx / fd) * desiredSpd;
+                targetVy = (fdy / fd) * desiredSpd;
+            }
+            const steer = Math.min(1, dt * (petTargetDrop ? 11.5 : 8.5));
+            this._dngPetVx += (targetVx - this._dngPetVx) * steer;
+            this._dngPetVy += (targetVy - this._dngPetVy) * steer;
+            this._dngPetX += this._dngPetVx * dt;
+            this._dngPetY += this._dngPetVy * dt;
+
+            const curSpd = Math.hypot(this._dngPetVx, this._dngPetVy);
+            const foxMoving = curSpd > 18;
             this._dngPetNode?.setPosition(this._dngPetX, this._dngPetY, 0);
+
+            // 实时 Y 轴深度遮挡排序：走到主角身后自动落入后层，不再踩在主角腿面上
+            if (this._dngPetNode && this._playerNode) {
+                const pIdx = this._playerNode.getSiblingIndex();
+                const fIdx = this._dngPetNode.getSiblingIndex();
+                if (this._dngPetY > this._py + 3 && fIdx > pIdx) {
+                    this._dngPetNode.setSiblingIndex(pIdx);
+                } else if (this._dngPetY < this._py - 3 && fIdx < pIdx) {
+                    this._playerNode.setSiblingIndex(fIdx);
+                }
+            }
+
             this._dngPetRig?.step({
                 dt,
                 moving: foxMoving,
-                moveDx: fdx,
-                moveDy: fdy,
+                moveDx: foxMoving ? this._dngPetVx : fdx,
+                moveDy: foxMoving ? this._dngPetVy : fdy,
+                speedRatio: Math.min(1, curSpd / Math.max(1, maxSpd)),
+                idleFacingX: this._facingX,
                 excited: !!petTargetDrop,
-                pickupSnap: !!petTargetDrop && fd < 26,
+                pickupSnap: !!petTargetDrop && fd < 28,
             });
         }
 
+        if (this._fullHpHealTipCd > 0) this._fullHpHealTipCd = Math.max(0, this._fullHpHealTipCd - dt);
         const keptDrops: DropOrb[] = [];
         for (const d of this._drops) {
             d.life -= dt;
@@ -4492,11 +4545,15 @@ export class DungeonOverlay extends Component {
                 d.node.setScale(pulse, pulse, 1);
             }
             const foxDist = petActive ? Math.hypot(this._dngPetX - d.x, this._dngPetY - d.y) : 9999;
+            if (skipHealPull && dist < 38 && d.z < 12 && this._fullHpHealTipCd <= 0) {
+                this._fullHpHealTipCd = 4.5;
+                this._spawnFloatText(d.x, d.y + 28, '回血葫芦 (生命已满·留地备用)', new Color(255, 196, 178, 245), 12);
+            }
             if (!skipHealPull && (dist < 28 || (d.z < 18 && foxDist < 34))) {
                 const fxX = d.x;
                 const fxY = d.y;
                 if (d.node?.isValid) d.node.destroy();
-                AudioManager.inst.playSfx('coin');
+                AudioManager.inst.playSfx(d.kind === 'gold' || d.kind === 'iron' ? 'coin' : 'pickup');
                 this._spawnSpriteFx('fx_burst_explosion', fxX, fxY + 8, 34, 34, Math.random() * 360, 0.14, 0.5, 1.0, 90, new Color(255, 240, 165, 200));
                 if (d.kind === 'gold') {
                     this._runGold += d.amount;
@@ -5651,7 +5708,7 @@ export class DungeonOverlay extends Component {
             if (du.clearBulletsRadiusTiles) this._clearEnemyBulletsInRadius(tx, ty, du.clearBulletsRadiusTiles * 72);
             this._showBanner(`💥 抛掷【${pName}】爆裂重创 ${hitCnt} 名妖魔！`);
         } else if (du?.type === 'instant_elixir') {
-            AudioManager.inst.playSfx('coin');
+            AudioManager.inst.playSfx('pickup');
             const mana = du.restoreMana ?? 40;
             this._hp = Math.min(this._maxHp, this._hp + (slotIdx === 2 ? 3 : 2));
             this._shield = Math.min(this._maxShield, this._shield + 2);
@@ -5662,7 +5719,7 @@ export class DungeonOverlay extends Component {
             this._ringBursts.push({ x: px, y: py, r: 14, maxR: clrR, life: 0.36, maxLife: 0.36, color: new Color(118, 248, 198, 240) });
             this._showBanner(`✦ 服用【${pName}】回蓝+${mana} · 生命护盾回复并震散弹幕！`);
         } else if (slotIdx === 0) {
-            AudioManager.inst.playSfx('coin');
+            AudioManager.inst.playSfx('pickup');
             this._hp = Math.min(this._maxHp, this._hp + 2);
             this._shield = Math.min(this._maxShield, this._shield + 2);
             this._clearEnemyBulletsInRadius(px, py, 220);
@@ -6159,13 +6216,14 @@ export class DungeonOverlay extends Component {
         if (def.id === 'fuxi_guqin') return 'wpn_guqin';
         if (def.id === 'golden_hoe' || def.id === 'lion_dance_hammer') return 'wpn_heavy';
         if (def.id === 'popcorn_cannon') return 'wpn_popcorn';
+        if (def.id === 'tanghulu_repeater') return 'shoot';
         if (def.id === 'flame_shotgun') return 'wpn_firegun';
         if (def.id === 'drunken_gourd') return 'wpn_gourd';
         if (def.id === 'lotus_cannon') return 'wpn_lotus';
+        if (def.id === 'christmas_pine_staff') return 'wpn_starstaff';
         if (def.kind === 'melee') return 'sword';
         if (def.kind === 'arrow') return 'wpn_bow';
         if (def.kind === 'shotgun') return 'wpn_firegun';
-        if (def.id === 'christmas_pine_staff') return 'wpn_starstaff';
         if (def.kind === 'lightning') return 'wpn_thunder';
         if (def.kind === 'frost') return 'wpn_frost';
         if (def.kind === 'homing') return 'wpn_homing';

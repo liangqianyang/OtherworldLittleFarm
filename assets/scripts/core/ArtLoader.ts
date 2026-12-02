@@ -6,9 +6,22 @@
 
 import { ImageAsset, Layers, Node, resources, Sprite, SpriteFrame, UITransform } from 'cc';
 
+/** 主岛主角三向无缝骨骼（21 张）+ 伴生青云灵狐（2 张）核心首帧预热清单，杜绝进图首秒肢体逐片加载残缺 */
+export const OVERWORLD_CORE_RIG_KEYS: readonly string[] = [
+    'rig_ow_f_hat', 'rig_ow_f_leg_l', 'rig_ow_f_leg_r', 'rig_ow_f_arm_l', 'rig_ow_f_arm_r', 'rig_ow_f_torso', 'rig_ow_f_head',
+    'rig_ow_s_pack', 'rig_ow_s_arm_back', 'rig_ow_s_leg_back', 'rig_ow_s_leg_front', 'rig_ow_s_torso', 'rig_ow_s_head', 'rig_ow_s_arm_front',
+    'rig_ow_b_leg_l', 'rig_ow_b_leg_r', 'rig_ow_b_arm_l', 'rig_ow_b_arm_r', 'rig_ow_b_torso', 'rig_ow_b_head', 'rig_ow_b_hat',
+    'rig_fox_tail', 'rig_fox_leg_bf', 'rig_fox_leg_ff', 'rig_fox_torso', 'rig_fox_leg_bn', 'rig_fox_leg_fn', 'rig_fox_head',
+];
+
 export class ArtLoader {
     private static _cache = new Map<string, SpriteFrame>();
     private static _inflight = new Map<string, Promise<SpriteFrame | null>>();
+
+    /** 高优先级批量预热贴图缓存（供启动页/主岛首帧优先抢占并发通道，消除角色进场残缺感） */
+    public static preloadKeys(artKeys: readonly string[]): Promise<void> {
+        return Promise.all(artKeys.map((k) => this.loadSpriteFrame(k))).then(() => undefined);
+    }
 
     public static loadSpriteFrame(artKey: string): Promise<SpriteFrame | null> {
         const cached = this._cache.get(artKey);

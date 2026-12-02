@@ -37,7 +37,7 @@ import { DefenseOverlay } from '../../ui/DefenseOverlay';
 import { SettingsOverlay } from '../../ui/SettingsOverlay';
 import { OverworldHUD } from '../../ui/OverworldHUD';
 import { VoyageOverlay } from '../../ui/VoyageOverlay';
-import { ArtLoader } from '../../core/ArtLoader';
+import { ArtLoader, OVERWORLD_CORE_RIG_KEYS } from '../../core/ArtLoader';
 import { AudioManager } from '../../core/AudioManager';
 import { OverworldPlayerRigView, SpiritFoxRigView } from '../../core/RigAnimator';
 
@@ -248,6 +248,8 @@ export class OverworldController extends Component {
     private _petNode!: Node;
     private _petRig!: SpiritFoxRigView;
     private _petPos = new Vec2(180, -90);
+    private _petVel = new Vec2(0, 0);
+    private _petFollowing = false;
     private _petGiftBadge!: Node;
     private _petGiftLbl!: Label;
     private _petForageTimer = 18;
@@ -344,6 +346,9 @@ export class OverworldController extends Component {
     }
 
     private _buildWorldScene(): void {
+        // 最高优先级预热主角 21 片三向骨骼与青云灵狐 2 片骨骼，优先抢占浏览器前排并发通道（领先 6 张大尺寸地形图）
+        void ArtLoader.preloadKeys(OVERWORLD_CORE_RIG_KEYS);
+
         this._worldRoot = this._uiNode('WorldRoot', this.node);
         this._worldRoot.setSiblingIndex(0);
 
@@ -1362,13 +1367,31 @@ export class OverworldController extends Component {
             const dx = targetX - this._petPos.x;
             const dy = targetY - this._petPos.y;
             const d = Math.hypot(dx, dy);
-            const foxMoving = !this._petGiftReady && d > 14;
-            if (foxMoving) {
-                const spd = collar ? 245 : 195;
-                const step = Math.min(d, spd * dt);
-                this._petPos.x += (dx / d) * step;
-                this._petPos.y += (dy / d) * step;
+
+            if (this._petGiftReady) {
+                this._petFollowing = false;
+            } else if (d > 48) {
+                this._petFollowing = true;
+            } else if (d < 16) {
+                this._petFollowing = false;
             }
+
+            const maxSpd = collar ? 245 : 195;
+            let tvx = 0;
+            let tvy = 0;
+            if (this._petFollowing && d > 2) {
+                const desiredSpd = maxSpd * Math.min(1, Math.max(0.22, d / 54));
+                tvx = (dx / d) * desiredSpd;
+                tvy = (dy / d) * desiredSpd;
+            }
+            const steer = Math.min(1, dt * 8.5);
+            this._petVel.x += (tvx - this._petVel.x) * steer;
+            this._petVel.y += (tvy - this._petVel.y) * steer;
+            this._petPos.x += this._petVel.x * dt;
+            this._petPos.y += this._petVel.y * dt;
+
+            const curSpd = Math.hypot(this._petVel.x, this._petVel.y);
+            const foxMoving = !this._petGiftReady && curSpd > 14;
             // 过拱桥时灵狐同步抬升桥拱高度
             let petArchLift = 0;
             if (this._petPos.x >= -560 && this._petPos.x <= -250 && this._petPos.y >= -46 && this._petPos.y <= 16) {
@@ -1393,8 +1416,9 @@ export class OverworldController extends Component {
             this._petRig?.step({
                 dt,
                 moving: foxMoving,
-                moveDx: dx,
-                moveDy: dy,
+                moveDx: foxMoving ? this._petVel.x : dx,
+                moveDy: foxMoving ? this._petVel.y : dy,
+                speedRatio: Math.min(1, curSpd / maxSpd),
                 idleFacingX: desiredIdleFace,
                 excited: this._petGiftReady || this._petRewardShowTimer > 0,
             });
@@ -1416,7 +1440,7 @@ export class OverworldController extends Component {
         const collar = !!app.saveData.farm.petCollarUpgraded;
         this._petForageTimer = collar ? 26 : 40;
 
-        AudioManager.inst.playSfx('coin');
+        AudioManager.inst.playSfx('pickup');
         const roll = Math.random();
         let rewardText = '';
         if (roll < 0.34) {

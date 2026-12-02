@@ -9,11 +9,78 @@ import { AudioClip, AudioSource, director, Node, resources } from 'cc';
 import { GameApp } from '../app/GameApp';
 
 export type SfxKind =
-    | 'tap' | 'plant' | 'harvest' | 'coin' | 'boom' | 'hit' | 'sword' | 'dodge' | 'shoot'
+    | 'tap' | 'plant' | 'harvest' | 'coin' | 'pickup' | 'boom' | 'hit' | 'sword' | 'dodge' | 'shoot'
     | 'm_fire' | 'm_ice' | 'm_thunder' | 'm_poison' | 'm_cleave' | 'm_water' | 'm_beam'
     | 'wpn_heavy' | 'wpn_bow' | 'wpn_cannon' | 'wpn_thunder' | 'wpn_frost' | 'wpn_guqin' | 'wpn_homing'
     | 'wpn_popcorn' | 'wpn_firegun' | 'wpn_gourd' | 'wpn_lotus' | 'wpn_starstaff' | 'ricochet'
-    | 'boss_roar' | 'boss_victory' | 'room_clear' | 'player_down';
+    | 'boss_roar' | 'boss_victory' | 'room_clear' | 'player_down'
+    | 'boss_warn' | 'wpn_laser' | 'victory';
+
+/** 兼容旧调用别名，统一映射到真实高品质 WAV 资源 */
+const SFX_ALIAS_MAP: Partial<Record<SfxKind, SfxKind>> = {
+    boss_warn: 'boss_roar',
+    wpn_laser: 'wpn_thunder',
+    victory: 'boss_victory',
+};
+
+/**
+ * 等响度听感分层混音增益表（Fletcher-Munson 抗听觉疲劳曲线）：
+ * - 高频高频次触发音（按钮/拾取露珠/金币/受击/普攻发射）严格压在 0.42~0.55，温润不刺耳；
+ * - 怪物群攻压在 0.52 并延长最小重触发间隔，防止群怪集火叠音炸麦；
+ * - 庆典凯旋/首领登场保留饱满仪式感（0.78~0.82）。
+ */
+const SFX_MIX_GAIN: Partial<Record<SfxKind, number>> = {
+    tap: 0.42,
+    pickup: 0.46,
+    coin: 0.50,
+    plant: 0.54,
+    harvest: 0.56,
+    shoot: 0.48,
+    wpn_popcorn: 0.50,
+    hit: 0.45,
+    ricochet: 0.46,
+    dodge: 0.54,
+    sword: 0.60,
+    wpn_bow: 0.56,
+    wpn_homing: 0.58,
+    wpn_lotus: 0.60,
+    wpn_frost: 0.56,
+    wpn_starstaff: 0.56,
+    wpn_guqin: 0.64,
+    wpn_heavy: 0.66,
+    wpn_firegun: 0.64,
+    wpn_gourd: 0.62,
+    wpn_cannon: 0.66,
+    wpn_thunder: 0.62,
+    m_fire: 0.52,
+    m_ice: 0.50,
+    m_thunder: 0.50,
+    m_poison: 0.50,
+    m_cleave: 0.52,
+    m_water: 0.54,
+    m_beam: 0.52,
+    boom: 0.68,
+    boss_roar: 0.78,
+    boss_victory: 0.82,
+    room_clear: 0.72,
+    player_down: 0.76,
+};
+
+const SFX_MIN_INTERVAL_MS: Partial<Record<SfxKind, number>> = {
+    tap: 45,
+    pickup: 50,
+    coin: 55,
+    hit: 65,
+    shoot: 65,
+    wpn_bow: 65,
+    wpn_popcorn: 65,
+    ricochet: 75,
+    boom: 95,
+    boss_roar: 260,
+    boss_victory: 300,
+    room_clear: 240,
+    player_down: 260,
+};
 export type BgmTheme = 'overworld' | 'dungeon' | 'defense' | 'boss' | 'boss_alt';
 
 interface BgmPattern {
@@ -313,14 +380,16 @@ export class AudioManager {
     }
 
     /** 播放高质感分层 WAV 音效（assets/resources/audio/sfx_*.wav），加载失败自动回退 WebAudio */
-    public playSfx(kind: SfxKind): void {
+    public playSfx(rawKind: SfxKind): void {
         const baseVol = this.sfxVolume;
         if (baseVol <= 0.01) return;
-        const mixGain = kind.startsWith('m_') ? 0.65 : kind === 'ricochet' ? 0.55 : 1.0;
-        const vol = baseVol * mixGain;
+        const kind = SFX_ALIAS_MAP[rawKind] ?? rawKind;
+        const mixGain = SFX_MIX_GAIN[kind] ?? (kind.startsWith('m_') ? 0.52 : 0.58);
+        const vol = Math.min(1, baseVol * mixGain);
+        const minInterval = SFX_MIN_INTERVAL_MS[kind] ?? (kind.startsWith('m_') ? 110 : 60);
         const nowMs = Date.now();
         const prevMs = this._lastSfxAt.get(kind) ?? 0;
-        if (nowMs - prevMs < 40) return;
+        if (nowMs - prevMs < minInterval) return;
         this._lastSfxAt.set(kind, nowMs);
         this._ensureAudioSources();
 
@@ -357,36 +426,37 @@ export class AudioManager {
             const now = ctx.currentTime;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            const freqMap: Record<SfxKind, [number, number, number]> = {
+            const freqMap: Partial<Record<SfxKind, [number, number, number]>> = {
                 tap: [523, 587, 0.07],
                 plant: [440, 659, 0.11],
                 harvest: [587, 880, 0.15],
-                coin: [784, 1046, 0.14],
+                coin: [659, 880, 0.14],
+                pickup: [587, 784, 0.12],
                 boom: [160, 72, 0.22],
                 hit: [330, 220, 0.08],
                 sword: [640, 260, 0.10],
                 dodge: [420, 210, 0.09],
                 shoot: [760, 320, 0.08],
                 m_fire: [520, 260, 0.14],
-                m_ice: [1680, 920, 0.14],
-                m_thunder: [1320, 360, 0.15],
-                m_poison: [360, 780, 0.14],
-                m_cleave: [880, 240, 0.13],
+                m_ice: [1280, 720, 0.14],
+                m_thunder: [1120, 360, 0.15],
+                m_poison: [360, 680, 0.14],
+                m_cleave: [720, 240, 0.13],
                 m_water: [640, 340, 0.15],
-                m_beam: [1180, 480, 0.16],
+                m_beam: [980, 480, 0.16],
                 wpn_heavy: [320, 110, 0.14],
                 wpn_bow: [880, 340, 0.09],
                 wpn_cannon: [280, 88, 0.14],
-                wpn_thunder: [1480, 420, 0.14],
-                wpn_frost: [1760, 1040, 0.12],
+                wpn_thunder: [1280, 420, 0.14],
+                wpn_frost: [1320, 880, 0.12],
                 wpn_guqin: [659, 784, 0.18],
-                wpn_homing: [1046, 1568, 0.14],
-                wpn_popcorn: [980, 1420, 0.10],
+                wpn_homing: [880, 1318, 0.14],
+                wpn_popcorn: [784, 1174, 0.10],
                 wpn_firegun: [740, 340, 0.12],
                 wpn_gourd: [520, 960, 0.14],
-                wpn_lotus: [660, 1240, 0.12],
-                wpn_starstaff: [1046, 1318, 0.16],
-                ricochet: [820, 1080, 0.08],
+                wpn_lotus: [660, 1046, 0.12],
+                wpn_starstaff: [880, 1174, 0.16],
+                ricochet: [784, 988, 0.08],
                 boss_roar: [260, 130, 0.45],
                 boss_victory: [587, 1174, 0.55],
                 room_clear: [587, 880, 0.32],

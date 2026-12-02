@@ -5,7 +5,7 @@
  * - MonsterRigView：全 6 大关 30+ 怪物原生骨骼动画（按大关色系着色迈步双腿 + 独立举盾/挥锤/刺矛/拉弩关节 + 飞行/悬浮怪飘浮轨迹）
  */
 
-import { Color, Graphics, Layers, Node, Sprite, SpriteFrame } from 'cc';
+import { Color, Graphics, Layers, Node, Sprite, SpriteFrame, UIOpacity } from 'cc';
 import { ArtLoader } from './ArtLoader';
 import { RIG3_BIPED_META, RIG3_WHEELED_META, type Rig3BipedMeta, type Rig3WheeledMeta } from './Rig3Metadata';
 import { type WeaponDef } from '../gameplay/dungeon/DungeonWeapons';
@@ -466,6 +466,9 @@ export class OverworldPlayerRigView {
     private _time = 0;
     private _walkPhase = 0;
     private _moveBlend = 0;
+    private readonly _rootOpacity: UIOpacity;
+    private _dirLoaded: Record<'front' | 'side' | 'back', number> = { front: 0, side: 0, back: 0 };
+    private _activeDir: 'front' | 'side' | 'back' = 'front';
 
     // 原始画布 112×148，按等比 0.57143 缩放到 64×84.57（与主岛 NPC 比例一致）
     private static readonly SRC_W = 112;
@@ -476,6 +479,9 @@ export class OverworldPlayerRigView {
 
     constructor(parent: Node) {
         this.root = this._mkNode('OverworldPlayerRigRoot', parent);
+        // 原子级整身显隐门控：当前朝向全部 7 片关节贴图就绪前保持透明，彻底杜绝进图首秒「单条腿+空影子」残缺闪烁
+        this._rootOpacity = this.root.addComponent(UIOpacity);
+        this._rootOpacity.opacity = 0;
 
         // 柔和接地阴影（随迈步起伏动态微缩，拒绝发黑生硬圆盘）
         this._shadow = this._mkNode('Shadow', this.root);
@@ -489,37 +495,42 @@ export class OverworldPlayerRigView {
 
         // 1. 正面关节树（严格后→前层级：斗笠 -> 左/右腿 -> 左/右臂 -> 躯干衣摆 -> 头部）
         this._frontRoot = this._mkNode('FrontRoot', this._flipRoot);
-        this._fHat = this._mkPivotPart('FHat', this._frontRoot, 56, 64, 'rig_ow_f_hat');
-        this._fLegL = this._mkPivotPart('FLegL', this._frontRoot, 46, 108, 'rig_ow_f_leg_l');
-        this._fLegR = this._mkPivotPart('FLegR', this._frontRoot, 65, 108, 'rig_ow_f_leg_r');
-        this._fArmL = this._mkPivotPart('FArmL', this._frontRoot, 42, 69, 'rig_ow_f_arm_l');
-        this._fArmR = this._mkPivotPart('FArmR', this._frontRoot, 70, 69, 'rig_ow_f_arm_r');
-        this._fTorso = this._mkPivotPart('FTorso', this._frontRoot, 56, 98, 'rig_ow_f_torso');
-        this._fHead = this._mkPivotPart('FHead', this._frontRoot, 56, 60, 'rig_ow_f_head');
+        this._fHat = this._mkPivotPart('FHat', this._frontRoot, 56, 64, 'rig_ow_f_hat', 'front');
+        this._fLegL = this._mkPivotPart('FLegL', this._frontRoot, 46, 108, 'rig_ow_f_leg_l', 'front');
+        this._fLegR = this._mkPivotPart('FLegR', this._frontRoot, 65, 108, 'rig_ow_f_leg_r', 'front');
+        this._fArmL = this._mkPivotPart('FArmL', this._frontRoot, 42, 69, 'rig_ow_f_arm_l', 'front');
+        this._fArmR = this._mkPivotPart('FArmR', this._frontRoot, 70, 69, 'rig_ow_f_arm_r', 'front');
+        this._fTorso = this._mkPivotPart('FTorso', this._frontRoot, 56, 98, 'rig_ow_f_torso', 'front');
+        this._fHead = this._mkPivotPart('FHead', this._frontRoot, 56, 60, 'rig_ow_f_head', 'front');
 
         // 2. 侧面关节树（严格后→前层级：背篓斗笠 -> 远臂 -> 远腿 -> 近腿 -> 完整躯干 -> 侧头 -> 近臂）
         this._sideRoot = this._mkNode('SideRoot', this._flipRoot);
-        this._sPack = this._mkPivotPart('SPack', this._sideRoot, 49, 66, 'rig_ow_s_pack');
-        this._sArmBack = this._mkPivotPart('SArmBack', this._sideRoot, 62, 69, 'rig_ow_s_arm_back');
-        this._sLegBack = this._mkPivotPart('SLegBack', this._sideRoot, 58, 108, 'rig_ow_s_leg_back');
-        this._sLegFront = this._mkPivotPart('SLegFront', this._sideRoot, 58, 108, 'rig_ow_s_leg_front');
-        this._sTorso = this._mkPivotPart('STorso', this._sideRoot, 58, 98, 'rig_ow_s_torso');
-        this._sHead = this._mkPivotPart('SHead', this._sideRoot, 61, 59, 'rig_ow_s_head');
-        this._sArmFront = this._mkPivotPart('SArmFront', this._sideRoot, 58, 69, 'rig_ow_s_arm_front');
+        this._sPack = this._mkPivotPart('SPack', this._sideRoot, 49, 66, 'rig_ow_s_pack', 'side');
+        this._sArmBack = this._mkPivotPart('SArmBack', this._sideRoot, 62, 69, 'rig_ow_s_arm_back', 'side');
+        this._sLegBack = this._mkPivotPart('SLegBack', this._sideRoot, 58, 108, 'rig_ow_s_leg_back', 'side');
+        this._sLegFront = this._mkPivotPart('SLegFront', this._sideRoot, 58, 108, 'rig_ow_s_leg_front', 'side');
+        this._sTorso = this._mkPivotPart('STorso', this._sideRoot, 58, 98, 'rig_ow_s_torso', 'side');
+        this._sHead = this._mkPivotPart('SHead', this._sideRoot, 61, 59, 'rig_ow_s_head', 'side');
+        this._sArmFront = this._mkPivotPart('SArmFront', this._sideRoot, 58, 69, 'rig_ow_s_arm_front', 'side');
 
         // 3. 背面关节树（严格后→前层级：左/右腿 -> 左/右臂 -> 背部躯干 -> 后脑勺 -> 背负大草帽）
         this._backRoot = this._mkNode('BackRoot', this._flipRoot);
-        this._bLegL = this._mkPivotPart('BLegL', this._backRoot, 46, 108, 'rig_ow_b_leg_l');
-        this._bLegR = this._mkPivotPart('BLegR', this._backRoot, 65, 108, 'rig_ow_b_leg_r');
-        this._bArmL = this._mkPivotPart('BArmL', this._backRoot, 43, 73, 'rig_ow_b_arm_l');
-        this._bArmR = this._mkPivotPart('BArmR', this._backRoot, 69, 73, 'rig_ow_b_arm_r');
-        this._bTorso = this._mkPivotPart('BTorso', this._backRoot, 56, 98, 'rig_ow_b_torso');
-        this._bHead = this._mkPivotPart('BHead', this._backRoot, 56, 56, 'rig_ow_b_head');
-        this._bHat = this._mkPivotPart('BHat', this._backRoot, 56, 64, 'rig_ow_b_hat');
+        this._bLegL = this._mkPivotPart('BLegL', this._backRoot, 46, 108, 'rig_ow_b_leg_l', 'back');
+        this._bLegR = this._mkPivotPart('BLegR', this._backRoot, 65, 108, 'rig_ow_b_leg_r', 'back');
+        this._bArmL = this._mkPivotPart('BArmL', this._backRoot, 43, 73, 'rig_ow_b_arm_l', 'back');
+        this._bArmR = this._mkPivotPart('BArmR', this._backRoot, 69, 73, 'rig_ow_b_arm_r', 'back');
+        this._bTorso = this._mkPivotPart('BTorso', this._backRoot, 56, 98, 'rig_ow_b_torso', 'back');
+        this._bHead = this._mkPivotPart('BHead', this._backRoot, 56, 56, 'rig_ow_b_head', 'back');
+        this._bHat = this._mkPivotPart('BHat', this._backRoot, 56, 64, 'rig_ow_b_hat', 'back');
 
         this._frontRoot.active = true;
         this._sideRoot.active = false;
         this._backRoot.active = false;
+    }
+
+    private _syncReadyOpacity(): void {
+        if (!this._rootOpacity?.isValid) return;
+        this._rootOpacity.opacity = this._dirLoaded[this._activeDir] >= 7 ? 255 : 0;
     }
 
     private _mkNode(name: string, parent: Node): Node {
@@ -530,7 +541,7 @@ export class OverworldPlayerRigView {
     }
 
     /** 将 112×148 原画像素枢轴 (px, py) 映射为 Cocos 精确关节坐标，子节点反向归位实现 0 接缝旋转 */
-    private _mkPivotPart(name: string, parent: Node, px: number, py: number, artKey: string): Node {
+    private _mkPivotPart(name: string, parent: Node, px: number, py: number, artKey: string, dirGroup: 'front' | 'side' | 'back'): Node {
         const sc = OverworldPlayerRigView.PX_SCALE;
         const jx = (px - OverworldPlayerRigView.SRC_W * 0.5) * sc;
         const jy = (OverworldPlayerRigView.SRC_H * 0.5 - py) * sc;
@@ -542,7 +553,10 @@ export class OverworldPlayerRigView {
 
         const host = this._mkNode('Host', joint);
         host.setPosition(-jx, -jy, 0);
-        ArtLoader.applySprite(host, artKey, OverworldPlayerRigView.RENDER_W, OverworldPlayerRigView.RENDER_H);
+        ArtLoader.applySprite(host, artKey, OverworldPlayerRigView.RENDER_W, OverworldPlayerRigView.RENDER_H, () => {
+            this._dirLoaded[dirGroup] += 1;
+            this._syncReadyOpacity();
+        });
         return joint;
     }
 
@@ -575,6 +589,10 @@ export class OverworldPlayerRigView {
             ? Math.sin((1 - Math.max(0, Math.min(1, actionTimer / actionMax))) * Math.PI)
             : 0;
 
+        if (this._activeDir !== facingDir) {
+            this._activeDir = facingDir;
+            this._syncReadyOpacity();
+        }
         this._frontRoot.active = facingDir === 'front';
         this._sideRoot.active = facingDir === 'side';
         this._backRoot.active = facingDir === 'back';
@@ -1875,6 +1893,8 @@ export interface SpiritFoxPoseInput {
     moving: boolean;
     moveDx: number;
     moveDy: number;
+    /** 归一化实时速率比（0..1）：<0.55 为轻快对角小碎步（Trot），>=0.55 自动过渡为欢快四足腾跃奔跑（Gallop） */
+    speedRatio?: number;
     /** 静止时希望保持的水平朝向（1 = 朝右，-1 = 朝左），避免停下时背对主角 */
     idleFacingX?: number;
     idleDir?: 'side' | 'front' | 'back';
@@ -1883,44 +1903,90 @@ export interface SpiritFoxPoseInput {
 }
 
 /**
- * 伴生灵宠「青云灵狐」100% 原画无缝双层骨骼（星露谷式 3/4 柔顺随行版）
- * - 完整保留 pet_spirit_fox.png 手绘水墨毛发、四爪与红绳金铃质感（彻底告别几何拼接感）；
- * - 蓬松青云灵尾以真实尾根枢轴 (-9.3, -3.4) 独立正弦摇摆，小跑时叠加弹性起伏、微倾步态与衔宝轻扑！
+ * 伴生灵宠「青云灵狐」V9：7 部件 100% 手绘水彩四足真步态骨骼
+ * 层级（后→前）：灵尾 -> 远后腿 -> 远前爪 -> 云纹铃铛躯干 -> 近后腿 -> 近前爪 -> 独立狐首
+ * - 慢速随行采用四足对角交替小碎步（Diagonal Trot），高速追宝平滑切换为前后双足腾跃飞奔（Gallop）；
+ * - 带阻尼收腿过渡（_moveBlend）、防抖朝向迟滞（_turnCooldown）与待机歪头摇尾小动作，彻底告别静态纸片滑行！
  */
 export class SpiritFoxRigView {
     public readonly root: Node;
 
+    private readonly _shadowNode: Node;
     private readonly _flipRoot: Node;
     private readonly _bodyPivot: Node;
+    private readonly _partsRoot: Node;
     private readonly _tailJoint: Node;
+    private readonly _legBf: Node;
+    private readonly _legFf: Node;
+    private readonly _legBn: Node;
+    private readonly _legFn: Node;
+    private readonly _headJoint: Node;
 
     private _time = 0;
     private _runPhase = 0;
+    private _moveBlend = 0;
+    private _gallopBlend = 0;
     private _facingX = 1;
+    private _turnCooldown = 0;
+    private _turnSquash = 0;
     private _snapTimer = 0;
+    private _curiousTimer = 3.6;
+    private _curiousAnim = 0;
+    private readonly _rootOpacity: UIOpacity;
+    private _loadedParts = 0;
+
+    private static readonly SRC_SZ = 128;
+    private static readonly RENDER_SZ = 54;
+    private static readonly PX_SCALE = 54 / 128;
+    private static readonly SPINE_PIVOT_Y = -6.75; // (64 - 80) * (54 / 128) 躯干真实重心高度
 
     constructor(parent: Node, visualScale = 1.0) {
         this.root = this._mkNode('SpiritFoxRigRoot', parent);
         this.root.setScale(visualScale, visualScale, 1);
+        // 原子级整身显隐：全部 7 片手绘部件就绪后再同帧显现，绝无缺腿残影
+        this._rootOpacity = this.root.addComponent(UIOpacity);
+        this._rootOpacity.opacity = 0;
+        const onPartReady = () => {
+            this._loadedParts += 1;
+            if (this._loadedParts >= 7 && this._rootOpacity?.isValid) {
+                this._rootOpacity.opacity = 255;
+            }
+        };
 
-        // 柔和接地阴影
-        const shadow = this._mkNode('Shadow', this.root).addComponent(Graphics);
-        shadow.fillColor = new Color(18, 30, 26, 74);
-        shadow.ellipse(0, -21, 18, 5.5);
+        // 柔和接地阴影（随腾跃高度实时微缩）
+        this._shadowNode = this._mkNode('Shadow', this.root);
+        this._shadowNode.setPosition(0, -21, 0);
+        const shadow = this._shadowNode.addComponent(Graphics);
+        shadow.fillColor = new Color(18, 30, 26, 72);
+        shadow.ellipse(0, 0, 17.5, 5.2);
         shadow.fill();
 
         // 翻转仅作用于 _flipRoot，确保父节点上的头顶气泡文字绝不被镜像！
         this._flipRoot = this._mkNode('FlipRoot', this.root);
         this._bodyPivot = this._mkNode('BodyPivot', this._flipRoot);
+        this._bodyPivot.setPosition(0, SpiritFoxRigView.SPINE_PIVOT_Y, 0);
+        this._partsRoot = this._mkNode('PartsRoot', this._bodyPivot);
+        this._partsRoot.setPosition(0, -SpiritFoxRigView.SPINE_PIVOT_Y, 0);
 
         // 1. 蓬松灵尾关节（160x160 居中枢轴 -> 渲染 68x68，精准对齐原画尾根 (-9.3, -3.4)）
-        this._tailJoint = this._mkNode('TailJoint', this._bodyPivot);
+        this._tailJoint = this._mkNode('TailJoint', this._partsRoot);
         this._tailJoint.setPosition(-9.3, -3.4, 0);
-        ArtLoader.applySprite(this._tailJoint, 'rig_fox_tail', 68, 68);
+        ArtLoader.applySprite(this._tailJoint, 'rig_fox_tail', 68, 68, onPartReady);
 
-        // 2. 100% 原画手绘狐身+狐首+四爪+金铃（128x128 -> 渲染 54x54）
-        const bodySpr = this._mkNode('BodySpr', this._bodyPivot);
-        ArtLoader.applySprite(bodySpr, 'rig_fox_body_full', 54, 54);
+        // 2. 远端双腿（位于肚皮后层，迈步绝不穿帮）
+        this._legBf = this._mkFoxPivotPart('LegBF', this._partsRoot, 59, 98, 'rig_fox_leg_bf', onPartReady);
+        this._legFf = this._mkFoxPivotPart('LegFF', this._partsRoot, 99, 97, 'rig_fox_leg_ff', onPartReady);
+
+        // 3. 云纹躯干 + 红绳金铃项圈
+        const torsoNode = this._mkNode('TorsoSpr', this._partsRoot);
+        ArtLoader.applySprite(torsoNode, 'rig_fox_torso', SpiritFoxRigView.RENDER_SZ, SpiritFoxRigView.RENDER_SZ, onPartReady);
+
+        // 4. 近端双腿（毛发羽化肩胯关节，旋转零接缝）
+        this._legBn = this._mkFoxPivotPart('LegBN', this._partsRoot, 43, 91, 'rig_fox_leg_bn', onPartReady);
+        this._legFn = this._mkFoxPivotPart('LegFN', this._partsRoot, 83, 95, 'rig_fox_leg_fn', onPartReady);
+
+        // 5. 独立狐首（沿天然下颌线衔接在红项圈上方，支持奔跑昂首、待机歪头与叼宝轻扑）
+        this._headJoint = this._mkFoxPivotPart('HeadJoint', this._partsRoot, 88, 63, 'rig_fox_head', onPartReady);
     }
 
     private _mkNode(name: string, parent: Node): Node {
@@ -1930,57 +1996,152 @@ export class SpiritFoxRigView {
         return n;
     }
 
+    private _mkFoxPivotPart(
+        name: string,
+        parent: Node,
+        px: number,
+        py: number,
+        artKey: string,
+        onReady: () => void
+    ): Node {
+        const sc = SpiritFoxRigView.PX_SCALE;
+        const jx = (px - SpiritFoxRigView.SRC_SZ * 0.5) * sc;
+        const jy = (SpiritFoxRigView.SRC_SZ * 0.5 - py) * sc;
+        const joint = this._mkNode(name, parent);
+        joint.setPosition(jx, jy, 0);
+        (joint as unknown as { _bx: number; _by: number })._bx = jx;
+        (joint as unknown as { _bx: number; _by: number })._by = jy;
+
+        const host = this._mkNode('Host', joint);
+        host.setPosition(-jx, -jy, 0);
+        ArtLoader.applySprite(host, artKey, SpiritFoxRigView.RENDER_SZ, SpiritFoxRigView.RENDER_SZ, onReady);
+        return joint;
+    }
+
+    private _setJointOffset(joint: Node, dx: number, dy: number): void {
+        const b = joint as unknown as { _bx: number; _by: number };
+        joint.setPosition(b._bx + dx, b._by + dy, 0);
+    }
+
     public triggerPickupSnap(): void {
-        this._snapTimer = 0.24;
+        this._snapTimer = 0.26;
     }
 
     public step(input: SpiritFoxPoseInput): void {
-        const { dt, moving, moveDx, idleFacingX, excited, pickupSnap } = input;
+        const { dt, moving, moveDx, speedRatio, idleFacingX, excited, pickupSnap } = input;
         this._time += dt;
-        if (pickupSnap) this._snapTimer = 0.24;
+        if (pickupSnap) this._snapTimer = 0.26;
         if (this._snapTimer > 0) this._snapTimer = Math.max(0, this._snapTimer - dt);
+        if (this._turnCooldown > 0) this._turnCooldown = Math.max(0, this._turnCooldown - dt);
+        if (this._turnSquash > 0) this._turnSquash = Math.max(0, this._turnSquash - dt * 9.0);
 
-        if (moving && Math.abs(moveDx) > 1.2) {
-            this._facingX = moveDx < 0 ? -1 : 1;
+        // 防抖水平朝向切换（带 0.14s 冷却与转身微缩过渡，杜绝临界抽搐瞬翻）
+        let desiredFace = this._facingX;
+        if (moving && Math.abs(moveDx) > 3.5) {
+            desiredFace = moveDx < 0 ? -1 : 1;
         } else if (!moving && idleFacingX !== undefined && idleFacingX !== 0) {
-            this._facingX = idleFacingX < 0 ? -1 : 1;
+            desiredFace = idleFacingX < 0 ? -1 : 1;
+        }
+        if (desiredFace !== this._facingX && this._turnCooldown <= 0) {
+            this._facingX = desiredFace;
+            this._turnCooldown = 0.14;
+            this._turnSquash = 1.0;
+        }
+        const turnScaleX = 1 - this._turnSquash * 0.14;
+        this._flipRoot.setScale(this._facingX * turnScaleX, 1 + this._turnSquash * 0.05, 1);
+
+        // 平滑步态混合：停步时四肢自然归零，慢走->奔跑平滑切换对角碎步与四足腾跃
+        const targetMove = moving ? 1 : 0;
+        this._moveBlend += (targetMove - this._moveBlend) * Math.min(1, dt * 11.5);
+        const spdNorm = speedRatio !== undefined ? Math.max(0, Math.min(1, speedRatio)) : (excited ? 0.9 : 0.45);
+        const targetGallop = moving && (excited || spdNorm > 0.58) ? Math.min(1, (spdNorm - 0.35) * 1.55) : 0;
+        this._gallopBlend += (targetGallop - this._gallopBlend) * Math.min(1, dt * 8.5);
+
+        const m = this._moveBlend;
+        const g = this._gallopBlend;
+        if (m > 0.01) {
+            const freq = (11.5 + spdNorm * 6.2) * (0.45 + 0.55 * m);
+            this._runPhase += dt * freq;
         }
 
-        this._flipRoot.setScale(this._facingX, 1, 1);
-
-        const wagFreq = excited ? 9.2 : moving ? 7.6 : 3.4;
-        const wagAmp = excited ? 17.5 : moving ? 14.5 : 10.0;
-        const wag = Math.sin(this._time * wagFreq) * wagAmp;
-        const breathe = Math.sin(this._time * 3.4);
-        const snapP = this._snapTimer > 0 ? Math.sin((this._snapTimer / 0.24) * Math.PI) : 0;
-
-        if (moving) {
-            this._runPhase += dt * (excited ? 16.5 : 13.5);
+        // 待机灵动小动作：每 4.5~7 秒偶尔好奇歪头 + 摇尾两下
+        if (m < 0.08 && !excited && this._snapTimer <= 0) {
+            this._curiousTimer -= dt;
+            if (this._curiousTimer <= 0) {
+                this._curiousTimer = 4.6 + Math.random() * 2.8;
+                this._curiousAnim = 0.95;
+            }
         }
-        const stride = moving ? Math.sin(this._runPhase) : 0;
-        const hopY = moving
-            ? Math.abs(Math.cos(this._runPhase)) * 4.6
-            : excited
-              ? Math.abs(Math.sin(this._time * 8.2)) * 5.0
-              : breathe * 1.1;
+        if (this._curiousAnim > 0) {
+            this._curiousAnim = Math.max(0, this._curiousAnim - dt);
+        }
+        const curiousK = this._curiousAnim > 0 ? Math.sin((1 - this._curiousAnim / 0.95) * Math.PI) : 0;
 
-        // 柔和弹性拉伸（小跑起跳拉长、落地微压、待机轻呼吸）
-        const sx = moving
-            ? 1.0 + Math.cos(this._runPhase * 2) * 0.045 + snapP * 0.08
-            : 1.0 - breathe * 0.018 + snapP * 0.08;
-        const sy = moving
-            ? 1.0 - Math.cos(this._runPhase * 2) * 0.045 - snapP * 0.06
-            : 1.0 + breathe * 0.022 - snapP * 0.06;
+        const breathe = Math.sin(this._time * 3.1) * (1 - m * 0.7);
+        const snapP = this._snapTimer > 0 ? Math.sin((1 - this._snapTimer / 0.26) * Math.PI) : 0;
 
-        this._bodyPivot.setPosition(0, hopY, 0);
-        this._bodyPivot.setScale(sx, sy, 1);
-        this._bodyPivot.angle = snapP > 0
-            ? -8.5 * snapP
-            : moving
-              ? (-3.2 + stride * 4.8)
-              : breathe * 1.3;
+        // 1. 对角小碎步（Trot：近前+远后同相，远前+近后反相）
+        const s = Math.sin(this._runPhase);
+        const c = Math.cos(this._runPhase);
+        const trotFn = s * 20.5;
+        const trotBf = s * 19.5;
+        const trotFf = -s * 20.5;
+        const trotBn = -s * 19.5;
+        const trotHop = Math.abs(c) * 2.2;
+        const trotPitch = -1.6 + Math.sin(this._runPhase * 2) * 1.8;
 
-        // 灵尾自然跟随身体惯性滞后摆动（绝无接缝撕裂）
-        this._tailJoint.angle = wag + (moving ? -stride * 4.5 : -breathe * 1.8);
+        // 2. 欢快四足腾跃步态（Gallop：前双爪前扑伸展时后双腿后蹬，收腹腾空时前后聚拢）
+        const galFn = c * 26.5;
+        const galFf = Math.cos(this._runPhase - 0.35) * 20.0;
+        const galBn = -c * 26.0;
+        const galBf = -Math.cos(this._runPhase - 0.35) * 19.5;
+        const galHop = Math.max(0, s) * 5.8 + 0.8;
+        const galPitch = c * 6.8;
+
+        // 按 _gallopBlend 平滑融合 Trot 与 Gallop，再乘以 _moveBlend 并叠加叼宝轻扑（snapP）
+        const fnDeg = ((1 - g) * trotFn + g * galFn) * m + snapP * 22;
+        const ffDeg = ((1 - g) * trotFf + g * galFf) * m + snapP * 13;
+        const bnDeg = ((1 - g) * trotBn + g * galBn) * m - snapP * 16;
+        const bfDeg = ((1 - g) * trotBf + g * galBf) * m - snapP * 11;
+
+        this._legFn.angle = fnDeg;
+        this._legFf.angle = ffDeg;
+        this._legBn.angle = bnDeg;
+        this._legBf.angle = bfDeg;
+
+        // 抬爪微屈膝位移（前摆抬爪略提 1.2px，踩地落稳归零，步伐更灵巧轻盈）
+        this._setJointOffset(this._legFn, 0, Math.max(0, fnDeg / 26) * 1.2);
+        this._setJointOffset(this._legFf, 0, Math.max(0, ffDeg / 26) * 1.0);
+        this._setJointOffset(this._legBn, 0, Math.max(0, bnDeg / 26) * 1.2);
+        this._setJointOffset(this._legBf, 0, Math.max(0, bfDeg / 26) * 1.0);
+
+        const hopY = ((1 - g) * trotHop + g * galHop) * m + snapP * 3.4 + breathe * 0.65;
+        const spinePitch = ((1 - g) * trotPitch + g * galPitch) * m - snapP * 7.5 + breathe * 0.9 + curiousK * 1.5;
+
+        const stretchX = 1 + (g * c * 0.032 * m) - breathe * 0.012 + snapP * 0.05;
+        const stretchY = 1 - (g * c * 0.028 * m) + breathe * 0.016 - snapP * 0.04;
+
+        this._bodyPivot.setPosition(0, SpiritFoxRigView.SPINE_PIVOT_Y + hopY, 0);
+        this._bodyPivot.setScale(stretchX, stretchY, 1);
+        this._bodyPivot.angle = spinePitch;
+
+        // 狐首惯性反向稳姿 + 待机好奇歪头 + 叼宝俯冲轻咬
+        this._headJoint.angle =
+            -spinePitch * 0.48 +
+            Math.sin(this._runPhase - 0.6) * 2.8 * m +
+            curiousK * 7.5 -
+            snapP * 9.5 -
+            breathe * 1.1;
+
+        // 蓬松灵尾：跑动时压低流线随步伐滞后起伏，待机与好奇时轻柔摇摆
+        const wagFreq = excited ? 9.5 : curiousK > 0.05 ? 8.8 : 3.2;
+        const wagAmp = excited ? 15.0 : curiousK > 0.05 ? 14.0 : 8.5;
+        const idleWag = Math.sin(this._time * wagFreq) * wagAmp * (1 - m * 0.45);
+        const runTail = (-10.5 * g - Math.sin(this._runPhase - 0.8) * (7.5 + 5.5 * g)) * m;
+        this._tailJoint.angle = idleWag + runTail - snapP * 14;
+
+        // 接地阴影随跃起高度自然微缩
+        const shScale = Math.max(0.76, 1 - hopY * 0.035);
+        this._shadowNode.setScale(shScale, shScale, 1);
     }
 }
