@@ -11,10 +11,29 @@ import { GameApp } from '../app/GameApp';
 import { FURNITURE_CATALOG } from './IndoorOverlay';
 import { ArtLoader } from '../core/ArtLoader';
 import { AudioManager } from '../core/AudioManager';
+import { SpiritQiSystem } from '../gameplay/farm/SpiritQiSystem';
 
 const { ccclass } = _decorator;
 
 export type NpcId = 'lubo' | 'jianglao' | 'xuanmo' | 'atang';
+
+interface GiftableDef {
+    itemId: string;
+    name: string;
+    artKey: string;
+    favNpcs: NpcId[];
+}
+
+const GIFT_CATALOG: readonly GiftableDef[] = [
+    { itemId: 'spring_bamboo_shoot', name: '春笋', artKey: 'prop_bamboo_shoot_spring', favNpcs: ['lubo'] },
+    { itemId: 'winter_bamboo_shoot', name: '冬笋', artKey: 'crop_winter_bamboo_shoot', favNpcs: ['lubo', 'jianglao', 'xuanmo'] },
+    { itemId: 'peach_blossom', name: '桃花瓣', artKey: 'item_peach_blossom', favNpcs: ['atang'] },
+    { itemId: 'spirit_peach', name: '水蜜灵桃', artKey: 'item_spirit_peach', favNpcs: ['atang', 'xuanmo'] },
+    { itemId: 'immortal_peach', name: '千年蟠桃', artKey: 'item_spirit_peach', favNpcs: ['lubo', 'jianglao', 'xuanmo', 'atang'] },
+    { itemId: 'dish_braised_bamboo', name: '油焖春笋', artKey: 'dish_braised_bamboo', favNpcs: ['lubo'] },
+    { itemId: 'dish_peach_pastry', name: '蜜桃雪花酥', artKey: 'dish_peach_pastry', favNpcs: ['atang'] },
+    { itemId: 'dish_peach_wine', name: '桃花酿', artKey: 'dish_peach_wine', favNpcs: ['jianglao', 'xuanmo'] },
+];
 
 interface ShopCardEntry {
     artKey: string;
@@ -41,7 +60,8 @@ export class NpcDialogOverlay extends Component {
 
     private _open = false;
     private _currentNpc: NpcId = 'lubo';
-    private _luboTab: 'seeds' | 'upgrades' = 'seeds';
+    private _luboTab: 'seeds' | 'upgrades' | 'gift' = 'seeds';
+    private _atangTab: 'shop' | 'gift' = 'shop';
     private _onToast: ((msg: string) => void) | null = null;
 
     public static get inst(): NpcDialogOverlay | null {
@@ -189,31 +209,46 @@ export class NpcDialogOverlay extends Component {
         ArtLoader.applySprite(this._portraitHolder, npcArtMap[this._currentNpc], 46, 92);
 
         const d = app.time.getDate();
+        const favor = Number(app.saveData.npcFlags[`favor_${this._currentNpc}`] ?? 0);
 
         if (this._currentNpc === 'lubo') {
-            this._nameLbl.string = '老花匠 · 陆伯';
-            this._dialogLbl.string = `「眼下正是${d.solarTerm.name}，顺应节气下种才能事半功倍。需要种子、范围农具还是灵宠，挑好放进货篮就行！」`;
+            this._nameLbl.string = `老花匠 · 陆伯  ♥${favor}`;
+            this._dialogLbl.string = `「眼下正是${d.solarTerm.name}，顺应节气下种才能事半功倍。要是去西北竹海挖到了鲜嫩春笋或做了油焖春笋，老汉我可最爱这口啦！」`;
 
             const t1 = this._makeBtn(
                 '灵植种子',
-                118,
+                110,
                 34,
                 this._luboTab === 'seeds' ? new Color(36, 126, 116, 250) : new Color(152, 132, 108, 220),
                 () => { this._luboTab = 'seeds'; this._renderContent(); }
             );
             t1.parent = this._tabBar;
-            t1.setPosition(-68, 0, 0);
+            t1.setPosition(-116, 0, 0);
 
             const t2 = this._makeBtn(
                 '农具与灵宠',
-                126,
+                116,
                 34,
                 this._luboTab === 'upgrades' ? new Color(36, 126, 116, 250) : new Color(152, 132, 108, 220),
                 () => { this._luboTab = 'upgrades'; this._renderContent(); }
             );
             t2.parent = this._tabBar;
-            t2.setPosition(66, 0, 0);
+            t2.setPosition(6, 0, 0);
 
+            const t3 = this._makeBtn(
+                '赠礼结缘',
+                104,
+                34,
+                this._luboTab === 'gift' ? new Color(188, 86, 74, 250) : new Color(152, 132, 108, 220),
+                () => { this._luboTab = 'gift'; this._renderContent(); }
+            );
+            t3.parent = this._tabBar;
+            t3.setPosition(124, 0, 0);
+
+            if (this._luboTab === 'gift') {
+                this._renderGiftShelf('lubo');
+                return;
+            }
             if (this._luboTab === 'seeds') {
                 const seedMeta: { id: string; art: string; w: number; h: number }[] = [
                     { id: 'spring_greens', art: 'crop_spring_greens', w: 68, h: 62 },
@@ -317,8 +352,33 @@ export class NpcDialogOverlay extends Component {
         }
 
         if (this._currentNpc === 'atang') {
-            this._nameLbl.string = '货郎船匠 · 阿棠';
-            this._dialogLbl.string = '「这些都是我跑船收来的国风好摆件，买下会自动放进你屋里的『装扮背包』，随时能自由移动和旋转！」';
+            this._nameLbl.string = `货郎船匠 · 阿棠  ♥${favor}`;
+            this._dialogLbl.string = '「这些都是我跑船收来的国风好摆件！对了，听说西南十里桃坞的花开了，要是能尝到水蜜灵桃或蜜桃雪花酥，我可太开心啦！」';
+
+            const a1 = this._makeBtn(
+                '雅居摆件',
+                116,
+                34,
+                this._atangTab === 'shop' ? new Color(36, 126, 116, 250) : new Color(152, 132, 108, 220),
+                () => { this._atangTab = 'shop'; this._renderContent(); }
+            );
+            a1.parent = this._tabBar;
+            a1.setPosition(-62, 0, 0);
+
+            const a2 = this._makeBtn(
+                '赠礼结缘',
+                110,
+                34,
+                this._atangTab === 'gift' ? new Color(188, 86, 74, 250) : new Color(152, 132, 108, 220),
+                () => { this._atangTab = 'gift'; this._renderContent(); }
+            );
+            a2.parent = this._tabBar;
+            a2.setPosition(60, 0, 0);
+
+            if (this._atangTab === 'gift') {
+                this._renderGiftShelf('atang');
+                return;
+            }
             const furnItems: ShopCardEntry[] = FURNITURE_CATALOG.filter((f) => f.price > 0).map((f) => ({
                 artKey: f.id,
                 artW: 72,
@@ -328,7 +388,7 @@ export class NpcDialogOverlay extends Component {
                 priceText: `${f.price} 金币`,
                 onBuy: () => {
                     if (app.saveData.gold < f.price) {
-                        this._onToast?.('金币不足，先去出货箱卖菜或出海带宝回来吧');
+                        this._onToast?.('金币不足，先去出货亭卖菜或出海带宝回来吧');
                         return;
                     }
                     app.addGold(-f.price);
@@ -344,13 +404,63 @@ export class NpcDialogOverlay extends Component {
         }
 
         if (this._currentNpc === 'jianglao') {
-            this._nameLbl.string = '垂钓翁 · 江老';
-            this._dialogLbl.string = '「北边寒溪出敏捷溪鳟，适合在室外灶棚炖地牢鱼汤；眼前这口灵泉荷塘还能放养最多 4 尾灵鱼，明早起来就有金币与灵气收成！」';
+            this._nameLbl.string = `垂钓翁 · 江老  ♥${favor}`;
+            this._dialogLbl.string = '「荷塘锦鲤悠游，垂钓之余若能小酌一杯桃花酿，或炖碗鲜嫩冬笋，当真是神仙日子！有山珍佳酿不妨赠予老夫一尝。」';
+            this._renderGiftShelf('jianglao');
             return;
         }
 
-        this._nameLbl.string = '守印人 · 玄墨';
-        this._dialogLbl.string = `「左坛秘境石门通往幽篁古墟，记得带雷火薯炸开北墙裂纹石壁；右坛封印古碑当前修复度 ${app.saveData.defense.sealRepairPct}%，随时可开启 5×9 夜袭试炼。」`;
+        this._nameLbl.string = `守印人 · 玄墨  ♥${favor}`;
+        this._dialogLbl.string = `「左坛秘境石门通往幽篁古墟，右坛玄青镇魔古碑修复度 ${app.saveData.defense.sealRepairPct}%。清修之余若得一壶桃花酿或千年蟠桃，吾亦甚喜。」`;
+        this._renderGiftShelf('xuanmo');
+    }
+
+    /** V10 赠礼结缘货架：赠送西岸竹笋、灵桃、桃花瓣或灶棚新菜提升 NPC 好感度与主岛灵脉 */
+    private _renderGiftShelf(npcId: NpcId): void {
+        const app = GameApp.inst;
+        if (!app?.ready) return;
+
+        const owned = GIFT_CATALOG.filter((g) => (app.saveData.inventory[g.itemId] ?? 0) > 0);
+        if (owned.length === 0) {
+            const tip = this._uiNode('EmptyGiftTip', this._shelfGrid).addComponent(Label);
+            tip.string = '背包里暂无可赠予的山珍或笋桃灵膳\n过木桥去西北【幽篁竹海】挖竹笋、西南【十里桃坞】摘桃采花，或在室外灶棚烹制吧！';
+            tip.fontSize = 15;
+            tip.lineHeight = 24;
+            tip.color = new Color(112, 86, 62, 240);
+            return;
+        }
+
+        const cards: ShopCardEntry[] = owned.slice(0, 4).map((g) => {
+            const cnt = app.saveData.inventory[g.itemId] ?? 0;
+            const isFav = g.favNpcs.includes(npcId);
+            const gain = isFav ? 18 : 8;
+            return {
+                artKey: g.artKey,
+                artW: 66,
+                artH: 66,
+                title: `${g.name} ×${cnt}`,
+                sub: isFav ? `★ 心头好 · 好感 +${gain}` : `山珍心意 · 好感 +${gain}`,
+                priceText: '赠予结缘',
+                onBuy: () => {
+                    if ((app.saveData.inventory[g.itemId] ?? 0) <= 0) return;
+                    app.addItem(g.itemId, -1);
+                    const key = `favor_${npcId}`;
+                    const nextFavor = Number(app.saveData.npcFlags[key] ?? 0) + gain;
+                    app.saveData.npcFlags[key] = nextFavor;
+                    SpiritQiSystem.inst.addQi(isFav ? 6 : 3, 'npc_gift');
+                    if (isFav) app.addGold(15);
+                    app.persist(`npc_gift_${npcId}`);
+                    AudioManager.inst.playSfx('harvest');
+                    this._onToast?.(
+                        isFav
+                            ? `赠出心头好【${g.name}】！好感 +${gain}（当前 ${nextFavor}），回赠 15 金币 · 灵脉 +6`
+                            : `赠出【${g.name}】！好感 +${gain}（当前 ${nextFavor}）· 灵脉 +3`
+                    );
+                    this._renderContent();
+                },
+            };
+        });
+        this._renderShelfCards(cards);
     }
 
     private _renderShelfCards(entries: ShopCardEntry[]): void {

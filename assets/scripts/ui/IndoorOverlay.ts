@@ -523,23 +523,30 @@ export class IndoorOverlay extends Component {
 
         const recipes: { name: string; desc: string; art: string; fn: () => void }[] = [
             { name: '清炒青露菜', desc: '青露菜×1 → 农田灵气 +6', art: 'dish_spring_greens', fn: () => this._cookPlant('spring_greens', '清炒青露菜', 6) },
-            { name: '寒溪鲜鱼汤', desc: '寒溪鱼×1 → 地牢移速与翻滚手感灵膳', art: 'dish_crucian_tofu', fn: () => this._cookSegmentFish('upstream_brook', 'dish_brook_soup', '寒溪鲜鱼汤') },
+            { name: '寒溪鲜鱼汤', desc: '寒溪鱼×1 → 地牢移速与翻滚灵膳', art: 'dish_crucian_tofu', fn: () => this._cookSegmentFish('upstream_brook', 'dish_brook_soup', '寒溪鲜鱼汤') },
             { name: '荷塘秘制诱饵', desc: '荷塘鱼×1 → 封印防线诱敌鱼饵', art: 'fish_lotus_crucian', fn: () => this._cookSegmentFish('midstream_lotus', 'bait_lotus', '荷塘秘制诱饵') },
-            { name: '海口灵力羹', desc: '入海口鱼×1 → 地牢减耗蓝灵膳', art: 'dish_songjiang_bass', fn: () => this._cookSegmentFish('downstream_estuary', 'dish_estuary_soup', '海口灵力羹') },
+            { name: '油焖春笋', desc: '春笋×1 → 灵脉+10 · 陆伯最爱赠礼', art: 'dish_braised_bamboo', fn: () => this._cookRecipe32('dish_braised_bamboo') },
+            { name: '蜜桃雪花酥', desc: '水蜜灵桃×1 → 灵脉+12 · 阿棠最爱', art: 'dish_peach_pastry', fn: () => this._cookRecipe32('dish_peach_pastry') },
+            { name: '桃花酿', desc: '桃花瓣×2 → 灵脉+12 · 玄墨/江老最爱', art: 'dish_peach_wine', fn: () => this._cookRecipe32('dish_peach_wine') },
         ];
 
         recipes.forEach((r, idx) => {
-            const btn = this._makeBtn('', 568, 52, new Color(62, 126, 102, 245), r.fn);
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const btn = this._makeBtn('', 284, 52, new Color(62, 126, 102, 245), r.fn);
             btn.parent = this._kitchenView;
-            btn.setPosition(0, 140 - idx * 58, 0);
+            btn.setPosition(col === 0 ? -148 : 148, 140 - row * 58, 0);
             const ico = this._uiNode('DishIco', btn);
-            ico.setPosition(-246, 0, 0);
-            ArtLoader.applySprite(ico, r.art, 42, 42);
+            ico.setPosition(-116, 0, 0);
+            ArtLoader.applySprite(ico, r.art, 40, 40);
             const lbl = btn.getChildByName('Lbl')?.getComponent(Label);
             if (lbl) {
-                lbl.node.setPosition(24, 0, 0);
-                lbl.string = `${r.name}  ·  ${r.desc}`;
-                lbl.fontSize = 14;
+                lbl.node.setPosition(22, 0, 0);
+                lbl.node.getComponent(UITransform)?.setContentSize(218, 44);
+                lbl.overflow = Label.Overflow.SHRINK;
+                lbl.string = `${r.name}\n${r.desc}`;
+                lbl.fontSize = 12;
+                lbl.lineHeight = 16;
             }
         });
     }
@@ -904,9 +911,17 @@ export class IndoorOverlay extends Component {
         if (!app?.ready) return;
         const r = DataManager.inst.getAllRecipes().find((x) => x.id === recipeId);
         if (!r) return;
+        const GROVE_ITEM_NAMES: Record<string, string> = {
+            spring_bamboo_shoot: '春笋',
+            winter_bamboo_shoot: '冬笋',
+            bamboo_leaf: '清露竹叶',
+            peach_blossom: '桃花瓣',
+            spirit_peach: '水蜜灵桃',
+            immortal_peach: '千年蟠桃',
+        };
         for (const ing of r.ingredients) {
             if ((app.saveData.inventory[ing.itemId] ?? 0) < ing.count) {
-                const name = DataManager.inst.getPlant(ing.itemId)?.name ?? DataManager.inst.getFish(ing.itemId)?.name ?? ing.itemId;
+                const name = GROVE_ITEM_NAMES[ing.itemId] ?? DataManager.inst.getPlant(ing.itemId)?.name ?? DataManager.inst.getFish(ing.itemId)?.name ?? ing.itemId;
                 this._kMsgLbl.string = `食材不足：烹制【${r.name}】需要 ${name}×${ing.count}`;
                 return;
             }

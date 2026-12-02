@@ -1,6 +1,6 @@
 {
   "$schema_version": "3.5.0",
-  "totalRecipes": 32,
+  "totalRecipes": 35,
   "recipes": [
     {
       "id": "dish_corn_ribs",
@@ -501,6 +501,48 @@
       "qiGain": 18,
       "buffDesc": "全伤+25% · 灵脉+18",
       "description": "圣诞灵松与冬日金桔热煮，岁末终极狂欢。"
+    },
+    {
+      "id": "dish_braised_bamboo",
+      "name": "油焖春笋",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "spring_bamboo_shoot",
+          "count": 1
+        }
+      ],
+      "qiGain": 10,
+      "buffDesc": "灵脉+10 · 陆伯最爱赠礼",
+      "description": "幽篁竹海现挖鲜嫩春笋急火油焖，鲜香脆爽。"
+    },
+    {
+      "id": "dish_peach_pastry",
+      "name": "蜜桃雪花酥",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "spirit_peach",
+          "count": 1
+        }
+      ],
+      "qiGain": 12,
+      "buffDesc": "灵脉+12 · 阿棠最爱赠礼",
+      "description": "十里桃坞熟透水蜜灵桃制成的粉嫩茶点，清甜化口。"
+    },
+    {
+      "id": "dish_peach_wine",
+      "name": "桃花酿",
+      "group": "home",
+      "ingredients": [
+        {
+          "itemId": "peach_blossom",
+          "count": 2
+        }
+      ],
+      "qiGain": 12,
+      "buffDesc": "灵脉+12 · 玄墨/江老最爱佳酿",
+      "description": "采春日十里桃坞落英以灵泉酿就，入口清冽回甘。"
     }
   ]
 }

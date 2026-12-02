@@ -67,14 +67,33 @@ export class SettingsOverlay extends Component {
     }
 
     private _buildTopRightTrigger(): void {
-        const btn = this._makeBtn('设置', 72, 38, new Color(132, 92, 58, 230), () => this.open());
+        const btn = new Node('SettingsJadeBtn');
+        btn.layer = Layers.Enum.UI_2D;
+        btn.addComponent(UITransform).setContentSize(42, 42);
+        const g = btn.addComponent(Graphics);
+        g.fillColor = new Color(30, 96, 80, 238);
+        g.strokeColor = new Color(242, 212, 134, 245);
+        g.lineWidth = 2.2;
+        g.roundRect(-21, -21, 42, 42, 11);
+        g.fill();
+        g.stroke();
+        const l = this._uiNode('Lbl', btn).addComponent(Label);
+        l.string = '⚙';
+        l.fontSize = 21;
+        l.lineHeight = 24;
+        l.color = new Color(252, 246, 228, 255);
+        btn.on(Node.EventType.TOUCH_END, () => {
+            AudioManager.inst.playSfx('tap');
+            this.open();
+        });
+
         this._triggerBtn = btn;
         btn.parent = this.node;
         const w = btn.addComponent(Widget);
         w.isAlignTop = true;
         w.top = 20;
         w.isAlignRight = true;
-        w.right = 24; // 正式版洁净右上角布局
+        w.right = 22; // V10 与左侧「万物图鉴」横向齐平构成统一国风玉牌工具条
     }
 
     private _buildModal(): void {

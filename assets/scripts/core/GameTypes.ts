@@ -397,6 +397,9 @@ export interface SaveDataV2 {
         petAdopted?: boolean;
         petCollarUpgraded?: boolean;
         pondFishIds?: string[];
+        /** V10 西岸幽篁竹海与十里桃坞：当日已采摘/挖掘节点 ID 列表与对应游戏日 */
+        foragedDay?: number;
+        foragedNodeIds?: string[];
     };
     indoor: {
         roomLevel: 1 | 2 | 3;

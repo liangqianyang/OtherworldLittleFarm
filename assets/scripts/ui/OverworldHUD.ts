@@ -3,7 +3,7 @@
  * - 种子不再平铺遮挡地图，收纳为右下角玉石键旁的精巧「种子袋」按钮，轻点展开选择全部拥有种子，选完自动收起。
  */
 
-import { _decorator, Color, Component, EventKeyboard, Graphics, input, Input, KeyCode, Label, Layers, Node, UITransform, Widget } from 'cc';
+import { _decorator, Color, Component, EventKeyboard, Graphics, input, Input, KeyCode, Label, Layers, Node, UIOpacity, UITransform, Widget } from 'cc';
 import { EventBus } from '../core/EventBus';
 import { GameApp } from '../app/GameApp';
 import { FarmSystem } from '../gameplay/farm/FarmSystem';
@@ -27,10 +27,14 @@ export class OverworldHUD extends Component {
     private static _titleOpen = true;
 
     private _calBadge!: Node;
+    private _calSealLbl!: Label;
     private _calTitle!: Label;
-    private _calSub!: Label;
+    private _calGoldLbl!: Label;
+    private _calQiLbl!: Label;
+    private _calComfortLbl!: Label;
     private _guideNode!: Node;
     private _actionBtn!: Node;
+    private _actionOpacity!: UIOpacity;
     private _guideLbl!: Label;
     private _guideHint = '';
     private _actionLbl!: Label;
@@ -205,46 +209,66 @@ export class OverworldHUD extends Component {
         const box = this._uiNode('CalendarBadge', this.node);
         this._calBadge = box;
         const ut = box.addComponent(UITransform);
-        ut.setContentSize(316, 86);
+        ut.setContentSize(324, 84);
         const w = box.addComponent(Widget);
         w.isAlignTop = true;
-        w.top = 20;
+        w.top = 18;
         w.isAlignLeft = true;
-        w.left = 24;
+        w.left = 22;
 
         const g = box.addComponent(Graphics);
-        g.fillColor = new Color(246, 238, 220, 245);
-        g.strokeColor = new Color(132, 92, 58, 255);
-        g.lineWidth = 3;
-        g.roundRect(-158, -43, 316, 86, 12);
+        g.fillColor = new Color(248, 240, 222, 244);
+        g.strokeColor = new Color(136, 96, 60, 250);
+        g.lineWidth = 2.6;
+        g.roundRect(-162, -42, 324, 84, 13);
         g.fill();
         g.stroke();
 
-        g.fillColor = new Color(196, 74, 49, 255);
-        g.circle(-122, 0, 22);
+        // 朱红四季篆印
+        g.fillColor = new Color(192, 68, 46, 255);
+        g.circle(-128, 0, 22);
         g.fill();
+        g.strokeColor = new Color(246, 226, 178, 220);
+        g.lineWidth = 1.4;
+        g.circle(-128, 0, 19);
+        g.stroke();
 
-        const sealLbl = this._uiNode('SealChar', box).addComponent(Label);
-        sealLbl.node.setPosition(-122, 0, 0);
-        sealLbl.string = '农';
-        sealLbl.fontSize = 20;
-        sealLbl.color = new Color(250, 242, 228, 255);
+        this._calSealLbl = this._uiNode('SealChar', box).addComponent(Label);
+        this._calSealLbl.node.setPosition(-128, 0, 0);
+        this._calSealLbl.string = '春';
+        this._calSealLbl.fontSize = 20;
+        this._calSealLbl.isBold = true;
+        this._calSealLbl.color = new Color(252, 245, 232, 255);
 
         const tNode = this._uiNode('CalTitle', box);
-        tNode.setPosition(22, 15, 0);
+        tNode.setPosition(26, 17, 0);
         this._calTitle = tNode.addComponent(Label);
-        this._calTitle.fontSize = 20;
-        this._calTitle.lineHeight = 24;
-        this._calTitle.color = new Color(32, 42, 38, 255);
-        this._calTitle.string = '立春 · 第1天';
+        this._calTitle.fontSize = 18;
+        this._calTitle.lineHeight = 22;
+        this._calTitle.isBold = true;
+        this._calTitle.color = new Color(34, 46, 40, 255);
+        this._calTitle.string = '立春 · 第1天  ☀晴';
 
-        const sNode = this._uiNode('CalSub', box);
-        sNode.setPosition(22, -15, 0);
-        this._calSub = sNode.addComponent(Label);
-        this._calSub.fontSize = 14;
-        this._calSub.lineHeight = 20;
-        this._calSub.color = new Color(110, 78, 48, 255);
-        this._calSub.string = '金币 50 · 灵气 0 · 舒心 10';
+        // 下排三枚独立胶囊微徽章（金币 / 灵脉 / 舒心），一眼扫读不再文字拥挤
+        const makePill = (px: number, pw: number, bg: Color, textColor: Color): Label => {
+            g.fillColor = bg;
+            g.roundRect(px - pw / 2, -30, pw, 22, 8);
+            g.fill();
+            const n = this._uiNode('PillLbl', box);
+            n.setPosition(px, -19, 0);
+            const l = n.addComponent(Label);
+            l.fontSize = 12;
+            l.lineHeight = 16;
+            l.isBold = true;
+            l.color = textColor;
+            return l;
+        };
+        this._calGoldLbl = makePill(-50, 84, new Color(238, 222, 184, 240), new Color(138, 78, 24, 255));
+        this._calQiLbl = makePill(40, 84, new Color(214, 236, 224, 240), new Color(28, 102, 82, 255));
+        this._calComfortLbl = makePill(122, 68, new Color(234, 224, 206, 240), new Color(96, 68, 44, 255));
+        this._calGoldLbl.string = '🪙 50';
+        this._calQiLbl.string = '🌿 100';
+        this._calComfortLbl.string = '🏡 10';
     }
 
     private _buildGuidePill(): void {
@@ -318,13 +342,15 @@ export class OverworldHUD extends Component {
     private _buildSmartActionButton(): void {
         const btn = this._uiNode('SmartActionBtn', this.node);
         this._actionBtn = btn;
+        this._actionOpacity = btn.addComponent(UIOpacity);
+        this._actionOpacity.opacity = 135;
         const ut = btn.addComponent(UITransform);
         ut.setContentSize(116, 116);
         const w = btn.addComponent(Widget);
         w.isAlignRight = true;
-        w.right = 44;
+        w.right = 40;
         w.isAlignBottom = true;
-        w.bottom = 42;
+        w.bottom = 38;
 
         this._actionGfx = btn.addComponent(Graphics);
         this._drawActionCircle(false);
@@ -332,10 +358,11 @@ export class OverworldHUD extends Component {
 
         const lNode = this._uiNode('ActionLbl', btn);
         this._actionLbl = lNode.addComponent(Label);
-        this._actionLbl.fontSize = 19;
-        this._actionLbl.lineHeight = 24;
+        this._actionLbl.fontSize = 18;
+        this._actionLbl.lineHeight = 23;
+        this._actionLbl.isBold = true;
         this._actionLbl.color = Color.WHITE;
-        this._actionLbl.string = '漫步';
+        this._actionLbl.string = '✦';
 
         btn.on(Node.EventType.TOUCH_END, () => this._onPrimaryActionTap());
     }
@@ -403,19 +430,19 @@ export class OverworldHUD extends Component {
     private _buildCodexButton(): void {
         const btn = this._uiNode('CodexBtn', this.node);
         this._codexBtn = btn;
-        btn.addComponent(UITransform).setContentSize(118, 42);
+        btn.addComponent(UITransform).setContentSize(104, 42);
         const w = btn.addComponent(Widget);
-        w.isAlignTop = true; w.top = 74; w.isAlignRight = true; w.right = 24;
+        w.isAlignTop = true; w.top = 20; w.isAlignRight = true; w.right = 74;
         const g = btn.addComponent(Graphics);
         g.fillColor = new Color(30, 96, 80, 238);
         g.strokeColor = new Color(242, 212, 134, 245);
         g.lineWidth = 2.2;
-        g.roundRect(-59, -21, 118, 42, 10);
+        g.roundRect(-52, -21, 104, 42, 11);
         g.fill(); g.stroke();
         const lbl = this._uiNode('Lbl', btn).addComponent(Label);
-        lbl.string = '万物图鉴(B)'; lbl.fontSize = 15; lbl.lineHeight = 20; lbl.color = new Color(252, 246, 228, 255);
+        lbl.string = '📖 图鉴'; lbl.fontSize = 15; lbl.lineHeight = 20; lbl.isBold = true; lbl.color = new Color(252, 246, 228, 255);
         const dot = this._uiNode('RedDot', btn);
-        this._codexDotNode = dot; dot.setPosition(52, 16, 0);
+        this._codexDotNode = dot; dot.setPosition(46, 16, 0);
         const dg = dot.addComponent(Graphics);
         dg.fillColor = new Color(214, 52, 46, 255); dg.circle(0, 0, 11); dg.fill();
         this._codexDotLbl = this._uiNode('DotLbl', dot).addComponent(Label);
@@ -461,11 +488,14 @@ export class OverworldHUD extends Component {
         const app = GameApp.inst;
         if (!app?.ready) return;
         const d = app.time.getDate();
-        const weatherCn = app.time.weather === 'rainy' ? '雨' : app.time.weather === 'snowy' ? '雪' : '晴';
-        this._calTitle.string = `${d.solarTerm.name} · 第${d.dayIndex}天(${weatherCn})`;
+        const seasonChar = d.season === 'spring' ? '春' : d.season === 'summer' ? '夏' : d.season === 'autumn' ? '秋' : '冬';
+        if (this._calSealLbl) this._calSealLbl.string = seasonChar;
+        const weatherIcon = app.time.weather === 'rainy' ? '🌧雨' : app.time.weather === 'snowy' ? '❄雪' : '☀晴';
+        this._calTitle.string = `${d.solarTerm.name} · 第${d.dayIndex}天  ${weatherIcon}`;
         const qiVal = SpiritQiSystem.inst.getValue();
-        const qiLabel = SpiritQiSystem.inst.getBuffs(qiVal).label;
-        this._calSub.string = `金币 ${app.saveData.gold} · 灵脉 ${qiVal}(${qiLabel}) · 舒心 ${app.saveData.indoor.comfortScore}`;
+        if (this._calGoldLbl) this._calGoldLbl.string = `🪙 ${app.saveData.gold}`;
+        if (this._calQiLbl) this._calQiLbl.string = `🌿 灵脉${qiVal}`;
+        if (this._calComfortLbl) this._calComfortLbl.string = `🏡 ${app.saveData.indoor.comfortScore}`;
         this._refreshSeedPouch();
         this._refreshGuidePill();
         this._refreshCodexBadge();
@@ -613,6 +643,29 @@ export class OverworldHUD extends Component {
             return;
         }
 
+        if (target.kind === 'grove_bamboo' && target.groveNodeId) {
+            const res = FarmSystem.inst.forageGroveNode(target.groveNodeId, 'bamboo_shoot');
+            this.showToast(res.message);
+            AudioManager.inst.playSfx(res.ok ? 'harvest' : 'tap');
+            if (res.ok) ctrl.playActionSwing();
+            ctrl.refreshWorldObjects();
+            this._refreshHUD();
+            return;
+        }
+
+        if (target.kind === 'grove_peach' && target.groveNodeId) {
+            const res = FarmSystem.inst.forageGroveNode(target.groveNodeId, 'peach_tree');
+            this.showToast(res.message);
+            AudioManager.inst.playSfx(res.ok ? 'harvest' : 'tap');
+            if (res.ok) {
+                ctrl.playActionSwing();
+                ctrl.triggerPeachTreeShake(target.groveNodeId);
+            }
+            ctrl.refreshWorldObjects();
+            this._refreshHUD();
+            return;
+        }
+
         if (target.kind === 'dock') {
             VoyageOverlay.inst?.open(
                 (m) => this.showToast(m),
@@ -635,11 +688,13 @@ export class OverworldHUD extends Component {
             !!FishingOverlay.inst?.isOpen ||
             !!IndoorOverlay.inst?.isOpen ||
             !!CodexOverlay.inst?.isOpen;
+        const ctrl = OverworldController.inst;
+        const showSeedPouch = !overlayOpen && (!!ctrl?.isPlayerNearFarm() || this._seedDrawerOpen);
         if (this._calBadge) this._calBadge.active = !overlayOpen;
         if (this._actionBtn) this._actionBtn.active = !overlayOpen;
-        if (this._seedPouchBtn) this._seedPouchBtn.active = !overlayOpen;
+        if (this._seedPouchBtn) this._seedPouchBtn.active = showSeedPouch;
         if (this._codexBtn) this._codexBtn.active = !overlayOpen;
-        if (overlayOpen && this._seedDrawerOpen) {
+        if ((!showSeedPouch || overlayOpen) && this._seedDrawerOpen) {
             this._seedDrawerOpen = false;
             this._seedDrawer.active = false;
         }
@@ -648,13 +703,17 @@ export class OverworldHUD extends Component {
 
         if (overlayOpen) return;
 
-        const target = OverworldController.inst?.nearestTarget;
+        const target = ctrl?.nearestTarget;
         if (target) {
             this._actionLbl.string = target.label;
             this._drawActionCircle(true);
+            this._actionBtn.setScale(1, 1, 1);
+            if (this._actionOpacity) this._actionOpacity.opacity = 255;
         } else {
-            this._actionLbl.string = '漫步';
+            this._actionLbl.string = '✦';
             this._drawActionCircle(false);
+            this._actionBtn.setScale(0.82, 0.82, 1);
+            if (this._actionOpacity) this._actionOpacity.opacity = 128;
         }
     }
 }

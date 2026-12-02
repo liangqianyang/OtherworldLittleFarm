@@ -371,7 +371,7 @@ export class FarmSystem {
         };
     }
 
-    /** 将背包中所有已收获灵植通过出货箱卖出换金币 */
+    /** 将背包中所有已收获灵植与林间山珍（春笋/冬笋/灵桃/桃花瓣等）通过出货亭卖出换金币 */
     public sellAllHarvest(): ActionResult {
         const app = GameApp.inst;
         if (!app?.ready) return { ok: false, message: '系统初始化中' };
@@ -387,12 +387,106 @@ export class FarmSystem {
             }
         }
 
+        // V10 西岸竹海 & 桃坞山珍产物一并支持出货换金
+        const groveSellPrices: Record<string, number> = {
+            spring_bamboo_shoot: 26,
+            bamboo_leaf: 14,
+            peach_blossom: 22,
+            spirit_peach: 38,
+            immortal_peach: 88,
+        };
+        for (const [itemId, unitPrice] of Object.entries(groveSellPrices)) {
+            const count = app.saveData.inventory[itemId] ?? 0;
+            if (count > 0) {
+                earned += count * unitPrice;
+                totalCount += count;
+                app.addItem(itemId, -count);
+            }
+        }
+
         if (totalCount === 0) {
-            return { ok: false, message: '背包里还没有可出货的成熟灵植' };
+            return { ok: false, message: '背包里还没有可出货的灵植或竹笋灵桃' };
         }
         app.addGold(earned);
         app.persist('farm_sell');
-        return { ok: true, message: `出货 ${totalCount} 份灵植，获得 ${earned} 金币` };
+        return { ok: true, message: `丰年出货 ${totalCount} 份灵植山珍，获得 ${earned} 金币` };
+    }
+
+    /** V10 西岸幽篁竹海（挖笋）与十里桃坞（采桃花/摘灵桃）每日采摘记录查询 */
+    public isGroveNodeForagedToday(nodeId: string): boolean {
+        const app = GameApp.inst;
+        if (!app?.ready) return false;
+        const today = app.time.dayIndex;
+        if (app.saveData.farm.foragedDay !== today) return false;
+        return (app.saveData.farm.foragedNodeIds ?? []).includes(nodeId);
+    }
+
+    /** V10 执行竹林挖笋或桃林采摘（按当前四季节气与天气动态产出） */
+    public forageGroveNode(nodeId: string, kind: 'bamboo_shoot' | 'peach_tree'): ActionResult {
+        const app = GameApp.inst;
+        if (!app?.ready) return { ok: false, message: '系统初始化中' };
+        const today = app.time.dayIndex;
+        if (app.saveData.farm.foragedDay !== today) {
+            app.saveData.farm.foragedDay = today;
+            app.saveData.farm.foragedNodeIds = [];
+        }
+        const list = app.saveData.farm.foragedNodeIds ?? [];
+        if (list.includes(nodeId)) {
+            return { ok: false, message: kind === 'bamboo_shoot' ? '这处竹笋今天已经挖过啦，明早再来看' : '这棵桃树今天已经采过啦，明早再来摇一摇' };
+        }
+
+        const date = app.time.getDate();
+        const season = date.season;
+        list.push(nodeId);
+        app.saveData.farm.foragedNodeIds = list;
+
+        if (kind === 'bamboo_shoot') {
+            if (season === 'spring') {
+                const count = app.time.weather === 'rainy' ? 2 : 1 + (Math.random() < 0.45 ? 1 : 0);
+                app.addItem('spring_bamboo_shoot', count);
+                let extra = '';
+                if (Math.random() < 0.28) {
+                    app.addItem('cloud_bamboo_shoot', 1);
+                    extra = ' + 珍稀【穿云笋】×1';
+                }
+                SpiritQiSystem.inst.addQi(4, 'forage_bamboo');
+                app.persist('forage_bamboo_spring');
+                return { ok: true, message: `破土挖出【春笋】×${count}${extra}（灵脉 +4）` };
+            }
+            if (season === 'winter') {
+                const count = 1 + (Math.random() < 0.4 ? 1 : 0);
+                app.addItem('winter_bamboo_shoot', count);
+                SpiritQiSystem.inst.addQi(5, 'forage_bamboo');
+                app.persist('forage_bamboo_winter');
+                return { ok: true, message: `雪泥中掘出【冬笋】×${count}（可炖灵珍佛跳墙 · 灵脉 +5）` };
+            }
+            app.addItem('bamboo_leaf', 2);
+            SpiritQiSystem.inst.addQi(3, 'forage_bamboo');
+            app.persist('forage_bamboo_leaf');
+            return { ok: true, message: `采得【清露竹叶】×2（可出货或赠予江老 · 灵脉 +3）` };
+        }
+
+        // 桃林采摘
+        if (season === 'spring') {
+            const count = 1 + (Math.random() < 0.5 ? 1 : 0);
+            app.addItem('peach_blossom', count);
+            SpiritQiSystem.inst.addQi(4, 'forage_peach');
+            app.persist('forage_peach_blossom');
+            return { ok: true, message: `轻摇花枝拾得【桃花瓣】×${count}（可酿桃花酿 · 灵脉 +4）` };
+        }
+        if (season === 'summer' || season === 'autumn') {
+            const count = 1 + (Math.random() < 0.5 ? 1 : 0);
+            app.addItem('spirit_peach', count);
+            let extra = '';
+            if (Math.random() < 0.16) {
+                app.addItem('immortal_peach', 1);
+                extra = ' + 暴击【千年蟠桃】×1';
+            }
+            SpiritQiSystem.inst.addQi(5, 'forage_peach');
+            app.persist('forage_peach_fruit');
+            return { ok: true, message: `树冠轻晃摘得【水蜜灵桃】×${count}${extra}（灵脉 +5）` };
+        }
+        return { ok: false, message: '冬日桃枝覆雪休养中，待立春再绽芳华' };
     }
 
     /** 购买基础春季种子（青露菜），确保前期不卡经济闭环 */

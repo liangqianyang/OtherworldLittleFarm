@@ -45,7 +45,19 @@ const { ccclass } = _decorator;
 
 export interface InteractTarget {
     id: string;
-    kind: 'plot' | 'obstacle' | 'cottage' | 'kitchen' | 'shipping' | 'npc' | 'fishing' | 'seal' | 'portal' | 'dock';
+    kind:
+        | 'plot'
+        | 'obstacle'
+        | 'cottage'
+        | 'kitchen'
+        | 'shipping'
+        | 'npc'
+        | 'fishing'
+        | 'seal'
+        | 'portal'
+        | 'dock'
+        | 'grove_bamboo'
+        | 'grove_peach';
     x: number;
     y: number;
     label: string;
@@ -56,6 +68,7 @@ export interface InteractTarget {
     rewardCount?: number;
     npcId?: NpcId;
     riverSegment?: RiverSegmentId;
+    groveNodeId?: string;
 }
 
 interface ObstacleDef {
@@ -72,8 +85,9 @@ interface ObstacleDef {
 interface PondFishView {
     node: Node;
     bodyNode: Node;
+    tailPivot: Node;
     shadowGfx: Graphics;
-    artKey: string;
+    species: 'koi_red' | 'koi_gold' | 'crucian';
     x: number;
     y: number;
     tx: number;
@@ -83,10 +97,27 @@ interface PondFishView {
     targetSpeed: number;
     stateTimer: number;
     resting: boolean;
-    visualFlipX: number;
     wigglePhase: number;
-    curAlpha: number;
     rippleCooldown: number;
+}
+
+interface GroveSpotDef {
+    id: string;
+    x: number;
+    y: number;
+    scale: number;
+    flip?: boolean;
+}
+
+interface GroveParticle {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    rot: number;
+    life: number;
+    maxLife: number;
+    kind: 'petal' | 'bamboo_leaf';
 }
 
 interface WaterRipple {
@@ -163,7 +194,7 @@ const STARTER_PLOT_COORDS: { x: number; y: number }[] = [
     { x: 880, y: -200 }, { x: 1005, y: -200 },
 ];
 
-/** 剩余 24 块分阶段解锁农田（东侧轻草 6 块 + 西岸南空地一阶 9 块 + 西岸北空地二阶 9 块 = 全岛 30 块，完全不挡主路） */
+/** 剩余 18 块分阶段解锁农田（东侧轻草 6 块 + 溪西灵壤梯田院 12 块 = 全岛 24 块精炼良田，避开左上角 HUD 且留足竹林桃林） */
 const OBSTACLES: ObstacleDef[] = [
     // 东侧 4×3 右半区：6 块薄草荒地
     { id: 'obs_east_grass_0', x: 1130, y: 90, tier: 1, style: 'grass', name: '东田杂草', rewardItem: 'wood', rewardCount: 2 },
@@ -173,27 +204,41 @@ const OBSTACLES: ObstacleDef[] = [
     { id: 'obs_east_grass_4', x: 1130, y: -200, tier: 1, style: 'grass', name: '东田杂草', rewardItem: 'wood', rewardCount: 2 },
     { id: 'obs_east_grass_5', x: 1255, y: -200, tier: 1, style: 'grass', name: '东田杂草', rewardItem: 'wood', rewardCount: 2 },
 
-    // 西岸南空地 3×3 梯田（一阶灌木碎石，9 块，位于土路西侧空地不挡路）
-    { id: 'obs_west_t1_0', x: -1180, y: -260, tier: 1, style: 'shrub', name: '荒草灌木', rewardItem: 'wood', rewardCount: 4 },
-    { id: 'obs_west_t1_1', x: -1065, y: -260, tier: 1, style: 'shrub', name: '苔藓碎石', rewardItem: 'stone', rewardCount: 4 },
-    { id: 'obs_west_t1_2', x: -950, y: -260, tier: 1, style: 'shrub', name: '枯木灌丛', rewardItem: 'wood', rewardCount: 4 },
-    { id: 'obs_west_t1_3', x: -1180, y: -365, tier: 1, style: 'shrub', name: '苔藓碎石', rewardItem: 'stone', rewardCount: 4 },
-    { id: 'obs_west_t1_4', x: -1065, y: -365, tier: 1, style: 'shrub', name: '荒草灌木', rewardItem: 'wood', rewardCount: 5 },
-    { id: 'obs_west_t1_5', x: -950, y: -365, tier: 1, style: 'shrub', name: '苔藓碎石', rewardItem: 'stone', rewardCount: 4 },
-    { id: 'obs_west_t1_6', x: -1180, y: -470, tier: 1, style: 'shrub', name: '枯木灌丛', rewardItem: 'wood', rewardCount: 5 },
-    { id: 'obs_west_t1_7', x: -1065, y: -470, tier: 1, style: 'shrub', name: '荒草灌木', rewardItem: 'wood', rewardCount: 4 },
-    { id: 'obs_west_t1_8', x: -950, y: -470, tier: 1, style: 'shrub', name: '苔藓碎石', rewardItem: 'stone', rewardCount: 5 },
+    // 溪西中央灵壤梯田院（4×3 = 12 块，过木拱桥直行即达，彻底告别西北碎石撞 HUD）
+    // 一阶灌木碎石（西侧 2×3 = 6 块）
+    { id: 'obs_west_t1_0', x: -1155, y: 74, tier: 1, style: 'shrub', name: '梯田灌丛', rewardItem: 'wood', rewardCount: 4 },
+    { id: 'obs_west_t1_1', x: -1040, y: 74, tier: 1, style: 'shrub', name: '苔藓碎石', rewardItem: 'stone', rewardCount: 4 },
+    { id: 'obs_west_t1_2', x: -1155, y: -22, tier: 1, style: 'shrub', name: '苔藓碎石', rewardItem: 'stone', rewardCount: 4 },
+    { id: 'obs_west_t1_3', x: -1040, y: -22, tier: 1, style: 'shrub', name: '梯田灌丛', rewardItem: 'wood', rewardCount: 5 },
+    { id: 'obs_west_t1_4', x: -1155, y: -118, tier: 1, style: 'shrub', name: '枯木灌丛', rewardItem: 'wood', rewardCount: 5 },
+    { id: 'obs_west_t1_5', x: -1040, y: -118, tier: 1, style: 'shrub', name: '苔藓碎石', rewardItem: 'stone', rewardCount: 5 },
 
-    // 西岸北空地 3×3 梯田（二阶深林古岩，9 块，位于古树空地不挡路）
-    { id: 'obs_west_t2_0', x: -1180, y: 530, tier: 2, style: 'boulder', name: '二阶古岩', rewardItem: 'stone', rewardCount: 7 },
-    { id: 'obs_west_t2_1', x: -1065, y: 530, tier: 2, style: 'boulder', name: '二阶铁木', rewardItem: 'wood', rewardCount: 7 },
-    { id: 'obs_west_t2_2', x: -950, y: 530, tier: 2, style: 'boulder', name: '二阶古岩', rewardItem: 'stone', rewardCount: 7 },
-    { id: 'obs_west_t2_3', x: -1180, y: 425, tier: 2, style: 'boulder', name: '二阶铁木', rewardItem: 'wood', rewardCount: 8 },
-    { id: 'obs_west_t2_4', x: -1065, y: 425, tier: 2, style: 'boulder', name: '二阶古岩', rewardItem: 'stone', rewardCount: 8 },
-    { id: 'obs_west_t2_5', x: -950, y: 425, tier: 2, style: 'boulder', name: '二阶铁木', rewardItem: 'wood', rewardCount: 7 },
-    { id: 'obs_west_t2_6', x: -1180, y: 320, tier: 2, style: 'boulder', name: '二阶古岩', rewardItem: 'stone', rewardCount: 8 },
-    { id: 'obs_west_t2_7', x: -1065, y: 320, tier: 2, style: 'boulder', name: '二阶铁木', rewardItem: 'wood', rewardCount: 8 },
-    { id: 'obs_west_t2_8', x: -950, y: 320, tier: 2, style: 'boulder', name: '二阶古岩', rewardItem: 'stone', rewardCount: 8 },
+    // 二阶灵岩铁木（东侧 2×3 = 6 块）
+    { id: 'obs_west_t2_0', x: -925, y: 74, tier: 2, style: 'boulder', name: '二阶灵岩', rewardItem: 'stone', rewardCount: 7 },
+    { id: 'obs_west_t2_1', x: -810, y: 74, tier: 2, style: 'boulder', name: '二阶铁木', rewardItem: 'wood', rewardCount: 7 },
+    { id: 'obs_west_t2_2', x: -925, y: -22, tier: 2, style: 'boulder', name: '二阶铁木', rewardItem: 'wood', rewardCount: 8 },
+    { id: 'obs_west_t2_3', x: -810, y: -22, tier: 2, style: 'boulder', name: '二阶灵岩', rewardItem: 'stone', rewardCount: 8 },
+    { id: 'obs_west_t2_4', x: -925, y: -118, tier: 2, style: 'boulder', name: '二阶灵岩', rewardItem: 'stone', rewardCount: 8 },
+    { id: 'obs_west_t2_5', x: -810, y: -118, tier: 2, style: 'boulder', name: '二阶铁木', rewardItem: 'wood', rewardCount: 8 },
+];
+
+/** V10 西北幽篁竹海：5 处动态破土竹笋点（春挖春笋/穿云笋，雨天全刷；冬掘冬笋） */
+const BAMBOO_SHOOT_SPOTS: readonly GroveSpotDef[] = [
+    { id: 'bamboo_shoot_0', x: -1185, y: 348, scale: 1.0 },
+    { id: 'bamboo_shoot_1', x: -915, y: 332, scale: 0.94 },
+    { id: 'bamboo_shoot_2', x: -755, y: 425, scale: 1.02 },
+    { id: 'bamboo_shoot_3', x: -1165, y: 552, scale: 0.96 },
+    { id: 'bamboo_shoot_4', x: -805, y: 580, scale: 1.0 },
+];
+
+/** V10 西南十里桃坞：6 株四季动态灵桃树（春赏落英采桃花瓣、夏秋挂果摘灵桃、冬覆瑞雪） */
+const PEACH_TREE_SPOTS: readonly GroveSpotDef[] = [
+    { id: 'peach_tree_0', x: -1205, y: -320, scale: 0.96, flip: false },
+    { id: 'peach_tree_1', x: -970, y: -305, scale: 1.04, flip: true },
+    { id: 'peach_tree_2', x: -745, y: -340, scale: 0.94, flip: false },
+    { id: 'peach_tree_3', x: -1140, y: -515, scale: 1.02, flip: true },
+    { id: 'peach_tree_4', x: -890, y: -505, scale: 0.98, flip: false },
+    { id: 'peach_tree_5', x: -675, y: -510, scale: 0.92, flip: true },
 ];
 
 const FISH_ID_TO_ART: Record<string, string> = {
@@ -283,8 +328,14 @@ export class OverworldController extends Component {
     private _ambientGfx!: Graphics;
     private _ambientTime = 0;
 
-    private _plotNodes = new Map<number, { root: Node; gfx: Graphics; lbl: Label; cropNode: Node; cropKey: string }>();
+    private _plotNodes = new Map<number, { root: Node; gfx: Graphics; soilNode: Node; soilKey: string; lbl: Label; cropNode: Node; cropKey: string }>();
     private _obstacleNodes = new Map<string, Node>();
+    private _bambooShootNodes = new Map<string, { root: Node; artNode: Node; artKey: string }>();
+    private _peachTreeNodes = new Map<string, { root: Node; artNode: Node; artKey: string; shakeTimer: number }>();
+    private _proximityLabels: { node: Node; x: number; y: number }[] = [];
+    private _groveLayer!: Node;
+    private _groveParticles: GroveParticle[] = [];
+    private _groveParticleTimer = 0;
     private _nearestTarget: InteractTarget | null = null;
 
     public static get inst(): OverworldController | null {
@@ -293,6 +344,21 @@ export class OverworldController extends Component {
 
     public get nearestTarget(): InteractTarget | null {
         return this._nearestTarget;
+    }
+
+    /** 判断主角是否正处于东侧主田或溪西梯田院附近（供 HUD 种子袋智能上下文显隐） */
+    public isPlayerNearFarm(): boolean {
+        const px = this._playerPos.x;
+        const py = this._playerPos.y;
+        const nearEastFarm = px >= 680 && px <= 1380 && py >= -420 && py <= 260;
+        const nearWestFarm = px >= -1290 && px <= -670 && py >= -240 && py <= 200;
+        return nearEastFarm || nearWestFarm;
+    }
+
+    /** 采摘桃树时触发树冠弹性轻晃与落叶动画 */
+    public triggerPeachTreeShake(treeId: string): void {
+        const t = this._peachTreeNodes.get(treeId);
+        if (t) t.shakeTimer = 0.45;
     }
 
     protected onLoad(): void {
@@ -374,10 +440,12 @@ export class OverworldController extends Component {
         // 1.5 河流动态流水波纹层（位于桥面与建筑之下，贴合水面）
         this._waterFxGfx = this._uiNode('WaterFlowFx', this._worldRoot).addComponent(Graphics);
 
-        // 1.6 东北灵泉荷塘真实手绘鱼类游动层
+        // 1.6 东北灵泉荷塘真俯视多节摆尾锦鲤游动层 + 独立浮水荷叶前景遮罩（鱼从荷叶下自然游过！）
         this._pondFishLayer = this._uiNode('PondFishLayer', this._worldRoot);
+        const pondCanopy = this._uiNode('LotusCanopyLayer', this._worldRoot);
+        this._placeProp(pondCanopy, 'LotusCanopy', 'prop_lotus_canopy', 975, 475, 610, 406);
 
-        // 1.8 高清独立竹篱、原木农田栅栏、河岸溪石芦苇与边缘古树翠竹
+        // 1.8 高清独立竹篱、原木农田栅栏、河岸溪石芦苇与西北幽篁竹海/西岸梯田围栏
         this._buildModularSceneryProps();
 
         // 2. 跨河正交水平木拱桥（底层桥面，严丝合缝衔接中庭西门土路与西岸草径）
@@ -385,37 +453,44 @@ export class OverworldController extends Component {
         bridgeNode.setPosition(-405, -18, 0);
         ArtLoader.applySprite(bridgeNode, 'prop_bridge_wood', 310, 126);
 
-        // 3. 核心正面正交手绘建筑
-        this._drawArtLandmark('主角农舍', 90, 96, 'bld_cottage', 220, 146, 82);
-        this._drawArtLandmark('室外灶棚', 385, 92, 'bld_kitchen_shed', 156, 124, 70);
-        this._drawArtLandmark('秘境石门', 85, 708, 'bld_dungeon_portal', 148, 158, 86);
-        this._drawArtLandmark('封印古碑', 385, 708, 'bld_seal_arch', 152, 164, 88);
+        // 3. 核心正面正交手绘建筑（三级国风铭牌体系：一级核心乌木金匾 / 二级器物走近浮现）
+        this._drawArtLandmark('主角农舍', 90, 96, 'bld_cottage', 220, 146, 82, 1);
+        this._drawArtLandmark('室外灶棚', 385, 92, 'bld_kitchen_shed', 156, 124, 70, 2);
+        // 北境镇印双阶圣坛：秘境石门 & 玄青镇魔封印古碑后退深居高台，远离石阶口，铭牌置于底座绝不顶破屏幕上沿
+        this._drawArtLandmark('秘境石门', 78, 728, 'bld_dungeon_portal', 146, 158, -86, 1);
+        this._drawArtLandmark('封印古碑', 392, 732, 'bld_seal_arch', 136, 174, -88, 1);
+        // 圣坛前庭两侧青石宫灯
+        this._placeProp(this._worldRoot, 'AltarLanternL', 'prop_altar_lantern', -20, 618, 52, 84);
+        this._placeProp(this._worldRoot, 'AltarLanternR', 'prop_altar_lantern', 490, 618, 52, 84);
 
-        // 出货箱（靠中庭东竹篱外侧摆放，完全不挡石板主路与东田木门）
-        this._drawArtLandmark('出货箱', 602, 108, 'prop_shipping_crate', 74, 68, 42);
+        // 方案 A：丰年出货木亭迁至东田西门与中庭东门石径交汇口黄金位（带遮雨茅草檐与青石底座）
+        this._drawArtLandmark('丰年出货亭', 706, 72, 'prop_shipping_pavilion', 124, 110, 64, 2);
 
-        // 南岸旧码头 / 出海帆船
+        // 西岸双林标志景观：西北幽篁竹海「听风竹亭」+ 西南十里桃坞雅匾
+        this._drawArtLandmark('幽篁竹海', -1025, 488, 'prop_bamboo_pavilion', 164, 142, 80, 1);
+        this._drawZonePlaque('十里桃坞', -845, -408);
+
+        // 南岸旧码头 / 出海帆船（二级近距显现）
         this._dockOldNode = this._uiNode('DockOld', this._worldRoot);
         this._dockOldNode.setPosition(115, -630, 0);
         ArtLoader.applySprite(this._dockOldNode, 'prop_old_dock', 240, 100);
-        const dockLbl1 = this._uiNode('Lbl', this._dockOldNode).addComponent(Label);
-        dockLbl1.node.setPosition(0, 58, 0);
-        dockLbl1.string = '南岸旧码头';
-        this._styleWorldLabel(dockLbl1, new Color(34, 46, 40, 255));
+        const dockPlaque1 = this._createPlaqueNode('南岸旧码头', 2);
+        dockPlaque1.parent = this._dockOldNode;
+        dockPlaque1.setPosition(0, 58, 0);
+        this._proximityLabels.push({ node: dockPlaque1, x: 115, y: -580 });
 
         this._dockSailNode = this._uiNode('DockSail', this._worldRoot);
         this._dockSailNode.setPosition(115, -610, 0);
         ArtLoader.applySprite(this._dockSailNode, 'prop_sail_boat', 164, 184);
-        const dockLbl2 = this._uiNode('Lbl', this._dockSailNode).addComponent(Label);
-        dockLbl2.node.setPosition(0, 96, 0);
-        dockLbl2.string = '南岸出海帆船';
-        this._styleWorldLabel(dockLbl2, new Color(22, 68, 64, 255));
+        const dockPlaque2 = this._createPlaqueNode('南岸出海帆船', 1);
+        dockPlaque2.parent = this._dockSailNode;
+        dockPlaque2.setPosition(0, 96, 0);
         this._dockSailNode.active = false;
 
-        // 4. 4 位常驻 NPC 沉稳驻岗
+        // 4. 4 位常驻 NPC 沉稳驻岗（玄墨移至圣坛东侧石灯旁迎客位，与石阶及古碑铭牌零重叠！）
         this._drawNpcArt('陆伯', 680, -195, 'npc_lubo', 52, 112);
         this._drawNpcArt('江老', 645, 425, 'npc_jianglao', 58, 112);
-        this._drawNpcArt('玄墨', 235, 612, 'npc_xuanmo', 48, 112);
+        this._drawNpcArt('玄墨', 438, 562, 'npc_xuanmo', 48, 112);
         this._drawNpcArt('阿棠', 315, -470, 'npc_atang', 54, 112);
 
         // 5. 三处水边手绘垂钓木桩与竹鱼篓素材
@@ -425,6 +500,7 @@ export class OverworldController extends Component {
 
         this._plotsLayer = this._uiNode('PlotsLayer', this._worldRoot);
         this._obstaclesLayer = this._uiNode('ObstaclesLayer', this._worldRoot);
+        this._groveLayer = this._uiNode('GroveForageLayer', this._worldRoot);
 
         this._buildPlayer();
 
@@ -491,8 +567,8 @@ export class OverworldController extends Component {
         // 中庭青石板地坪（精准对齐竹篱内院 x∈[-72,530], y∈[-246,178]）
         this._placeProp(layer, 'CourtyardStone', 'prop_courtyard_stone', 229, -34, 604, 426);
 
-        // 北境古石坛与宽石阶（对齐护墙碰撞 y∈[425,478] 与石阶通行口 x∈[145,335]）
-        this._placeProp(layer, 'SanctuaryAltar', 'prop_sanctuary_altar', 235, 592, 676, 444);
+        // 北境扩深双阶镇印古石坛（前庭纵深大幅拓宽，双圣物远离石阶）
+        this._placeProp(layer, 'SanctuaryAltar', 'prop_sanctuary_altar', 235, 610, 680, 506);
 
         // 东北灵泉荷塘（对齐荷塘碰撞椭圆 (975, 475), rx=282, ry=178；真鱼层位于其上）
         this._placeProp(layer, 'LotusPond', 'prop_lotus_pond', 975, 475, 610, 406);
@@ -537,6 +613,16 @@ export class OverworldController extends Component {
         this._placeProp(layer, 'WoodFenceWU', 'prop_fence_wood_v', 774, 125, 32, 210);
         this._placeProp(layer, 'WoodFenceWD', 'prop_fence_wood_v', 774, -255, 32, 282);
 
+        // 2.5 溪西中央灵壤梯田院原木围栏（过木桥正对，东门 y∈[-78, 32] 畅通，彻底避开左上角 HUD）
+        this._placeProp(layer, 'WestFenceN1', 'prop_fence_wood_h', -1115, 146, 255, 60);
+        this._placeProp(layer, 'WestFenceN2', 'prop_fence_wood_h', -865, 146, 255, 60);
+        this._placeProp(layer, 'WestFenceS1', 'prop_fence_wood_h', -1115, -188, 255, 60);
+        this._placeProp(layer, 'WestFenceS2', 'prop_fence_wood_h', -865, -188, 255, 60);
+        this._placeProp(layer, 'WestFenceW1', 'prop_fence_wood_v', -1236, 56, 30, 186);
+        this._placeProp(layer, 'WestFenceW2', 'prop_fence_wood_v', -1236, -104, 30, 186);
+        this._placeProp(layer, 'WestFenceEU', 'prop_fence_wood_v', -742, 92, 30, 122);
+        this._placeProp(layer, 'WestFenceED', 'prop_fence_wood_v', -742, -134, 30, 122);
+
         // 3. 河岸与海湾溪石芦苇丛（避开桥面与钓点，增强水岸手绘层次）
         const riverReeds: [number, number, number, boolean][] = [
             [-515, 138, 1.0, false],
@@ -554,25 +640,31 @@ export class OverworldController extends Component {
             this._placeProp(layer, `RiverReed_${idx}`, 'prop_river_reed_rock', x, y, Math.round(127 * sc), Math.round(120 * sc), 0, flip);
         });
 
-        // 4. 西岸与北缘国风古树（不挡开荒区与主路）
+        // 4. 少量点景古树（保留西缘与北缘古木，将西南让给十里桃坞、西北让给幽篁竹海）
         const trees: [number, number, number, boolean][] = [
-            [-640, 610, 1.05, false],
-            [-1160, 710, 0.95, true],
-            [-1355, 18, 1.0, false],
-            [-1350, -610, 0.96, true],
-            [-1085, -605, 0.86, false],
+            [-595, 645, 0.92, false],
+            [-1365, 12, 0.96, false],
+            [-1365, -645, 0.88, true],
         ];
         trees.forEach(([x, y, sc, flip], idx) => {
             this._placeProp(layer, `AncientTree_${idx}`, 'prop_tree_ancient', x, y, Math.round(240 * sc), Math.round(218 * sc), 0, flip);
         });
 
-        // 5. 北缘与东西边界国风翠竹林簇
+        // 5. 西北「幽篁竹海」成片错落青竹林 + 东/北边界翠竹掩映
         const bamboos: [number, number, number, boolean][] = [
-            [-1385, 690, 1.05, false],
-            [-1385, 420, 0.95, true],
-            [-925, 745, 1.0, false],
-            [-775, 745, 0.92, true],
-            [-155, 745, 0.96, false],
+            // 西北幽篁竹海主林群（外疏内幽，环抱听风竹亭与 5 处挖笋点，左上角仅作柔和背景透景）
+            [-1385, 710, 1.10, false],
+            [-1255, 735, 1.06, true],
+            [-1095, 740, 1.04, false],
+            [-925, 745, 1.05, true],
+            [-760, 740, 0.98, false],
+            [-1375, 510, 1.04, true],
+            [-1270, 455, 0.92, false],
+            [-1365, 310, 0.96, true],
+            [-675, 555, 0.95, true],
+            [-665, 345, 0.88, false],
+            // 圣坛两侧与东缘竹影
+            [-165, 745, 0.98, false],
             [635, 745, 1.02, true],
             [825, 755, 0.94, false],
             [1155, 750, 1.0, true],
@@ -589,12 +681,15 @@ export class OverworldController extends Component {
 
     private _rebuildPondFishSprites(): void {
         const stockedIds = GameApp.inst?.ready ? (GameApp.inst.saveData.farm.pondFishIds ?? []) : [];
-        // 即使尚未放养，荷塘里也保留 2 条野生锦鲤/荷塘鲫游动；放养后额外同池展示对应真鱼贴图
-        const artKeys: string[] = ['fish_lotus_koi', 'fish_lotus_crucian'];
-        for (const fid of stockedIds) {
-            artKeys.push(FISH_ID_TO_ART[fid] ?? 'fish_lotus_koi');
+        // 即使尚未放养，荷塘里也保留 3 尾纯正俯视锦鲤/荷塘鲫自然游弋；放养后同池加游
+        const speciesList: ('koi_red' | 'koi_gold' | 'crucian')[] = ['koi_red', 'koi_gold', 'crucian'];
+        for (let i = 0; i < stockedIds.length; i++) {
+            const fid = stockedIds[i];
+            if (fid.includes('koi') || fid.includes('dragon')) speciesList.push('koi_red');
+            else if (fid.includes('carp') || fid.includes('gold') || fid.includes('peach')) speciesList.push('koi_gold');
+            else speciesList.push('crucian');
         }
-        const sig = artKeys.join('|');
+        const sig = speciesList.join('|');
         if (sig === this._pondFishSig && this._pondFishViews.length > 0) return;
         this._pondFishSig = sig;
 
@@ -602,63 +697,123 @@ export class OverworldController extends Component {
         this._pondFishViews = [];
 
         const openSpots: [number, number][] = [
-            [975, 488], [945, 442], [1025, 468], [918, 508], [1040, 515], [980, 412],
+            [975, 488], [945, 442], [1025, 468], [925, 505], [1038, 505], [982, 422], [955, 476],
         ];
-        artKeys.forEach((artKey, idx) => {
+        speciesList.forEach((species, idx) => {
             const fn = this._uiNode(`PondFish_${idx}`, this._pondFishLayer);
-            const sizeW = artKey === 'fish_estuary_dragon' ? 52 : 42;
-            const sizeH = artKey === 'fish_brook_loach' ? 17 : 25;
+            const scale = species === 'crucian' ? 0.84 : (idx % 2 === 0 ? 1.0 : 0.90);
+            const totalW = Math.round(52 * scale);
+            const totalH = Math.round(29 * scale);
+            const bodyW = Math.round(totalW * 0.64);
+            const tailW = Math.round(totalW * 0.42);
 
-            // 水下柔和投影（增强鱼身浸在水中的层次感，不再像浮在水面的贴纸）
+            // 水下柔和投影（向水底偏移，增强水深通透感）
             const shadowNode = this._uiNode('Shadow', fn);
-            shadowNode.setPosition(-2, -7, 0);
+            shadowNode.setPosition(-2, -6, 0);
             const shadowGfx = shadowNode.addComponent(Graphics);
-            shadowGfx.fillColor = new Color(24, 72, 68, 56);
-            shadowGfx.ellipse(0, 0, sizeW * 0.38, sizeH * 0.28);
+            shadowGfx.fillColor = new Color(18, 66, 62, 52);
+            shadowGfx.ellipse(0, 0, totalW * 0.36, totalH * 0.22);
             shadowGfx.fill();
 
+            // 纯正 90° 俯视双节鱼体：头胸主躯干 + 尾柄旋转关节（彻底消除侧视图翻转穿帮）
             const bodyNode = this._uiNode('Body', fn);
-            ArtLoader.applySprite(bodyNode, artKey, sizeW, sizeH, () => {
-                const sp = bodyNode.getChildByName('ArtSprite')?.getComponent(Sprite);
-                if (sp) sp.color = new Color(214, 242, 238, 192);
+            const bodyArt = this._uiNode('BodyArt', bodyNode);
+            bodyArt.setPosition(totalW * 0.14, 0, 0);
+            ArtLoader.applySprite(bodyArt, `fish_top_${species}_body`, bodyW, totalH, () => {
+                const sp = bodyArt.getChildByName('ArtSprite')?.getComponent(Sprite);
+                if (sp) sp.color = new Color(224, 248, 244, 212);
+            });
+
+            const tailPivot = this._uiNode('TailPivot', bodyNode);
+            tailPivot.setPosition(-totalW * 0.14, 0, 0);
+            const tailArt = this._uiNode('TailArt', tailPivot);
+            tailArt.setPosition(-tailW * 0.44, 0, 0);
+            ArtLoader.applySprite(tailArt, `fish_top_${species}_tail`, tailW, totalH, () => {
+                const sp = tailArt.getChildByName('ArtSprite')?.getComponent(Sprite);
+                if (sp) sp.color = new Color(224, 248, 244, 204);
             });
 
             const [sx, sy] = openSpots[idx % openSpots.length];
-            const initAngle = (idx * 2.1) % (Math.PI * 2);
+            const initAngle = (idx * 2.05) % (Math.PI * 2);
             fn.setPosition(sx, sy, 0);
+            bodyNode.angle = initAngle * (180 / Math.PI);
             this._pondFishViews.push({
                 node: fn,
                 bodyNode,
+                tailPivot,
                 shadowGfx,
-                artKey,
+                species,
                 x: sx,
                 y: sy,
-                tx: sx + Math.cos(initAngle) * 70,
-                ty: sy + Math.sin(initAngle) * 35,
+                tx: sx + Math.cos(initAngle) * 65,
+                ty: sy + Math.sin(initAngle) * 38,
                 heading: initAngle,
-                curSpeed: 18 + (idx % 3) * 6,
-                targetSpeed: 28 + (idx % 3) * 8,
-                stateTimer: 1.2 + (idx % 4) * 0.7,
+                curSpeed: 16 + (idx % 3) * 5,
+                targetSpeed: 24 + (idx % 3) * 7,
+                stateTimer: 1.4 + (idx % 4) * 0.8,
                 resting: false,
-                visualFlipX: Math.cos(initAngle) < 0 ? -1 : 1,
-                wigglePhase: idx * 1.7,
-                curAlpha: 192,
-                rippleCooldown: 1.0 + idx * 0.6,
+                wigglePhase: idx * 1.9,
+                rippleCooldown: 1.2 + idx * 0.7,
             });
         });
     }
 
-    private _styleWorldLabel(lbl: Label, color: Color): void {
-        lbl.fontSize = 14;
-        lbl.lineHeight = 18;
-        lbl.isBold = true;
-        lbl.color = color;
-        const outline = lbl.node.getComponent(LabelOutline) ?? lbl.node.addComponent(LabelOutline);
-        outline.color = new Color(252, 248, 236, 240);
-        outline.width = 2.2;
+    /** V10 三级国风世界铭牌：1=核心乌木金匾 / 2=功能器物近距气泡 / 3=NPC宣纸名签 */
+    private _createPlaqueNode(title: string, tier: 1 | 2 | 3): Node {
+        const p = new Node(`Plaque_${title}`);
+        p.layer = Layers.Enum.UI_2D;
+        const charCount = title.length;
+        const w = Math.max(54, charCount * 15 + 22);
+        const h = tier === 1 ? 26 : 23;
+        p.addComponent(UITransform).setContentSize(w, h);
+        const g = p.addComponent(Graphics);
+        if (tier === 1) {
+            g.fillColor = new Color(28, 46, 42, 224);
+            g.strokeColor = new Color(224, 192, 118, 240);
+            g.lineWidth = 1.6;
+            g.roundRect(-w / 2, -h / 2, w, h, 7);
+            g.fill();
+            g.stroke();
+        } else if (tier === 2) {
+            g.fillColor = new Color(46, 38, 30, 212);
+            g.strokeColor = new Color(218, 186, 128, 220);
+            g.lineWidth = 1.3;
+            g.roundRect(-w / 2, -h / 2, w, h, 10);
+            g.fill();
+            g.stroke();
+        } else {
+            g.fillColor = new Color(248, 240, 220, 232);
+            g.strokeColor = new Color(142, 106, 68, 225);
+            g.lineWidth = 1.4;
+            g.roundRect(-w / 2, -h / 2, w, h, 9);
+            g.fill();
+            g.stroke();
+        }
+        const lbl = this._uiNode('Lbl', p).addComponent(Label);
+        lbl.string = title;
+        lbl.fontSize = tier === 1 ? 13 : 12;
+        lbl.lineHeight = 16;
+        lbl.isBold = tier === 1;
+        lbl.color = tier === 3 ? new Color(48, 38, 28, 255) : new Color(252, 245, 226, 255);
+        return p;
     }
 
-    private _drawArtLandmark(title: string, x: number, y: number, artKey: string, w: number, h: number, lblOffsetY: number): void {
+    private _drawZonePlaque(title: string, x: number, y: number): void {
+        const p = this._createPlaqueNode(title, 1);
+        p.parent = this._worldRoot;
+        p.setPosition(x, y, 0);
+    }
+
+    private _drawArtLandmark(
+        title: string,
+        x: number,
+        y: number,
+        artKey: string,
+        w: number,
+        h: number,
+        lblOffsetY: number,
+        tier: 1 | 2 = 1
+    ): void {
         const n = this._uiNode(`ArtLandmark_${artKey}`, this._worldRoot);
         n.setPosition(x, y, 0);
         // 双层柔和接地投影：消除建筑贴地漂浮与发白感
@@ -671,10 +826,13 @@ export class OverworldController extends Component {
         sg.fill();
         const body = this._uiNode('ArtBody', n);
         ArtLoader.applySprite(body, artKey, w, h);
-        const lbl = this._uiNode('Lbl', n).addComponent(Label);
-        lbl.node.setPosition(0, lblOffsetY, 0);
-        lbl.string = title;
-        this._styleWorldLabel(lbl, new Color(34, 46, 40, 255));
+        const plaque = this._createPlaqueNode(title, tier);
+        plaque.parent = n;
+        plaque.setPosition(0, lblOffsetY, 0);
+        if (tier === 2) {
+            plaque.active = false;
+            this._proximityLabels.push({ node: plaque, x, y });
+        }
     }
 
     private _drawNpcArt(title: string, x: number, y: number, artKey: string, w: number, h: number): void {
@@ -686,10 +844,9 @@ export class OverworldController extends Component {
         sg.fill();
         const body = this._uiNode('NpcBody', n);
         ArtLoader.applySprite(body, artKey, w, h);
-        const lbl = this._uiNode('Lbl', n).addComponent(Label);
-        lbl.node.setPosition(0, h * 0.56, 0);
-        lbl.string = title;
-        this._styleWorldLabel(lbl, new Color(30, 44, 38, 255));
+        const plaque = this._createPlaqueNode(title, 3);
+        plaque.parent = n;
+        plaque.setPosition(0, h * 0.58, 0);
     }
 
     private _drawFishingSpotArt(x: number, y: number): void {
@@ -813,36 +970,30 @@ export class OverworldController extends Component {
             let view = this._plotNodes.get(plot.plotId);
             if (!view) {
                 const root = this._uiNode(`Plot_${plot.plotId}`, this._plotsLayer);
+                const soilNode = this._uiNode('SoilArt', root);
                 const gfx = root.addComponent(Graphics);
                 const cropNode = this._uiNode('CropArt', root);
-                cropNode.setPosition(0, 8, 0);
+                cropNode.setPosition(0, 10, 0);
                 const lblNode = this._uiNode('Lbl', root);
                 lblNode.setPosition(0, -34, 0);
                 const lbl = lblNode.addComponent(Label);
                 lbl.fontSize = 12;
                 lbl.lineHeight = 15;
                 lbl.color = new Color(34, 48, 42, 235);
-                view = { root, gfx, lbl, cropNode, cropKey: '' };
+                view = { root, gfx, soilNode, soilKey: '', lbl, cropNode, cropKey: '' };
                 this._plotNodes.set(plot.plotId, view);
             }
             view.root.setPosition(coord.x, coord.y, 0);
 
+            const watered = FarmSystem.inst.isWateredToday(plot);
+            const desiredSoil = watered ? 'prop_plot_wet' : 'prop_plot_dry';
+            if (view.soilKey !== desiredSoil) {
+                view.soilKey = desiredSoil;
+                view.soilNode.removeAllChildren();
+                ArtLoader.applySprite(view.soilNode, desiredSoil, 86, 64);
+            }
             const g = view.gfx;
             g.clear();
-            const watered = FarmSystem.inst.isWateredToday(plot);
-            g.fillColor = watered ? new Color(118, 86, 60, 245) : new Color(166, 128, 92, 240);
-            g.strokeColor = new Color(96, 70, 48, 210);
-            g.lineWidth = 1.8;
-            g.roundRect(-36, -27, 72, 54, 8);
-            g.fill();
-            g.stroke();
-            g.strokeColor = watered ? new Color(92, 64, 42, 130) : new Color(138, 102, 70, 125);
-            g.lineWidth = 1.3;
-            for (const ry of [-12, 0, 12]) {
-                g.moveTo(-24, ry);
-                g.lineTo(24, ry);
-            }
-            g.stroke();
 
             if (!plot.plantId) {
                 view.lbl.string = '';
@@ -919,6 +1070,66 @@ export class OverworldController extends Component {
             }
             node.active = true;
         }
+
+        // V10 刷新西北幽篁竹海（四季动态竹笋破土点：春雨全刷 5 处，晴春 4 处，冬雪 3 处）
+        const curDate = app.time.getDate();
+        const curSeason = curDate.season;
+        const maxShoots = curSeason === 'spring'
+            ? (app.time.weather === 'rainy' ? 5 : 4)
+            : curSeason === 'winter' ? 3 : 2;
+        const shootArt = curSeason === 'winter' ? 'prop_bamboo_shoot_winter' : 'prop_bamboo_shoot_spring';
+
+        BAMBOO_SHOOT_SPOTS.forEach((spot, idx) => {
+            let entry = this._bambooShootNodes.get(spot.id);
+            if (!entry) {
+                const root = this._uiNode(`BambooShoot_${spot.id}`, this._groveLayer);
+                root.setPosition(spot.x, spot.y, 0);
+                const sg = this._uiNode('Shadow', root).addComponent(Graphics);
+                sg.fillColor = new Color(24, 42, 30, 56);
+                sg.ellipse(0, -18, 22, 7);
+                sg.fill();
+                const artNode = this._uiNode('Art', root);
+                entry = { root, artNode, artKey: '' };
+                this._bambooShootNodes.set(spot.id, entry);
+            }
+            const available = idx < maxShoots && !FarmSystem.inst.isGroveNodeForagedToday(spot.id);
+            entry.root.active = available;
+            if (available && entry.artKey !== shootArt) {
+                entry.artKey = shootArt;
+                entry.artNode.removeAllChildren();
+                ArtLoader.applySprite(entry.artNode, shootArt, Math.round(52 * spot.scale), Math.round(56 * spot.scale));
+            }
+        });
+
+        // V10 刷新西南十里桃坞（6 株四季动态灵桃树：春盛花 / 夏秋挂果 / 冬覆雪）
+        const peachArt = curSeason === 'spring'
+            ? 'prop_peach_spring'
+            : (curSeason === 'summer' || curSeason === 'autumn')
+            ? 'prop_peach_fruit'
+            : 'prop_peach_winter';
+
+        for (const tree of PEACH_TREE_SPOTS) {
+            let entry = this._peachTreeNodes.get(tree.id);
+            if (!entry) {
+                const root = this._uiNode(`PeachTree_${tree.id}`, this._groveLayer);
+                root.setPosition(tree.x, tree.y, 0);
+                const sg = this._uiNode('Shadow', root).addComponent(Graphics);
+                sg.fillColor = new Color(28, 36, 30, 52);
+                sg.ellipse(0, -68 * tree.scale, 64 * tree.scale, 18 * tree.scale);
+                sg.fill();
+                const artNode = this._uiNode('Art', root);
+                if (tree.flip) artNode.setScale(-1, 1, 1);
+                entry = { root, artNode, artKey: '', shakeTimer: 0 };
+                this._peachTreeNodes.set(tree.id, entry);
+            }
+            const foraged = FarmSystem.inst.isGroveNodeForagedToday(tree.id);
+            const desiredArt = (foraged && peachArt === 'prop_peach_fruit') ? 'prop_tree_ancient' : peachArt;
+            if (entry.artKey !== desiredArt) {
+                entry.artKey = desiredArt;
+                entry.artNode.removeAllChildren();
+                ArtLoader.applySprite(entry.artNode, desiredArt, Math.round(186 * tree.scale), Math.round(170 * tree.scale));
+            }
+        }
     }
 
     private _getPlotCoord(plotId: number): { x: number; y: number } {
@@ -991,13 +1202,14 @@ export class OverworldController extends Component {
                 // 4. 核心建筑实体碰撞
                 if (hitBox(px, py, -16, 30, 196, 168)) return false;      // 主角农舍
                 if (hitBox(px, py, 310, 32, 460, 158)) return false;      // 室外灶棚
-                if (hitBox(px, py, 18, 650, 152, 770)) return false;      // 秘境石门（仅底座实体）
-                if (hitBox(px, py, 318, 650, 452, 770)) return false;     // 封印古碑（仅底座实体）
-                if (hitBox(px, py, 568, 78, 636, 138)) return false;      // 出货箱
+                if (hitBox(px, py, 10, 672, 146, 795)) return false;      // 秘境石门（后退至高台）
+                if (hitBox(px, py, 326, 672, 458, 795)) return false;     // 封印古碑（后退至高台）
+                if (hitBox(px, py, 654, 34, 756, 114)) return false;      // 丰年出货木亭（方案A东田口）
+                if (hitBox(px, py, -1095, 438, -955, 535)) return false;  // 幽篁竹海·听风竹亭
 
                 // 5. 北境古石坛前护墙（中段宽石阶 x in [140, 330] 全程畅通直达台面）
-                if (hitBox(px, py, -95, 435, 140, 565)) return false;
-                if (hitBox(px, py, 330, 435, 565, 565)) return false;
+                if (hitBox(px, py, -95, 412, 140, 520)) return false;
+                if (hitBox(px, py, 330, 412, 565, 520)) return false;
 
                 // 6. 中庭手绘竹篱围栏碰撞（四面宽敞大门畅通）
                 if (hitBox(px, py, -105, 178, 165, 224)) return false;    // 北竹篱左
@@ -1015,6 +1227,13 @@ export class OverworldController extends Component {
                 if (hitBox(px, py, 1310, -395, 1355, 228)) return false;  // 东田东栅栏
                 if (hitBox(px, py, 752, 22, 795, 228)) return false;      // 东田西栅栏上
                 if (hitBox(px, py, 752, -395, 795, -115)) return false;   // 东田西栅栏下
+
+                // 8. 溪西灵壤梯田院原木栅栏碰撞（东面大门洞 y in [-78, 32] 正对木拱桥畅通）
+                if (hitBox(px, py, -1248, 126, -728, 164)) return false;  // 西田北栅栏
+                if (hitBox(px, py, -1248, -206, -728, -168)) return false;// 西田南栅栏
+                if (hitBox(px, py, -1254, -206, -1218, 164)) return false;// 西田西栅栏
+                if (hitBox(px, py, -760, 32, -724, 164)) return false;    // 西田东栅栏上
+                if (hitBox(px, py, -760, -206, -724, -78)) return false;  // 西田东栅栏下
 
                 return true;
             };
@@ -1079,91 +1298,104 @@ export class OverworldController extends Component {
     private _stepAmbientFx(dt: number): void {
         this._ambientTime += dt;
 
-        // 1. 河流北向南柔和曲线流水丝带 + 碎光波纹 + 海湾缓浪 + 荷塘鱼跃涟漪
+        // 1. V10 丝滑三层水韵溪流（高采样平滑水光绸带 + 桥墩/岸石呼吸水沫 + 海湾缓浪）
         if (this._waterFxGfx) {
             const wg = this._waterFxGfx;
             wg.clear();
 
-            // 1A. 20 股错落水彩丝带流纹（沿河道 7 点平滑弯曲，首尾自然渐隐 + 双层柔光描边）
-            const spanY = 1520;
-            const ribbonCount = 20;
+            // 1A. 双层差速丝滑水光流纹（14 段高采样平滑样条 + 沿线钟形 Alpha 渐隐，彻底消除硬折线与断头感）
+            const spanY = 1540;
+            const ribbonCount = 14;
             for (let i = 0; i < ribbonCount; i++) {
-                const lane = -0.34 + ((i * 7) % 5) * 0.17 + Math.sin(i * 1.9) * 0.03;
-                const speed = 34 + (i % 5) * 6.5;
-                const segLen = 72 + (i % 4) * 16;
+                const lane = -0.32 + ((i * 3) % 5) * 0.16 + Math.sin(i * 1.7) * 0.035;
+                const isDeepLayer = i % 2 === 0;
+                const speed = isDeepLayer ? (24 + (i % 3) * 4) : (38 + (i % 4) * 5);
+                const segLen = isDeepLayer ? 150 : 110;
                 const travel = (this._ambientTime * speed + i * (spanY / ribbonCount)) % spanY;
-                const headY = 785 - travel;
+                const headY = 790 - travel;
                 const tailY = headY + segLen;
-                // 生命周期平滑淡入淡出（避免首尾突兀出现/消失）
                 const lifeFrac = travel / spanY;
-                const edgeFade = Math.min(1, lifeFrac * 10, (1 - lifeFrac) * 10);
-                const breathe = 0.68 + 0.32 * Math.sin(this._ambientTime * 1.6 + i * 1.3);
+                const edgeFade = Math.min(1, lifeFrac * 9, (1 - lifeFrac) * 9);
+                const breathe = 0.72 + 0.28 * Math.sin(this._ambientTime * 1.15 + i * 1.4);
                 const baseAlpha = edgeFade * breathe;
-                if (baseAlpha <= 0.04) continue;
+                if (baseAlpha <= 0.05) continue;
 
-                const steps = 6;
+                const steps = 14;
                 const ptsX: number[] = [];
                 const ptsY: number[] = [];
                 for (let s = 0; s <= steps; s++) {
                     const f = s / steps;
                     const py = tailY + (headY - tailY) * f;
                     const [rl, rr] = getRiverBounds(py);
-                    const sway = Math.sin(this._ambientTime * 1.35 + py * 0.015 + i * 0.9) * 4.5;
-                    const px = (rl + rr) * 0.5 + (rr - rl) * 0.5 * lane + sway;
+                    const sway = Math.sin(this._ambientTime * 0.95 + py * 0.011 + i * 0.85) * 3.8;
+                    const px = (rl + rr) * 0.5 + (rr - rl) * 0.48 * lane + sway;
                     ptsX.push(px);
                     ptsY.push(py);
                 }
 
-                // 外层柔和水光带
-                wg.strokeColor = new Color(224, 250, 246, Math.floor(baseAlpha * 68));
-                wg.lineWidth = 5.2;
-                wg.moveTo(ptsX[0], ptsY[0]);
-                for (let s = 1; s <= steps; s++) wg.lineTo(ptsX[s], ptsY[s]);
-                wg.stroke();
-
-                // 内层中段细丝高光（仅绘制中间 60%，自然收尖）
-                wg.strokeColor = new Color(246, 255, 253, Math.floor(baseAlpha * 118));
-                wg.lineWidth = 1.8;
-                wg.moveTo(ptsX[1], ptsY[1]);
-                for (let s = 2; s <= steps - 1; s++) wg.lineTo(ptsX[s], ptsY[s]);
-                wg.stroke();
+                // 分段按钟形曲线 sin(f*PI) 绘制渐隐水光带，首尾自然融化在水中
+                for (let s = 0; s < steps; s++) {
+                    const midF = (s + 0.5) / steps;
+                    const bell = Math.sin(midF * Math.PI);
+                    const aOuter = Math.floor(baseAlpha * bell * (isDeepLayer ? 42 : 52));
+                    if (aOuter >= 4) {
+                        wg.strokeColor = new Color(224, 252, 248, aOuter);
+                        wg.lineWidth = (isDeepLayer ? 10.5 : 6.4) * (0.45 + 0.55 * bell);
+                        wg.moveTo(ptsX[s], ptsY[s]);
+                        wg.lineTo(ptsX[s + 1], ptsY[s + 1]);
+                        wg.stroke();
+                    }
+                    if (!isDeepLayer && bell > 0.35) {
+                        const aInner = Math.floor(baseAlpha * bell * bell * 78);
+                        if (aInner >= 5) {
+                            wg.strokeColor = new Color(248, 255, 254, aInner);
+                            wg.lineWidth = 2.0 * bell;
+                            wg.moveTo(ptsX[s], ptsY[s]);
+                            wg.lineTo(ptsX[s + 1], ptsY[s + 1]);
+                            wg.stroke();
+                        }
+                    }
+                }
             }
 
-            // 1B. 河面随波轻漂的柔和反光碎影（平滑呼吸显隐，替代生硬竖椭圆）
-            for (let i = 0; i < 16; i++) {
-                const cycle = (this._ambientTime * (28 + (i % 4) * 7) + i * 95) % 1480;
-                const wy = 760 - cycle;
-                const [rl, rr] = getRiverBounds(wy);
-                const frac = 0.22 + ((i * 41) % 56) / 100;
-                const wx = rl + (rr - rl) * frac + Math.sin(this._ambientTime * 1.5 + i * 2.1) * 4;
-                const twinkle = Math.max(0, Math.sin(this._ambientTime * 2.2 + i * 1.7));
-                if (twinkle < 0.15) continue;
-                const a = Math.floor(twinkle * twinkle * 115);
-                wg.fillColor = new Color(246, 255, 253, a);
-                wg.ellipse(wx, wy, 6.5, 2.2);
-                wg.fill();
+            // 1B. 木拱桥桥墩下方柔和分流泡沫 + 溪畔顽石呼吸水纹
+            const foamSpots: [number, number, number][] = [
+                [-442, -52, 16], [-368, -56, 18], [-495, 118, 12], [-285, 138, 11],
+                [-485, -162, 12], [-268, -182, 11],
+            ];
+            for (let fi = 0; fi < foamSpots.length; fi++) {
+                const [fx, fy, fr] = foamSpots[fi];
+                const prog = (this._ambientTime * 0.42 + fi * 0.19) % 1;
+                const rad = 5 + prog * fr;
+                const alpha = Math.floor(Math.sin(prog * Math.PI) * 76);
+                if (alpha > 4) {
+                    wg.strokeColor = new Color(242, 255, 252, alpha);
+                    wg.lineWidth = 1.6;
+                    wg.ellipse(fx, fy - prog * 14, rad, rad * 0.46);
+                    wg.stroke();
+                }
             }
 
             // 1C. 南岸海湾柔和拍岸弧浪（随潮汐缓缓向沙滩推进并消散）
             for (let wi = 0; wi < 5; wi++) {
-                const wavePhase = (this._ambientTime * 0.28 + wi * 0.23) % 1;
-                const alpha = Math.floor(Math.sin(wavePhase * Math.PI) * 105);
-                if (alpha <= 5) continue;
-                const cx = -320 + wi * 340 + Math.sin(this._ambientTime * 0.6 + wi) * 16;
-                const baseY = -742 + wavePhase * 34 + (wi % 2) * 12;
-                wg.strokeColor = new Color(240, 253, 252, alpha);
-                wg.lineWidth = 2.2;
-                wg.moveTo(cx - 56, baseY - 4);
-                wg.quadraticCurveTo(cx, baseY + 8, cx + 56, baseY - 4);
+                const wavePhase = (this._ambientTime * 0.24 + wi * 0.21) % 1;
+                const alpha = Math.floor(Math.sin(wavePhase * Math.PI) * 86);
+                if (alpha <= 4) continue;
+                const cx = -320 + wi * 340 + Math.sin(this._ambientTime * 0.5 + wi) * 14;
+                const baseY = -742 + wavePhase * 32 + (wi % 2) * 10;
+                wg.strokeColor = new Color(242, 254, 252, alpha);
+                wg.lineWidth = 2.4;
+                wg.moveTo(cx - 58, baseY - 4);
+                wg.quadraticCurveTo(cx, baseY + 8, cx + 58, baseY - 4);
                 wg.stroke();
             }
 
             // 1D. 三处钓点水面双圈柔和涟漪提示
             for (const [rx, ry] of [[-238, 290], [835, 395], [-235, -355]]) {
                 for (let ring = 0; ring < 2; ring++) {
-                    const prog = ((this._ambientTime * 0.52 + ring * 0.5) % 1);
+                    const prog = ((this._ambientTime * 0.48 + ring * 0.5) % 1);
                     const rr = 8 + prog * 22;
-                    const alpha = Math.max(0, Math.floor(Math.sin(prog * Math.PI) * 140));
+                    const alpha = Math.max(0, Math.floor(Math.sin(prog * Math.PI) * 120));
                     wg.strokeColor = new Color(238, 253, 250, alpha);
                     wg.lineWidth = 1.5;
                     wg.ellipse(rx, ry, rr, rr * 0.52);
@@ -1176,126 +1408,111 @@ export class OverworldController extends Component {
                 rp.life -= dt;
                 if (rp.life <= 0) continue;
                 const prog = 1 - rp.life / rp.maxLife;
-                rp.r = 5 + prog * rp.maxR;
-                const a = Math.floor((1 - prog) * (1 - prog) * 125);
-                wg.strokeColor = new Color(236, 252, 248, a);
-                wg.lineWidth = 1.4;
+                rp.r = 4 + prog * rp.maxR;
+                const a = Math.floor((1 - prog) * (1 - prog) * 105);
+                wg.strokeColor = new Color(238, 254, 250, a);
+                wg.lineWidth = 1.3;
                 wg.ellipse(rp.x, rp.y, rp.r, rp.r * 0.56);
                 wg.stroke();
             }
             this._pondRipples = this._pondRipples.filter((rp) => rp.life > 0);
         }
 
-        // 2. 东北灵泉荷塘真实游鱼自然巡游 AI（缓游-悬停-摆尾加速、平滑转向、钻入荷叶下方自动淡化）
+        // 2. V10 东北灵泉荷塘纯正 90° 俯视双节锦鲤自然巡游（360°平滑弧形转向 + 真实S形摆尾 + 荷叶前景遮罩下自然穿梭）
         const pondCx = 975;
         const pondCy = 475;
-        const pondRx = 188;
-        const pondRy = 112;
-        const lotusPads: [number, number, number][] = [
-            [pondCx - 95, pondCy + 35, 68],
-            [pondCx + 98, pondCy + 42, 72],
-            [pondCx - 68, pondCy - 62, 58],
-            [pondCx + 78, pondCy - 62, 70],
-        ];
+        const pondRx = 186;
+        const pondRy = 110;
 
         for (const f of this._pondFishViews) {
             f.stateTimer -= dt;
             f.rippleCooldown -= dt;
 
             const distToTarget = Math.hypot(f.tx - f.x, f.ty - f.y);
-            if (f.stateTimer <= 0 || distToTarget < 18) {
-                if (!f.resting && Math.random() < 0.34) {
-                    // 短暂悬停慢漂
+            if (f.stateTimer <= 0 || distToTarget < 24) {
+                if (!f.resting && Math.random() < 0.30) {
+                    // 悠然滑行悬停
                     f.resting = true;
-                    f.targetSpeed = 5 + Math.random() * 5;
-                    f.stateTimer = 0.9 + Math.random() * 1.4;
+                    f.targetSpeed = 6 + Math.random() * 5;
+                    f.stateTimer = 1.1 + Math.random() * 1.5;
                 } else {
-                    // 挑选新的自然游向目标点（优先落在荷塘开阔水区，避免反复贴岸）
                     f.resting = false;
-                    let bestX = pondCx;
-                    let bestY = pondCy;
-                    for (let tries = 0; tries < 6; tries++) {
-                        const a = Math.random() * Math.PI * 2;
-                        const rad = 0.25 + Math.random() * 0.72;
-                        const cx = pondCx + Math.cos(a) * pondRx * rad;
-                        const cy = pondCy + Math.sin(a) * pondRy * rad;
-                        const inLotus = lotusPads.some(([lx, ly, lr]) => Math.hypot(cx - lx, cy - ly) < lr * 0.72);
-                        if (!inLotus || tries === 5) {
-                            bestX = cx;
-                            bestY = cy;
-                            break;
-                        }
-                    }
-                    f.tx = bestX;
-                    f.ty = bestY;
-                    const dart = Math.random() < 0.38;
-                    f.targetSpeed = dart ? (44 + Math.random() * 16) : (20 + Math.random() * 14);
-                    f.stateTimer = dart ? (1.4 + Math.random() * 1.1) : (2.2 + Math.random() * 2.0);
-                    if (dart && f.rippleCooldown <= 0 && f.curAlpha > 120) {
-                        f.rippleCooldown = 1.6;
-                        this._pondRipples.push({ x: f.x, y: f.y, r: 5, maxR: 22, life: 0.95, maxLife: 0.95 });
+                    const a = Math.random() * Math.PI * 2;
+                    const rad = 0.20 + Math.random() * 0.64;
+                    f.tx = pondCx + Math.cos(a) * pondRx * rad;
+                    f.ty = pondCy + Math.sin(a) * pondRy * rad;
+                    const dart = Math.random() < 0.32;
+                    f.targetSpeed = dart ? (38 + Math.random() * 14) : (18 + Math.random() * 12);
+                    f.stateTimer = dart ? (1.6 + Math.random() * 1.2) : (2.6 + Math.random() * 2.2);
+                    if (dart && f.rippleCooldown <= 0) {
+                        f.rippleCooldown = 2.0;
+                        this._pondRipples.push({ x: f.x, y: f.y, r: 4, maxR: 20, life: 1.0, maxLife: 1.0 });
                     }
                 }
             }
 
-            // 平滑角速度转向目标点（绝不瞬间折角）
-            const desiredHeading = Math.atan2(f.ty - f.y, f.tx - f.x);
-            let diff = desiredHeading - f.heading;
-            while (diff > Math.PI) diff -= Math.PI * 2;
-            while (diff < -Math.PI) diff += Math.PI * 2;
-            const maxTurn = (f.resting ? 0.9 : 1.85) * dt;
-            f.heading += Math.max(-maxTurn, Math.min(maxTurn, diff));
-
-            // 速度平滑过渡
-            f.curSpeed += (f.targetSpeed - f.curSpeed) * Math.min(1, dt * 2.6);
-            f.x += Math.cos(f.heading) * f.curSpeed * dt;
-            f.y += Math.sin(f.heading) * f.curSpeed * dt;
-
-            // 柔性地把鱼限制在荷塘内椭圆水域里，不撞石岸
+            // 提前预判池岸弧形回转（norm > 0.72 时平滑转向池心，彻底告别贴墙抽搐！）
             const nx = (f.x - pondCx) / pondRx;
             const ny = (f.y - pondCy) / pondRy;
             const norm = Math.hypot(nx, ny);
-            if (norm > 0.98) {
-                f.x = pondCx + (nx / norm) * pondRx * 0.96;
-                f.y = pondCy + (ny / norm) * pondRy * 0.96;
-                f.tx = pondCx + (Math.random() - 0.5) * 140;
-                f.ty = pondCy + (Math.random() - 0.5) * 80;
+            let desiredHeading = Math.atan2(f.ty - f.y, f.tx - f.x);
+            if (norm > 0.72) {
+                const inwardHeading = Math.atan2(pondCy - f.y, pondCx - f.x);
+                const blend = Math.min(1, (norm - 0.72) / 0.24);
+                let inDiff = inwardHeading - desiredHeading;
+                while (inDiff > Math.PI) inDiff -= Math.PI * 2;
+                while (inDiff < -Math.PI) inDiff += Math.PI * 2;
+                desiredHeading += inDiff * blend;
+            }
+
+            let diff = desiredHeading - f.heading;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            const maxTurn = (f.resting ? 0.85 : 1.65) * dt;
+            f.heading += Math.max(-maxTurn, Math.min(maxTurn, diff));
+
+            // 速度平滑过渡
+            f.curSpeed += (f.targetSpeed - f.curSpeed) * Math.min(1, dt * 2.4);
+            f.x += Math.cos(f.heading) * f.curSpeed * dt;
+            f.y += Math.sin(f.heading) * f.curSpeed * dt;
+
+            // 极端安全钳位
+            const nx2 = (f.x - pondCx) / pondRx;
+            const ny2 = (f.y - pondCy) / pondRy;
+            const norm2 = Math.hypot(nx2, ny2);
+            if (norm2 > 0.96) {
+                f.x = pondCx + (nx2 / norm2) * pondRx * 0.95;
+                f.y = pondCy + (ny2 / norm2) * pondRy * 0.95;
             }
 
             f.node.setPosition(f.x, f.y, 0);
 
-            // 平滑左右翻身过渡（消除 1 帧瞬间镜像抽搐）+ 随游速联动的鱼身摆尾律动
-            const vx = Math.cos(f.heading);
-            const vy = Math.sin(f.heading);
-            const targetFlip = vx < -0.12 ? -1 : vx > 0.12 ? 1 : (f.visualFlipX < 0 ? -1 : 1);
-            f.visualFlipX += (targetFlip - f.visualFlipX) * Math.min(1, dt * 7.5);
-            const safeScaleX = Math.abs(f.visualFlipX) < 0.18 ? (f.visualFlipX < 0 ? -0.18 : 0.18) : f.visualFlipX;
-
-            f.wigglePhase += dt * (3.2 + f.curSpeed * 0.17);
-            const wiggle = Math.sin(f.wigglePhase);
-            const wiggleAmp = Math.min(1, f.curSpeed / 36);
-            f.bodyNode.setScale(safeScaleX * (1 + wiggle * 0.03 * wiggleAmp), 1 - wiggle * 0.045 * wiggleAmp, 1);
-
-            const pitchDeg = Math.atan2(vy, Math.abs(vx) + 0.35) * (180 / Math.PI) * 0.42;
-            const swayDeg = wiggle * (2.5 + 3.5 * wiggleAmp);
-            f.bodyNode.angle = (safeScaleX >= 0 ? pitchDeg : -pitchDeg) + swayDeg;
-
-            // 经过荷花/荷叶下方时柔和淡化为水下剪影，彻底消除“鱼飘在荷花上面”的穿模感
-            let underPad = false;
-            for (const [lx, ly, lr] of lotusPads) {
-                if (Math.hypot(f.x - lx, f.y - ly) < lr) {
-                    underPad = true;
-                    break;
-                }
-            }
-            const targetAlpha = underPad ? 58 : 194;
-            f.curAlpha += (targetAlpha - f.curAlpha) * Math.min(1, dt * 5.2);
-            const sp = f.bodyNode.getChildByName('ArtSprite')?.getComponent(Sprite);
-            if (sp) {
-                sp.color = new Color(214, 242, 238, Math.round(f.curAlpha));
-            }
+            // 360° 纯俯视朝向 + 真实双节 S 形摆尾（绝不压扁翻转！）
+            const speedRatio = Math.min(1, f.curSpeed / 38);
+            f.wigglePhase += dt * (2.8 + speedRatio * 6.8);
+            const tailSwing = Math.sin(f.wigglePhase) * (10 + speedRatio * 20);
+            const bodySway = Math.sin(f.wigglePhase - 0.75) * (2.2 + speedRatio * 3.5);
+            f.bodyNode.angle = f.heading * (180 / Math.PI) + bodySway;
+            f.tailPivot.angle = tailSwing;
             if (f.shadowGfx?.node) {
-                f.shadowGfx.node.active = f.curAlpha > 95;
+                f.shadowGfx.node.angle = f.heading * (180 / Math.PI);
+            }
+        }
+
+        // 2.5 更新二级功能器物铭牌（走近 220px 自动浮现，平时隐藏保持画面洁净）
+        for (const pl of this._proximityLabels) {
+            const d = Math.hypot(pl.x - this._playerPos.x, pl.y - this._playerPos.y);
+            pl.node.active = d < 220;
+        }
+
+        // 2.6 更新十里桃坞桃树采摘晃动动画
+        for (const entry of this._peachTreeNodes.values()) {
+            if (entry.shakeTimer > 0) {
+                entry.shakeTimer = Math.max(0, entry.shakeTimer - dt);
+                const amp = (entry.shakeTimer / 0.45) * 6.5;
+                entry.artNode.angle = Math.sin(entry.shakeTimer * 36) * amp;
+            } else if (entry.artNode.angle !== 0) {
+                entry.artNode.angle = 0;
             }
         }
 
@@ -1332,6 +1549,56 @@ export class OverworldController extends Component {
             }
         }
         this._smokePuffs = this._smokePuffs.filter((s) => s.life > 0);
+
+        // 4.5 V10 西岸双林漫天落英（春季桃林）与幽篁飘叶粒子
+        this._groveParticleTimer -= dt;
+        if (this._groveParticleTimer <= 0 && this._groveParticles.length < 22) {
+            this._groveParticleTimer = 0.28;
+            const curSeason = GameApp.inst?.ready ? GameApp.inst.time.getDate().season : 'spring';
+            // 西南十里桃坞春季飘落桃花瓣
+            if (curSeason === 'spring') {
+                const t = PEACH_TREE_SPOTS[Math.floor(Math.random() * PEACH_TREE_SPOTS.length)];
+                this._groveParticles.push({
+                    x: t.x + (Math.random() - 0.5) * 140,
+                    y: t.y + 20 + Math.random() * 60,
+                    vx: 10 + Math.random() * 14,
+                    vy: -(16 + Math.random() * 14),
+                    rot: Math.random() * Math.PI * 2,
+                    life: 3.4,
+                    maxLife: 3.4,
+                    kind: 'petal',
+                });
+            }
+            // 西北幽篁竹海常年飘落竹叶
+            this._groveParticles.push({
+                x: -1290 + Math.random() * 620,
+                y: 340 + Math.random() * 340,
+                vx: 8 + Math.random() * 12,
+                vy: -(14 + Math.random() * 12),
+                rot: Math.random() * Math.PI * 2,
+                life: 3.2,
+                maxLife: 3.2,
+                kind: 'bamboo_leaf',
+            });
+        }
+        for (const p of this._groveParticles) {
+            p.life -= dt;
+            if (p.life <= 0) continue;
+            p.x += (p.vx + Math.sin(this._ambientTime * 2.2 + p.rot) * 10) * dt;
+            p.y += p.vy * dt;
+            const frac = p.life / p.maxLife;
+            const alpha = Math.floor(Math.sin(frac * Math.PI) * 185);
+            if (p.kind === 'petal') {
+                g.fillColor = new Color(255, 198, 214, alpha);
+                g.ellipse(p.x, p.y, 4.4, 2.8);
+                g.fill();
+            } else {
+                g.fillColor = new Color(108, 172, 102, Math.floor(alpha * 0.85));
+                g.ellipse(p.x, p.y, 5.4, 2.0);
+                g.fill();
+            }
+        }
+        this._groveParticles = this._groveParticles.filter((p) => p.life > 0);
 
         // 5. 伴生灵宠·青云灵狐随行与主岛寻珍献礼
         if (this._petNode && this._petNode.active) {
@@ -1486,16 +1753,16 @@ export class OverworldController extends Component {
         const candidates: InteractTarget[] = [
             { id: 'cottage', kind: 'cottage', x: 90, y: 18, label: '进入屋舍' },
             { id: 'kitchen', kind: 'kitchen', x: 385, y: 18, label: '室外下厨' },
-            { id: 'shipping', kind: 'shipping', x: 602, y: 66, label: '出货卖菜' },
+            { id: 'shipping', kind: 'shipping', x: 696, y: 18, label: '丰年出货' },
             { id: 'npc_lubo', kind: 'npc', npcId: 'lubo', x: 680, y: -195, label: '对话·陆伯' },
             { id: 'npc_jianglao', kind: 'npc', npcId: 'jianglao', x: 645, y: 425, label: '对话·江老' },
-            { id: 'npc_xuanmo', kind: 'npc', npcId: 'xuanmo', x: 235, y: 612, label: '对话·玄墨' },
+            { id: 'npc_xuanmo', kind: 'npc', npcId: 'xuanmo', x: 438, y: 562, label: '对话·玄墨' },
             { id: 'npc_atang', kind: 'npc', npcId: 'atang', x: 315, y: -470, label: '对话·阿棠' },
             { id: 'fish_up', kind: 'fishing', riverSegment: 'upstream_brook', x: -155, y: 290, label: '寒溪垂钓' },
             { id: 'fish_mid', kind: 'fishing', riverSegment: 'midstream_lotus', x: 730, y: 345, label: '荷塘垂钓' },
             { id: 'fish_down', kind: 'fishing', riverSegment: 'downstream_estuary', x: -155, y: -355, label: '河口垂钓' },
-            { id: 'seal', kind: 'seal', x: 385, y: 622, label: '查看封印' },
-            { id: 'portal', kind: 'portal', x: 85, y: 622, label: '异界入口' },
+            { id: 'seal', kind: 'seal', x: 392, y: 646, label: '查看封印' },
+            { id: 'portal', kind: 'portal', x: 78, y: 646, label: '异界入口' },
             {
                 id: 'dock',
                 kind: 'dock',
@@ -1504,6 +1771,40 @@ export class OverworldController extends Component {
                 label: app.saveData.islands.dockRepaired ? '扬帆出海' : '修缮木船',
             },
         ];
+
+        // V10 西北幽篁竹海：可挖掘的季节竹笋点
+        const curSeason = app.time.getDate().season;
+        const maxShoots = curSeason === 'spring'
+            ? (app.time.weather === 'rainy' ? 5 : 4)
+            : curSeason === 'winter' ? 3 : 2;
+        const shootLabel = curSeason === 'spring' ? '挖春笋' : curSeason === 'winter' ? '掘冬笋' : '采竹叶';
+        BAMBOO_SHOOT_SPOTS.forEach((spot, idx) => {
+            if (idx >= maxShoots || FarmSystem.inst.isGroveNodeForagedToday(spot.id)) return;
+            candidates.push({
+                id: spot.id,
+                kind: 'grove_bamboo',
+                groveNodeId: spot.id,
+                x: spot.x,
+                y: spot.y,
+                label: shootLabel,
+            });
+        });
+
+        // V10 西南十里桃坞：春季采桃花瓣 / 夏秋摘灵桃
+        if (curSeason !== 'winter') {
+            const peachLabel = curSeason === 'spring' ? '采桃花瓣' : '摘灵桃';
+            for (const tree of PEACH_TREE_SPOTS) {
+                if (FarmSystem.inst.isGroveNodeForagedToday(tree.id)) continue;
+                candidates.push({
+                    id: tree.id,
+                    kind: 'grove_peach',
+                    groveNodeId: tree.id,
+                    x: tree.x,
+                    y: tree.y - 42,
+                    label: peachLabel,
+                });
+            }
+        }
 
         for (const plot of app.saveData.farm.plots) {
             const c = this._getPlotCoord(plot.plotId);
