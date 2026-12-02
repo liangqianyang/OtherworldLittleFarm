@@ -456,6 +456,16 @@ export class OverworldController extends Component {
         // 3. 核心正面正交手绘建筑（三级国风铭牌体系：一级核心乌木金匾 / 二级器物走近浮现）
         this._drawArtLandmark('主角农舍', 90, 96, 'bld_cottage', 220, 146, 82, 1);
         this._drawArtLandmark('室外灶棚', 385, 92, 'bld_kitchen_shed', 156, 124, 70, 2);
+
+        // B-6：纯粹动森派现实节日中庭氛围装饰（仅真实春节/元宵/中秋/圣诞期间自动挂起）
+        const activeRealFest = DataManager.inst.getActiveFestival();
+        if (activeRealFest) {
+            if (activeRealFest.id === 'fest_christmas') {
+                this._placeProp(this._worldRoot, 'FestXmasTree', 'prop_fest_xmas_tree', 238, 122, 118, 134);
+            } else if (activeRealFest.id === 'fest_spring' || activeRealFest.id === 'fest_lantern' || activeRealFest.id === 'fest_midautumn') {
+                this._placeProp(this._worldRoot, 'FestLanternN', 'prop_fest_lantern_red', 235, 198, 154, 92);
+            }
+        }
         // 北境镇印双阶圣坛：秘境石门 & 玄青镇魔封印古碑后退深居高台，远离石阶口，铭牌置于底座绝不顶破屏幕上沿
         this._drawArtLandmark('秘境石门', 78, 728, 'bld_dungeon_portal', 146, 158, -86, 1);
         this._drawArtLandmark('封印古碑', 392, 732, 'bld_seal_arch', 136, 174, -88, 1);
@@ -487,10 +497,10 @@ export class OverworldController extends Component {
         dockPlaque2.setPosition(0, 96, 0);
         this._dockSailNode.active = false;
 
-        // 4. 4 位常驻 NPC 沉稳驻岗（玄墨移至圣坛东侧石灯旁迎客位，与石阶及古碑铭牌零重叠！）
+        // 4. 4 位常驻 NPC 沉稳驻岗（B-4：玄墨稳踏圣坛东侧青石台面 (430, 628)，双脚着地且与古碑/石灯零重叠！）
         this._drawNpcArt('陆伯', 680, -195, 'npc_lubo', 52, 112);
         this._drawNpcArt('江老', 645, 425, 'npc_jianglao', 58, 112);
-        this._drawNpcArt('玄墨', 438, 562, 'npc_xuanmo', 48, 112);
+        this._drawNpcArt('玄墨', 430, 628, 'npc_xuanmo', 48, 112);
         this._drawNpcArt('阿棠', 315, -470, 'npc_atang', 54, 112);
 
         // 5. 三处水边手绘垂钓木桩与竹鱼篓素材
@@ -663,11 +673,11 @@ export class OverworldController extends Component {
             [-1365, 310, 0.96, true],
             [-675, 555, 0.95, true],
             [-665, 345, 0.88, false],
-            // 圣坛两侧与东缘竹影
+            // 圣坛两侧与东缘竹影（B-4：荷塘北岸两丛竹子外移至鹅卵石岸外侧，绝不穿石！）
             [-165, 745, 0.98, false],
             [635, 745, 1.02, true],
-            [825, 755, 0.94, false],
-            [1155, 750, 1.0, true],
+            [708, 780, 0.88, false],
+            [1262, 772, 0.90, true],
             [1370, 725, 1.05, false],
             [1392, 480, 0.98, true],
             [1395, 255, 0.92, false],
@@ -1187,10 +1197,10 @@ export class OverworldController extends Component {
                 px > x1 && px < x2 && py > y1 && py < y2;
 
             const canStand = (px: number, py: number): boolean => {
-                // 1. 像素级蜿蜒主河道水域碰撞（仅水平木桥桥面通道 px in [-565, -245] && py in [-44, 14] 可过）
+                // 1. B-3：像素级蜿蜒主河道水域碰撞（木拱桥桥面精准收紧至木板内缘 py in [-42, -16]，彻底杜绝越过栏杆踩进河里！）
                 const [rLeft, rRight] = getRiverBounds(py);
-                const onBridgeDeck = px >= -565 && px <= -245 && py >= -44 && py <= 14;
-                if (px > rLeft && px < rRight && !onBridgeDeck) return false;
+                const onBridgeDeck = px >= -545 && px <= -265 && py >= -42 && py <= -16;
+                if (px > rLeft - 8 && px < rRight + 8 && !onBridgeDeck) return false;
 
                 // 2. 南岸海湾精准水岸线碰撞
                 if (py < getBayMinY(px)) return false;
@@ -1267,15 +1277,15 @@ export class OverworldController extends Component {
             this._playerRig?.stepOverworld(dt, false, this._facingDir, this._facingX, this._actionAnimTimer, 0.28);
         }
 
-        // 过拱桥平滑弧度抬升
+        // 过拱桥平滑弧度抬升（收敛至 +7px，确保主角靴底始终严丝合缝踩在木桥板上）
         let archLift = 0;
-        if (this._playerPos.x >= -560 && this._playerPos.x <= -250 && this._playerPos.y >= -46 && this._playerPos.y <= 16) {
-            const t = (this._playerPos.x - -560) / 310;
-            archLift = Math.sin(t * Math.PI) * 14;
+        if (this._playerPos.x >= -545 && this._playerPos.x <= -265 && this._playerPos.y >= -44 && this._playerPos.y <= -14) {
+            const t = (this._playerPos.x - -545) / 280;
+            archLift = Math.sin(t * Math.PI) * 7;
         }
         this._playerNode.setPosition(this._playerPos.x, this._playerPos.y + archLift, 0);
         if (this._bridgeFrontRail) {
-            this._bridgeFrontRail.active = this._playerPos.y >= -46;
+            this._bridgeFrontRail.active = this._playerPos.y >= -44;
         }
 
         // 摄像机边界钳位（2880×1620 阔境平滑跟随，绝不露出地图外黑边）
@@ -1629,8 +1639,16 @@ export class OverworldController extends Component {
                 followOffX = -24;
                 followOffY = 34;
             }
-            const targetX = this._petGiftReady ? this._petPos.x : this._playerPos.x + followOffX;
-            const targetY = this._petGiftReady ? this._petPos.y : this._playerPos.y + followOffY;
+            // B-3：青云灵狐水域安全约束——主角过木拱桥时沿桥面中线单列跟行；岸边绝不踏入河道/海湾/荷塘水域！
+            const playerNearBridge = this._playerPos.x >= -565 && this._playerPos.x <= -245 && this._playerPos.y >= -52 && this._playerPos.y <= -6;
+            const petInRiverSpan = this._petPos.x >= -555 && this._petPos.x <= -255;
+            let rawTargetX = this._petGiftReady ? this._petPos.x : this._playerPos.x + followOffX;
+            let rawTargetY = this._petGiftReady ? this._petPos.y : this._playerPos.y + followOffY;
+            if (!this._petGiftReady && (playerNearBridge || petInRiverSpan)) {
+                rawTargetY = Math.max(-38, Math.min(-20, rawTargetY));
+            }
+            const targetX = rawTargetX;
+            const targetY = rawTargetY;
             const dx = targetX - this._petPos.x;
             const dy = targetY - this._petPos.y;
             const d = Math.hypot(dx, dy);
@@ -1654,18 +1672,37 @@ export class OverworldController extends Component {
             const steer = Math.min(1, dt * 8.5);
             this._petVel.x += (tvx - this._petVel.x) * steer;
             this._petVel.y += (tvy - this._petVel.y) * steer;
-            this._petPos.x += this._petVel.x * dt;
-            this._petPos.y += this._petVel.y * dt;
+
+            const petCanStand = (px: number, py: number): boolean => {
+                const [rl, rr] = getRiverBounds(py);
+                const onBridge = px >= -545 && px <= -265 && py >= -42 && py <= -16;
+                if (px > rl - 10 && px < rr + 10 && !onBridge) return false;
+                if (py < getBayMinY(px) + 10) return false;
+                if (((px - 975) / 290) ** 2 + ((py - 475) / 184) ** 2 < 1) return false;
+                return true;
+            };
+            const pnx = this._petPos.x + this._petVel.x * dt;
+            const pny = this._petPos.y + this._petVel.y * dt;
+            if (petCanStand(pnx, this._petPos.y)) this._petPos.x = pnx;
+            else this._petVel.x *= -0.2;
+            if (petCanStand(this._petPos.x, pny)) this._petPos.y = pny;
+            else this._petVel.y *= -0.2;
+
+            // 防止灵狐被卡在河水里（若此前存档/位置已在水域，自动拉回桥面或主角身侧）
+            if (!petCanStand(this._petPos.x, this._petPos.y)) {
+                this._petPos.x += (this._playerPos.x - this._petPos.x) * Math.min(1, dt * 8);
+                this._petPos.y += (this._playerPos.y - this._petPos.y) * Math.min(1, dt * 8);
+            }
 
             const curSpd = Math.hypot(this._petVel.x, this._petVel.y);
             const foxMoving = !this._petGiftReady && curSpd > 14;
-            // 过拱桥时灵狐同步抬升桥拱高度
+            // 过拱桥时灵狐同步抬升桥拱高度（与主角一致 +7px）
             let petArchLift = 0;
-            if (this._petPos.x >= -560 && this._petPos.x <= -250 && this._petPos.y >= -46 && this._petPos.y <= 16) {
-                const pt = (this._petPos.x - -560) / 310;
-                petArchLift = Math.sin(pt * Math.PI) * 14;
+            if (this._petPos.x >= -545 && this._petPos.x <= -265 && this._petPos.y >= -44 && this._petPos.y <= -14) {
+                const pt = (this._petPos.x - -545) / 280;
+                petArchLift = Math.sin(pt * Math.PI) * 7;
             }
-            this._petNode.setPosition(this._petPos.x, this._petPos.y + 20 + petArchLift, 0);
+            this._petNode.setPosition(this._petPos.x, this._petPos.y + 18 + petArchLift, 0);
 
             // 按 Y 坐标实时校正主角与青云灵狐的前后遮挡层级（Y 越小越靠前，杜绝身后灵狐踩到主角头顶！）
             const pIdx = this._playerNode.getSiblingIndex();
@@ -1756,7 +1793,7 @@ export class OverworldController extends Component {
             { id: 'shipping', kind: 'shipping', x: 696, y: 18, label: '丰年出货' },
             { id: 'npc_lubo', kind: 'npc', npcId: 'lubo', x: 680, y: -195, label: '对话·陆伯' },
             { id: 'npc_jianglao', kind: 'npc', npcId: 'jianglao', x: 645, y: 425, label: '对话·江老' },
-            { id: 'npc_xuanmo', kind: 'npc', npcId: 'xuanmo', x: 438, y: 562, label: '对话·玄墨' },
+            { id: 'npc_xuanmo', kind: 'npc', npcId: 'xuanmo', x: 430, y: 628, label: '对话·玄墨' },
             { id: 'npc_atang', kind: 'npc', npcId: 'atang', x: 315, y: -470, label: '对话·阿棠' },
             { id: 'fish_up', kind: 'fishing', riverSegment: 'upstream_brook', x: -155, y: 290, label: '寒溪垂钓' },
             { id: 'fish_mid', kind: 'fishing', riverSegment: 'midstream_lotus', x: 730, y: 345, label: '荷塘垂钓' },

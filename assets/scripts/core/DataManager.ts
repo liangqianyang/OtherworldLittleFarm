@@ -244,13 +244,60 @@ export class DataManager {
         return fromReg.length > 0 ? fromReg : this._festivals;
     }
 
-    /** 获取当前节气或调试开关激活的节日活动 */
-    public getActiveFestival(solarTermId: string): FestivalEventDef | undefined {
+    /** B-6：纯粹动森派现实公/农历双轨节日判定（2025–2035 离线精准农历表，非现实节日严格隐藏；仅 DebugPanel 可测试覆盖） */
+    public getActiveFestival(_solarTermId?: string, now: Date = new Date()): FestivalEventDef | undefined {
         const all = this.getAllFestivals();
         if (this._debugFestivalOverrideId) {
             return all.find((f) => f.id === this._debugFestivalOverrideId);
         }
-        return all.find((f) => f.solarTerms.includes(solarTermId));
+        const y = now.getFullYear();
+        const todayMs = Date.UTC(y, now.getMonth(), now.getDate());
+        const dayMs = 24 * 60 * 60 * 1000;
+        const inRange = (anchorY: number, m: number, d: number, beforeDays: number, afterDays: number): boolean => {
+            const aMs = Date.UTC(anchorY, m - 1, d);
+            return todayMs >= aMs - beforeDays * dayMs && todayMs <= aMs + afterDays * dayMs;
+        };
+
+        // 1. 圣诞节：每年公历 12 月 23 日 – 12 月 27 日
+        if (inRange(y, 12, 25, 2, 2)) {
+            return all.find((f) => f.id === 'fest_christmas');
+        }
+
+        // 2. 2025–2035 农历正月初一精准公历表（春节：腊月廿八~正月初八；元宵：正月十四~十六）
+        const CNY_TABLE: Record<number, [number, number]> = {
+            2025: [1, 29], 2026: [2, 17], 2027: [2, 6], 2028: [1, 26], 2029: [2, 13],
+            2030: [2, 3], 2031: [1, 23], 2032: [2, 11], 2033: [1, 31], 2034: [2, 19], 2035: [2, 8],
+        };
+        const cny = CNY_TABLE[y];
+        if (cny) {
+            if (inRange(y, cny[0], cny[1], 3, 7)) return all.find((f) => f.id === 'fest_spring');
+            const lanternMs = Date.UTC(y, cny[0] - 1, cny[1]) + 14 * dayMs;
+            if (todayMs >= lanternMs - dayMs && todayMs <= lanternMs + dayMs) {
+                return all.find((f) => f.id === 'fest_lantern');
+            }
+        }
+
+        // 3. 2025–2035 农历五月初五（端午：五月初四~初六）
+        const DBF_TABLE: Record<number, [number, number]> = {
+            2025: [5, 31], 2026: [6, 19], 2027: [6, 9], 2028: [5, 28], 2029: [6, 16],
+            2030: [6, 5], 2031: [6, 24], 2032: [6, 12], 2033: [6, 1], 2034: [6, 20], 2035: [6, 10],
+        };
+        const dbf = DBF_TABLE[y];
+        if (dbf && inRange(y, dbf[0], dbf[1], 1, 1)) {
+            return all.find((f) => f.id === 'fest_dragonboat');
+        }
+
+        // 4. 2025–2035 农历八月十五（中秋：八月十四~十六）
+        const MAF_TABLE: Record<number, [number, number]> = {
+            2025: [10, 6], 2026: [9, 25], 2027: [9, 15], 2028: [10, 3], 2029: [9, 22],
+            2030: [9, 12], 2031: [10, 1], 2032: [9, 19], 2033: [9, 8], 2034: [9, 27], 2035: [9, 16],
+        };
+        const maf = MAF_TABLE[y];
+        if (maf && inRange(y, maf[0], maf[1], 1, 1)) {
+            return all.find((f) => f.id === 'fest_midautumn');
+        }
+
+        return undefined;
     }
 
     /** 供 DebugPanel 一键循环切换五大节日临时 Boss 进行测试 */

@@ -17,6 +17,7 @@ const CATEGORY_TABS: { id: CodexCategoryId; label: string }[] = [
     { id: 'recipes', label: '食谱志' },
     { id: 'bosses', label: '妖魔榜' },
     { id: 'decor', label: '雅居志' },
+    { id: 'tools', label: '农宝志' },
 ];
 
 @ccclass('CodexOverlay')
@@ -190,17 +191,17 @@ export class CodexOverlay extends Component {
         this._makeButton(this._contentLayer, 'MilestoneBtn', 225, 282, 210, 38, nextM ? '领取收集里程碑赏' : '里程碑(下档15%)',
             new Color(198, 118, 52, 250), new Color(246, 218, 152, 255),
             () => { const res = CodexSystem.inst.claimNextMilestone(); this._onToast?.(res.message); this._render(); }, 14);
-        this._makeButton(this._contentLayer, 'CloseBtn', 492, 282, 92, 38, '关闭(B)',
+        this._makeButton(this._contentLayer, 'CloseBtn', 492, 282, 86, 38, '关闭',
             new Color(168, 76, 62, 245), new Color(240, 198, 176, 255), () => this.close(), 14);
 
         CATEGORY_TABS.forEach((tab, idx) => {
             const list = CodexSystem.inst.getCategoryItems(tab.id);
             const uCnt = list.filter((i) => i.state === 'unlocked').length;
             const active = this._activeTab === tab.id;
-            this._makeButton(this._contentLayer, `Tab_${tab.id}`, -452 + idx * 180, 228, 168, 38, `${tab.label} ${uCnt}/${list.length}`,
+            this._makeButton(this._contentLayer, `Tab_${tab.id}`, -456 + idx * 152, 228, 144, 38, `${tab.label} ${uCnt}/${list.length}`,
                 active ? new Color(54, 136, 104, 252) : new Color(132, 148, 138, 235),
                 active ? new Color(238, 212, 138, 255) : new Color(188, 194, 180, 220),
-                () => { this._activeTab = tab.id; this._page = 0; this._render(); }, 14, active);
+                () => { this._activeTab = tab.id; this._page = 0; this._render(); }, 13, active);
         });
 
         const filters: { id: FilterMode; label: string }[] = [

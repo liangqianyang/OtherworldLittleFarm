@@ -385,7 +385,10 @@ export class FishingOverlay extends Component {
         const artKey = this._resolveFishArtKey(this._targetFish);
 
         const comfortBonus = Math.min(0.14, (app.saveData.indoor.comfortScore ?? 0) * 0.0022);
-        this._barWidth = Math.min(0.42, 0.26 + comfortBonus);
+        // B-9：江老好感 ≥30 特权——垂钓绿色判定区额外加宽 +15%
+        const jiangFavor = Number(app.saveData.npcFlags['favor_jianglao'] ?? 0);
+        const jiangBonus = jiangFavor >= 30 ? 0.05 : 0;
+        this._barWidth = Math.min(0.46, 0.26 + comfortBonus + jiangBonus);
         this._barPos = 0.32;
         this._barVel = 0;
         this._fishPos = 0.5;

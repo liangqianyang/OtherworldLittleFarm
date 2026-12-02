@@ -5,6 +5,7 @@
 
 import { _decorator, Color, Component, Graphics, Label, Layers, Node, UITransform, Widget } from 'cc';
 import { AudioManager } from '../core/AudioManager';
+import { ArtLoader } from '../core/ArtLoader';
 import { GameApp } from '../app/GameApp';
 import { DebugPanel } from './DebugPanel';
 import { DungeonOverlay } from './DungeonOverlay';
@@ -77,11 +78,8 @@ export class SettingsOverlay extends Component {
         g.roundRect(-21, -21, 42, 42, 11);
         g.fill();
         g.stroke();
-        const l = this._uiNode('Lbl', btn).addComponent(Label);
-        l.string = '⚙';
-        l.fontSize = 21;
-        l.lineHeight = 24;
-        l.color = new Color(252, 246, 228, 255);
+        const ico = this._uiNode('Icon', btn);
+        ArtLoader.applySprite(ico, 'ui_icon_settings', 24, 24);
         btn.on(Node.EventType.TOUCH_END, () => {
             AudioManager.inst.playSfx('tap');
             this.open();

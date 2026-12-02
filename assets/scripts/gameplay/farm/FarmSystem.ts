@@ -100,6 +100,12 @@ export class FarmSystem {
             changed = true;
         }
 
+        // B-9：陆伯好感达到 150 满级特权——每日晨起自动赠送 1 袋草木灰肥！
+        if (Number(app.saveData.npcFlags['favor_lubo'] ?? 0) >= 150) {
+            app.addItem('accel_wood_ash', 1);
+            changed = true;
+        }
+
         if (changed) {
             app.persist('farm_day_grow');
         }
@@ -606,13 +612,14 @@ export class FarmSystem {
         };
     }
 
-    /** V1.1 东北灵泉荷塘养鱼池：放入背包鲜鱼入池饲养（上限 4 尾） */
+    /** V1.1/B-9 东北灵泉荷塘养鱼池：放入背包鲜鱼入池饲养（基础上限 4 尾，江老好感 ≥80 扩至 6 尾） */
     public addFishToPond(fishId: string): ActionResult {
         const app = GameApp.inst;
         if (!app?.ready) return { ok: false, message: '系统初始化中' };
         if (!app.saveData.farm.pondFishIds) app.saveData.farm.pondFishIds = [];
-        if (app.saveData.farm.pondFishIds.length >= 4) {
-            return { ok: false, message: '灵泉荷塘养鱼池已满（上限 4 尾）' };
+        const maxPond = Number(app.saveData.npcFlags['favor_jianglao'] ?? 0) >= 80 ? 6 : 4;
+        if (app.saveData.farm.pondFishIds.length >= maxPond) {
+            return { ok: false, message: `灵泉荷塘养鱼池已满（当前上限 ${maxPond} 尾）` };
         }
         if ((app.saveData.inventory[fishId] ?? 0) <= 0) {
             return { ok: false, message: '背包里没有这条鱼了' };

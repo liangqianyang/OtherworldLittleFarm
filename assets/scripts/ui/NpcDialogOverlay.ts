@@ -62,6 +62,7 @@ export class NpcDialogOverlay extends Component {
     private _currentNpc: NpcId = 'lubo';
     private _luboTab: 'seeds' | 'upgrades' | 'gift' = 'seeds';
     private _atangTab: 'shop' | 'gift' = 'shop';
+    private _shelfPage = 0;
     private _onToast: ((msg: string) => void) | null = null;
 
     public static get inst(): NpcDialogOverlay | null {
@@ -179,6 +180,7 @@ export class NpcDialogOverlay extends Component {
         const app = GameApp.inst;
         if (!app?.ready) return;
         this._currentNpc = npcId;
+        this._shelfPage = 0;
         this._onToast = onToast ?? null;
         this._open = true;
         this._panel.active = true;
@@ -211,39 +213,73 @@ export class NpcDialogOverlay extends Component {
         const d = app.time.getDate();
         const favor = Number(app.saveData.npcFlags[`favor_${this._currentNpc}`] ?? 0);
 
+        // B-9：在页签栏右侧渲染「红心手绘微标 + 三档好感度权益进度条（30 / 80 / 150）」，让玩家一目了然好感作用！
+        const PERK_DESC: Record<NpcId, [string, string, string]> = {
+            lubo: ['30 种子9折', '80 稀有种', '150 晨赠草木灰'],
+            atang: ['30 摆件85折', '80 远航+20%', '150 桃花屏风'],
+            jianglao: ['30 绿区+15%', '80 荷塘6尾', '150 稀鱼UP'],
+            xuanmo: ['30 护盾+1', '80 灵露+50', '150 论剑攻+15%'],
+        };
+        const perks = PERK_DESC[this._currentNpc];
+        const favorBar = this._uiNode('FavorPerkBar', this._tabBar);
+        favorBar.setPosition(388, 0, 0);
+        const fbg = favorBar.addComponent(Graphics);
+        fbg.fillColor = new Color(240, 229, 204, 240);
+        fbg.strokeColor = new Color(188, 128, 92, 220);
+        fbg.lineWidth = 1.4;
+        fbg.roundRect(-190, -17, 380, 34, 9);
+        fbg.fill();
+        fbg.stroke();
+        const hIco = this._uiNode('HeartIco', favorBar);
+        hIco.setPosition(-172, 0, 0);
+        ArtLoader.applySprite(hIco, 'ui_icon_heart', 18, 18);
+        const perkTxt = perks
+            .map((p, idx) => {
+                const req = idx === 0 ? 30 : idx === 1 ? 80 : 150;
+                return favor >= req ? `✓${p}` : p;
+            })
+            .join(' · ');
+        const fl = this._uiNode('FavorLbl', favorBar).addComponent(Label);
+        fl.node.setPosition(12, 0, 0);
+        fl.string = `${favor}/150｜${perkTxt}`;
+        fl.fontSize = 12;
+        fl.lineHeight = 18;
+        fl.isBold = true;
+        fl.color = new Color(136, 56, 44, 255);
+
         if (this._currentNpc === 'lubo') {
-            this._nameLbl.string = `老花匠 · 陆伯  ♥${favor}`;
+            this._nameLbl.string = `老花匠 · 陆伯`;
             this._dialogLbl.string = `「眼下正是${d.solarTerm.name}，顺应节气下种才能事半功倍。要是去西北竹海挖到了鲜嫩春笋或做了油焖春笋，老汉我可最爱这口啦！」`;
 
             const t1 = this._makeBtn(
                 '灵植种子',
-                110,
+                104,
                 34,
                 this._luboTab === 'seeds' ? new Color(36, 126, 116, 250) : new Color(152, 132, 108, 220),
-                () => { this._luboTab = 'seeds'; this._renderContent(); }
+                () => { this._luboTab = 'seeds'; this._shelfPage = 0; this._renderContent(); }
             );
             t1.parent = this._tabBar;
             t1.setPosition(-116, 0, 0);
 
             const t2 = this._makeBtn(
                 '农具与灵宠',
-                116,
+                110,
                 34,
                 this._luboTab === 'upgrades' ? new Color(36, 126, 116, 250) : new Color(152, 132, 108, 220),
-                () => { this._luboTab = 'upgrades'; this._renderContent(); }
+                () => { this._luboTab = 'upgrades'; this._shelfPage = 0; this._renderContent(); }
             );
             t2.parent = this._tabBar;
-            t2.setPosition(6, 0, 0);
+            t2.setPosition(-4, 0, 0);
 
             const t3 = this._makeBtn(
                 '赠礼结缘',
-                104,
+                98,
                 34,
                 this._luboTab === 'gift' ? new Color(188, 86, 74, 250) : new Color(152, 132, 108, 220),
-                () => { this._luboTab = 'gift'; this._renderContent(); }
+                () => { this._luboTab = 'gift'; this._shelfPage = 0; this._renderContent(); }
             );
             t3.parent = this._tabBar;
-            t3.setPosition(124, 0, 0);
+            t3.setPosition(104, 0, 0);
 
             if (this._luboTab === 'gift') {
                 this._renderGiftShelf('lubo');
@@ -256,23 +292,33 @@ export class NpcDialogOverlay extends Component {
                     { id: 'cloud_bamboo_shoot', art: 'def_cloud_shoot', w: 46, h: 72 },
                     { id: 'sky_bamboo', art: 'def_sky_bamboo', w: 58, h: 70 },
                 ];
+                // B-9：陆伯好感 ≥80 解锁专属稀有种子货架！
+                if (favor >= 80) {
+                    seedMeta.push(
+                        { id: 'winter_bamboo_shoot', art: 'crop_winter_bamboo_shoot', w: 54, h: 68 },
+                        { id: 'purple_thunder_bamboo', art: 'crop_purple_thunder_bamboo', w: 54, h: 68 },
+                        { id: 'spirit_tea', art: 'def_rain_tea', w: 62, h: 64 }
+                    );
+                }
+                const discount = favor >= 30 ? 0.9 : 1.0;
                 const items: ShopCardEntry[] = [];
                 for (const m of seedMeta) {
                     const def = DataManager.inst.getPlant(m.id);
                     if (!def) continue;
+                    const price = Math.max(1, Math.round(def.seedCost * discount));
                     items.push({
                         artKey: m.art,
                         artW: m.w,
                         artH: m.h,
                         title: `${def.name}种子`,
-                        sub: def.category === 'daily' ? '日常灵蔬 · 2天熟' : '农战两用 · 进本守家',
-                        priceText: `${def.seedCost} 金币`,
+                        sub: def.category === 'daily' ? `日常灵蔬 · ${def.growDays}天熟` : '农战两用 · 进本守家',
+                        priceText: discount < 1 ? `${price} 金币 (9折)` : `${price} 金币`,
                         onBuy: () => {
-                            if (app.saveData.gold < def.seedCost) {
-                                this._onToast?.('金币不够啦，先去出货箱卖些菜吧');
+                            if (app.saveData.gold < price) {
+                                this._onToast?.('金币不够啦，先去出货亭卖些菜吧');
                                 return;
                             }
-                            app.addGold(-def.seedCost);
+                            app.addGold(-price);
                             app.addItem(`${def.id}_seed`, 1);
                             app.persist('npc_buy_seed');
                             AudioManager.inst.playSfx('coin');
@@ -352,65 +398,69 @@ export class NpcDialogOverlay extends Component {
         }
 
         if (this._currentNpc === 'atang') {
-            this._nameLbl.string = `货郎船匠 · 阿棠  ♥${favor}`;
-            this._dialogLbl.string = '「这些都是我跑船收来的国风好摆件！对了，听说西南十里桃坞的花开了，要是能尝到水蜜灵桃或蜜桃雪花酥，我可太开心啦！」';
+            this._nameLbl.string = `货郎船匠 · 阿棠`;
+            this._dialogLbl.string = '「这些都是我跑船收来的国风好摆件！听说西南十里桃坞的花开了，要是能尝到水蜜灵桃或蜜桃雪花酥，好感满 150 我把珍藏【十里桃花屏风】送你！」';
 
             const a1 = this._makeBtn(
                 '雅居摆件',
-                116,
+                110,
                 34,
                 this._atangTab === 'shop' ? new Color(36, 126, 116, 250) : new Color(152, 132, 108, 220),
-                () => { this._atangTab = 'shop'; this._renderContent(); }
+                () => { this._atangTab = 'shop'; this._shelfPage = 0; this._renderContent(); }
             );
             a1.parent = this._tabBar;
-            a1.setPosition(-62, 0, 0);
+            a1.setPosition(-96, 0, 0);
 
             const a2 = this._makeBtn(
                 '赠礼结缘',
-                110,
+                104,
                 34,
                 this._atangTab === 'gift' ? new Color(188, 86, 74, 250) : new Color(152, 132, 108, 220),
-                () => { this._atangTab = 'gift'; this._renderContent(); }
+                () => { this._atangTab = 'gift'; this._shelfPage = 0; this._renderContent(); }
             );
             a2.parent = this._tabBar;
-            a2.setPosition(60, 0, 0);
+            a2.setPosition(24, 0, 0);
 
             if (this._atangTab === 'gift') {
                 this._renderGiftShelf('atang');
                 return;
             }
-            const furnItems: ShopCardEntry[] = FURNITURE_CATALOG.filter((f) => f.price > 0).map((f) => ({
-                artKey: f.id,
-                artW: 72,
-                artH: 64,
-                title: f.name,
-                sub: `居室舒心度 +${f.comfort}`,
-                priceText: `${f.price} 金币`,
-                onBuy: () => {
-                    if (app.saveData.gold < f.price) {
-                        this._onToast?.('金币不足，先去出货亭卖菜或出海带宝回来吧');
-                        return;
-                    }
-                    app.addGold(-f.price);
-                    app.addItem(f.id, 1);
-                    app.persist('npc_buy_furn');
-                    AudioManager.inst.playSfx('coin');
-                    this._onToast?.(`购入【${f.name}】！已存入主角雅居「装扮背包」`);
-                    this._renderContent();
-                },
-            }));
+            const discount = favor >= 30 ? 0.85 : 1.0;
+            const furnItems: ShopCardEntry[] = FURNITURE_CATALOG.filter((f) => f.price > 0).map((f) => {
+                const price = Math.max(1, Math.round(f.price * discount));
+                return {
+                    artKey: f.id,
+                    artW: 72,
+                    artH: 64,
+                    title: f.name,
+                    sub: `居室舒心度 +${f.comfort}`,
+                    priceText: discount < 1 ? `${price} 金币 (85折)` : `${price} 金币`,
+                    onBuy: () => {
+                        if (app.saveData.gold < price) {
+                            this._onToast?.('金币不足，先去出货亭卖菜或出海带宝回来吧');
+                            return;
+                        }
+                        app.addGold(-price);
+                        app.addItem(f.id, 1);
+                        app.persist('npc_buy_furn');
+                        AudioManager.inst.playSfx('coin');
+                        this._onToast?.(`购入【${f.name}】！已存入主角雅居「装扮背包」`);
+                        this._renderContent();
+                    },
+                };
+            });
             this._renderShelfCards(furnItems);
             return;
         }
 
         if (this._currentNpc === 'jianglao') {
-            this._nameLbl.string = `垂钓翁 · 江老  ♥${favor}`;
+            this._nameLbl.string = `垂钓翁 · 江老`;
             this._dialogLbl.string = '「荷塘锦鲤悠游，垂钓之余若能小酌一杯桃花酿，或炖碗鲜嫩冬笋，当真是神仙日子！有山珍佳酿不妨赠予老夫一尝。」';
             this._renderGiftShelf('jianglao');
             return;
         }
 
-        this._nameLbl.string = `守印人 · 玄墨  ♥${favor}`;
+        this._nameLbl.string = `守印人 · 玄墨`;
         this._dialogLbl.string = `「左坛秘境石门通往幽篁古墟，右坛玄青镇魔古碑修复度 ${app.saveData.defense.sealRepairPct}%。清修之余若得一壶桃花酿或千年蟠桃，吾亦甚喜。」`;
         this._renderGiftShelf('xuanmo');
     }
@@ -430,7 +480,7 @@ export class NpcDialogOverlay extends Component {
             return;
         }
 
-        const cards: ShopCardEntry[] = owned.slice(0, 4).map((g) => {
+        const cards: ShopCardEntry[] = owned.map((g) => {
             const cnt = app.saveData.inventory[g.itemId] ?? 0;
             const isFav = g.favNpcs.includes(npcId);
             const gain = isFav ? 18 : 8;
@@ -449,12 +499,18 @@ export class NpcDialogOverlay extends Component {
                     app.saveData.npcFlags[key] = nextFavor;
                     SpiritQiSystem.inst.addQi(isFav ? 6 : 3, 'npc_gift');
                     if (isFav) app.addGold(15);
+                    let milestoneMsg = '';
+                    if (npcId === 'atang' && nextFavor >= 150 && !app.saveData.npcFlags['reward_atang_150']) {
+                        app.saveData.npcFlags['reward_atang_150'] = true;
+                        app.addItem('furn_peach_screen', 1);
+                        milestoneMsg = ' ✦ 阿棠满好感赠予限定家具【十里桃花屏风】！';
+                    }
                     app.persist(`npc_gift_${npcId}`);
                     AudioManager.inst.playSfx('harvest');
                     this._onToast?.(
-                        isFav
+                        (isFav
                             ? `赠出心头好【${g.name}】！好感 +${gain}（当前 ${nextFavor}），回赠 15 金币 · 灵脉 +6`
-                            : `赠出【${g.name}】！好感 +${gain}（当前 ${nextFavor}）· 灵脉 +3`
+                            : `赠出【${g.name}】！好感 +${gain}（当前 ${nextFavor}）· 灵脉 +3`) + milestoneMsg
                     );
                     this._renderContent();
                 },
@@ -464,15 +520,22 @@ export class NpcDialogOverlay extends Component {
     }
 
     private _renderShelfCards(entries: ShopCardEntry[]): void {
-        const count = entries.length;
-        const cardW = count <= 2 ? 290 : 178;
-        const cardH = 216;
-        const gap = count <= 2 ? 28 : 14;
+        // B-1：统一 4 卡翻页货架，彻底防止 8 件家具/多礼溢出 820px 弹窗边界
+        const pageSize = 4;
+        const totalPages = Math.max(1, Math.ceil(entries.length / pageSize));
+        this._shelfPage = Math.max(0, Math.min(totalPages - 1, this._shelfPage));
+        const pageItems = entries.slice(this._shelfPage * pageSize, (this._shelfPage + 1) * pageSize);
 
-        entries.forEach((item, idx) => {
+        const count = pageItems.length;
+        const cardW = count <= 2 ? 286 : 176;
+        const cardH = totalPages > 1 ? 196 : 212;
+        const gap = count <= 2 ? 26 : 14;
+        const baseY = totalPages > 1 ? 10 : 0;
+
+        pageItems.forEach((item, idx) => {
             const box = this._uiNode(`Shelf_${idx}`, this._shelfGrid);
             box.addComponent(UITransform).setContentSize(cardW, cardH);
-            box.setPosition((idx - (count - 1) / 2) * (cardW + gap), 0, 0);
+            box.setPosition((idx - (count - 1) / 2) * (cardW + gap), baseY, 0);
 
             const g = box.addComponent(Graphics);
             g.fillColor = new Color(252, 246, 232, 255);
@@ -484,21 +547,23 @@ export class NpcDialogOverlay extends Component {
 
             // 商品手绘图标展示框
             g.fillColor = new Color(238, 229, 208, 220);
-            g.roundRect(-cardW / 2 + 12, 2, cardW - 24, 92, 9);
+            g.roundRect(-cardW / 2 + 12, 4, cardW - 24, 84, 9);
             g.fill();
 
             const icon = this._uiNode('Icon', box);
-            icon.setPosition(0, 48, 0);
+            icon.setPosition(0, 46, 0);
             ArtLoader.applySprite(icon, item.artKey, item.artW, item.artH);
 
             const tLbl = this._uiNode('Title', box).addComponent(Label);
-            tLbl.node.setPosition(0, -16, 0);
+            tLbl.node.setPosition(0, -14, 0);
             tLbl.string = item.title;
-            tLbl.fontSize = 15;
+            tLbl.fontSize = 14;
+            tLbl.lineHeight = 18;
+            tLbl.isBold = true;
             tLbl.color = new Color(36, 46, 42, 255);
 
             const sLbl = this._uiNode('Sub', box).addComponent(Label);
-            sLbl.node.setPosition(0, -40, 0);
+            sLbl.node.setPosition(0, -36, 0);
             sLbl.string = item.sub;
             sLbl.fontSize = 11;
             sLbl.color = new Color(108, 84, 58, 235);
@@ -506,12 +571,50 @@ export class NpcDialogOverlay extends Component {
             const buyBtn = this._makeBtn(
                 item.priceText,
                 cardW - 28,
-                34,
+                32,
                 item.disabled ? new Color(138, 140, 134, 220) : new Color(36, 126, 116, 250),
                 item.onBuy
             );
             buyBtn.parent = box;
-            buyBtn.setPosition(0, -80, 0);
+            buyBtn.setPosition(0, -cardH / 2 + 24, 0);
         });
+
+        if (totalPages > 1) {
+            const prevBtn = this._makeBtn(
+                '◀ 上一页',
+                98,
+                28,
+                this._shelfPage > 0 ? new Color(72, 118, 98, 240) : new Color(156, 146, 132, 180),
+                () => {
+                    if (this._shelfPage <= 0) return;
+                    AudioManager.inst.playSfx('tap');
+                    this._shelfPage -= 1;
+                    this._renderContent();
+                }
+            );
+            prevBtn.parent = this._shelfGrid;
+            prevBtn.setPosition(-126, -112, 0);
+
+            const pageLbl = this._uiNode('PageLbl', this._shelfGrid).addComponent(Label);
+            pageLbl.node.setPosition(0, -112, 0);
+            pageLbl.string = `第 ${this._shelfPage + 1} / ${totalPages} 页`;
+            pageLbl.fontSize = 13;
+            pageLbl.color = new Color(96, 72, 48, 255);
+
+            const nextBtn = this._makeBtn(
+                '下一页 ▶',
+                98,
+                28,
+                this._shelfPage < totalPages - 1 ? new Color(72, 118, 98, 240) : new Color(156, 146, 132, 180),
+                () => {
+                    if (this._shelfPage >= totalPages - 1) return;
+                    AudioManager.inst.playSfx('tap');
+                    this._shelfPage += 1;
+                    this._renderContent();
+                }
+            );
+            nextBtn.parent = this._shelfGrid;
+            nextBtn.setPosition(126, -112, 0);
+        }
     }
 }

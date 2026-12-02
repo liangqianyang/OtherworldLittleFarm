@@ -5,6 +5,7 @@
 
 import { _decorator, Color, Component, EventKeyboard, Graphics, input, Input, KeyCode, Label, Layers, Node, UIOpacity, UITransform, Widget } from 'cc';
 import { EventBus } from '../core/EventBus';
+import { DataManager } from '../core/DataManager';
 import { GameApp } from '../app/GameApp';
 import { FarmSystem } from '../gameplay/farm/FarmSystem';
 import { SpiritQiSystem } from '../gameplay/farm/SpiritQiSystem';
@@ -29,6 +30,8 @@ export class OverworldHUD extends Component {
     private _calBadge!: Node;
     private _calSealLbl!: Label;
     private _calTitle!: Label;
+    private _calWeatherIco!: Node;
+    private _calWeatherKey = '';
     private _calGoldLbl!: Label;
     private _calQiLbl!: Label;
     private _calComfortLbl!: Label;
@@ -45,6 +48,8 @@ export class OverworldHUD extends Component {
     private _seedPouchLbl!: Label;
     private _seedDrawer!: Node;
     private _seedDrawerOpen = false;
+    private _pouchTab: 'seeds' | 'accel' = 'seeds';
+    private _pouchPage = 0;
     private _codexBtn!: Node;
     private _codexDotNode!: Node;
     private _codexDotLbl!: Label;
@@ -241,21 +246,28 @@ export class OverworldHUD extends Component {
         this._calSealLbl.color = new Color(252, 245, 232, 255);
 
         const tNode = this._uiNode('CalTitle', box);
-        tNode.setPosition(26, 17, 0);
+        tNode.setPosition(10, 17, 0);
         this._calTitle = tNode.addComponent(Label);
         this._calTitle.fontSize = 18;
         this._calTitle.lineHeight = 22;
         this._calTitle.isBold = true;
         this._calTitle.color = new Color(34, 46, 40, 255);
-        this._calTitle.string = '立春 · 第1天  ☀晴';
+        this._calTitle.string = '立春 · 第1天 · 晴';
 
-        // 下排三枚独立胶囊微徽章（金币 / 灵脉 / 舒心），一眼扫读不再文字拥挤
-        const makePill = (px: number, pw: number, bg: Color, textColor: Color): Label => {
+        this._calWeatherIco = this._uiNode('WeatherIco', box);
+        this._calWeatherIco.setPosition(136, 17, 0);
+        this._calWeatherKey = '';
+
+        // B-2：下排三枚独立胶囊微徽章改用真实手绘 PNG 微标（彻底告别灰石头 Emoji！）
+        const makePill = (px: number, pw: number, bg: Color, textColor: Color, artKey: string): Label => {
             g.fillColor = bg;
             g.roundRect(px - pw / 2, -30, pw, 22, 8);
             g.fill();
+            const ico = this._uiNode('PillIco', box);
+            ico.setPosition(px - pw / 2 + 13, -19, 0);
+            ArtLoader.applySprite(ico, artKey, 16, 16);
             const n = this._uiNode('PillLbl', box);
-            n.setPosition(px, -19, 0);
+            n.setPosition(px + 9, -19, 0);
             const l = n.addComponent(Label);
             l.fontSize = 12;
             l.lineHeight = 16;
@@ -263,12 +275,12 @@ export class OverworldHUD extends Component {
             l.color = textColor;
             return l;
         };
-        this._calGoldLbl = makePill(-50, 84, new Color(238, 222, 184, 240), new Color(138, 78, 24, 255));
-        this._calQiLbl = makePill(40, 84, new Color(214, 236, 224, 240), new Color(28, 102, 82, 255));
-        this._calComfortLbl = makePill(122, 68, new Color(234, 224, 206, 240), new Color(96, 68, 44, 255));
-        this._calGoldLbl.string = '🪙 50';
-        this._calQiLbl.string = '🌿 100';
-        this._calComfortLbl.string = '🏡 10';
+        this._calGoldLbl = makePill(-48, 86, new Color(238, 222, 184, 240), new Color(138, 78, 24, 255), 'ui_icon_coin');
+        this._calQiLbl = makePill(43, 86, new Color(214, 236, 224, 240), new Color(28, 102, 82, 255), 'ui_icon_qi');
+        this._calComfortLbl = makePill(124, 66, new Color(234, 224, 206, 240), new Color(96, 68, 44, 255), 'ui_icon_comfort');
+        this._calGoldLbl.string = '50';
+        this._calQiLbl.string = '灵脉100';
+        this._calComfortLbl.string = '10';
     }
 
     private _buildGuidePill(): void {
@@ -379,41 +391,50 @@ export class OverworldHUD extends Component {
         g.stroke();
     }
 
-    /** V1.3 收纳式「种子袋」按钮 + 展开抽屉（种子不再平铺遮挡地图） */
+    /** B-7：国风「农耕百宝箱」入口按钮（束口种子袋微标） + 固定尺寸双页签翻页弹窗（种子 2×3 + 5 种催熟灵宝） */
     private _buildSeedPouch(): void {
         const btn = this._uiNode('SeedPouchBtn', this.node);
         this._seedPouchBtn = btn;
-        btn.addComponent(UITransform).setContentSize(128, 48);
+        btn.addComponent(UITransform).setContentSize(148, 48);
         const w = btn.addComponent(Widget);
         w.isAlignRight = true;
-        w.right = 176;
+        w.right = 172;
         w.isAlignBottom = true;
         w.bottom = 50;
 
         const g = btn.addComponent(Graphics);
-        g.fillColor = new Color(246, 236, 214, 242);
-        g.strokeColor = new Color(136, 94, 58, 248);
+        g.fillColor = new Color(248, 240, 222, 246);
+        g.strokeColor = new Color(136, 94, 58, 250);
         g.lineWidth = 2.4;
-        g.roundRect(-64, -24, 128, 48, 12);
+        g.roundRect(-74, -24, 148, 48, 12);
         g.fill();
         g.stroke();
 
+        const ico = this._uiNode('PouchIco', btn);
+        ico.setPosition(-50, 0, 0);
+        ArtLoader.applySprite(ico, 'ui_icon_seed_pouch', 30, 30);
+
         this._seedPouchLbl = this._uiNode('Lbl', btn).addComponent(Label);
+        this._seedPouchLbl.node.setPosition(16, 0, 0);
+        this._seedPouchLbl.node.getComponent(UITransform)?.setContentSize(102, 24);
+        this._seedPouchLbl.overflow = Label.Overflow.SHRINK;
         this._seedPouchLbl.fontSize = 13;
         this._seedPouchLbl.lineHeight = 18;
+        this._seedPouchLbl.isBold = true;
         this._seedPouchLbl.color = new Color(40, 52, 46, 255);
-        this._seedPouchLbl.string = '种子袋 ▲';
+        this._seedPouchLbl.string = '农耕匣 ▲';
 
         btn.on(Node.EventType.TOUCH_END, () => {
             AudioManager.inst.playSfx('tap');
             this._seedDrawerOpen = !this._seedDrawerOpen;
+            this._pouchPage = 0;
             this._refreshSeedPouch();
         });
 
         this._seedDrawer = this._uiNode('SeedDrawer', this.node);
         const dw = this._seedDrawer.addComponent(Widget);
         dw.isAlignRight = true;
-        dw.right = 176;
+        dw.right = 172;
         dw.isAlignBottom = true;
         dw.bottom = 108;
         this._seedDrawer.active = false;
@@ -439,8 +460,12 @@ export class OverworldHUD extends Component {
         g.lineWidth = 2.2;
         g.roundRect(-52, -21, 104, 42, 11);
         g.fill(); g.stroke();
+        const codexIco = this._uiNode('CodexIco', btn);
+        codexIco.setPosition(-28, 0, 0);
+        ArtLoader.applySprite(codexIco, 'ui_icon_codex', 22, 22);
         const lbl = this._uiNode('Lbl', btn).addComponent(Label);
-        lbl.string = '📖 图鉴'; lbl.fontSize = 15; lbl.lineHeight = 20; lbl.isBold = true; lbl.color = new Color(252, 246, 228, 255);
+        lbl.node.setPosition(12, 0, 0);
+        lbl.string = '图鉴'; lbl.fontSize = 16; lbl.lineHeight = 20; lbl.isBold = true; lbl.color = new Color(252, 246, 228, 255);
         const dot = this._uiNode('RedDot', btn);
         this._codexDotNode = dot; dot.setPosition(46, 16, 0);
         const dg = dot.addComponent(Graphics);
@@ -490,78 +515,292 @@ export class OverworldHUD extends Component {
         const d = app.time.getDate();
         const seasonChar = d.season === 'spring' ? '春' : d.season === 'summer' ? '夏' : d.season === 'autumn' ? '秋' : '冬';
         if (this._calSealLbl) this._calSealLbl.string = seasonChar;
-        const weatherIcon = app.time.weather === 'rainy' ? '🌧雨' : app.time.weather === 'snowy' ? '❄雪' : '☀晴';
-        this._calTitle.string = `${d.solarTerm.name} · 第${d.dayIndex}天  ${weatherIcon}`;
+        const weatherCn = app.time.weather === 'rainy' ? '雨' : app.time.weather === 'snowy' ? '雪' : '晴';
+        this._calTitle.string = `${d.solarTerm.name} · 第${d.dayIndex}天 · ${weatherCn}`;
+        const wKey = app.time.weather === 'rainy' ? 'ui_icon_weather_rain' : app.time.weather === 'snowy' ? 'ui_icon_weather_snow' : 'ui_icon_weather_sun';
+        if (this._calWeatherIco && this._calWeatherKey !== wKey) {
+            this._calWeatherKey = wKey;
+            this._calWeatherIco.removeAllChildren();
+            ArtLoader.applySprite(this._calWeatherIco, wKey, 22, 22);
+        }
         const qiVal = SpiritQiSystem.inst.getValue();
-        if (this._calGoldLbl) this._calGoldLbl.string = `🪙 ${app.saveData.gold}`;
-        if (this._calQiLbl) this._calQiLbl.string = `🌿 灵脉${qiVal}`;
-        if (this._calComfortLbl) this._calComfortLbl.string = `🏡 ${app.saveData.indoor.comfortScore}`;
+        if (this._calGoldLbl) this._calGoldLbl.string = String(app.saveData.gold);
+        if (this._calQiLbl) this._calQiLbl.string = `灵脉${qiVal}`;
+        if (this._calComfortLbl) this._calComfortLbl.string = String(app.saveData.indoor.comfortScore);
         this._refreshSeedPouch();
         this._refreshGuidePill();
         this._refreshCodexBadge();
     }
 
-    private _refreshSeedPouch(): void {
-        const seeds = FarmSystem.inst.getAvailableSeeds();
-        if (seeds.length === 0) {
-            this._seedPouchLbl.string = '种子袋(空)';
-            this._seedDrawer.active = false;
-            this._seedDrawerOpen = false;
-            return;
-        }
+    private _getSeedThumbKey(plantId: string): string {
+        const SPECIAL: Record<string, string> = {
+            thunder_potato: 'plant_thunder_potato',
+            cloud_bamboo_shoot: 'def_cloud_shoot',
+            spirit_tea: 'def_rain_tea',
+            sky_bamboo: 'def_sky_bamboo',
+            flame_pepper: 'def_flame_vine',
+            water_lotus: 'def_lotus_pad',
+            iron_wax_gourd: 'def_iron_melon',
+        };
+        return SPECIAL[plantId] ?? `crop_${plantId}`;
+    }
 
-        if (!seeds.some((s) => s.plant.id === this._selectedPlantId)) {
-            this._selectedPlantId = seeds[0].plant.id;
+    private _refreshSeedPouch(): void {
+        const app = GameApp.inst;
+        const rawSeeds = FarmSystem.inst.getAvailableSeeds();
+        // 当季适种自动置顶排序
+        const seeds = [...rawSeeds].sort((a, b) => {
+            const aOk = app?.ready && app.time.canPlantToday(a.plant, false) ? 1 : 0;
+            const bOk = app?.ready && app.time.canPlantToday(b.plant, false) ? 1 : 0;
+            return bOk - aOk;
+        });
+
+        if (seeds.length === 0) {
+            this._seedPouchLbl.string = '农耕匣';
+        } else {
+            if (!seeds.some((s) => s.plant.id === this._selectedPlantId)) {
+                this._selectedPlantId = seeds[0].plant.id;
+            }
+            const cur = seeds.find((s) => s.plant.id === this._selectedPlantId) ?? seeds[0];
+            this._seedPouchLbl.string = `${cur.plant.name}×${cur.count} ${this._seedDrawerOpen ? '▼' : '▲'}`;
         }
-        const cur = seeds.find((s) => s.plant.id === this._selectedPlantId) ?? seeds[0];
-        this._seedPouchLbl.string = `${cur.plant.name}×${cur.count} ${this._seedDrawerOpen ? '▼' : '▲'}`;
 
         this._seedDrawer.removeAllChildren();
         this._seedDrawer.active = this._seedDrawerOpen;
         if (!this._seedDrawerOpen) return;
 
-        const rowH = 42;
-        const panelW = 196;
-        const panelH = seeds.length * rowH + 22;
+        // 固定尺寸 488×352 国风宣纸农耕百宝箱（即使拥有 48 种种子也绝不溢出屏幕！）
+        const panelW = 488;
+        const panelH = 352;
         const ut = this._seedDrawer.getComponent(UITransform) ?? this._seedDrawer.addComponent(UITransform);
         ut.setContentSize(panelW, panelH);
 
         const bg = this._seedDrawer.getComponent(Graphics) ?? this._seedDrawer.addComponent(Graphics);
         bg.clear();
-        bg.fillColor = new Color(248, 241, 224, 248);
-        bg.strokeColor = new Color(132, 92, 58, 250);
-        bg.lineWidth = 2.4;
-        bg.roundRect(-panelW / 2, -panelH / 2, panelW, panelH, 12);
+        bg.fillColor = new Color(248, 241, 224, 252);
+        bg.strokeColor = new Color(132, 92, 58, 255);
+        bg.lineWidth = 2.8;
+        bg.roundRect(-panelW / 2, -panelH / 2, panelW, panelH, 14);
         bg.fill();
         bg.stroke();
 
-        seeds.forEach((entry, idx) => {
-            const ry = panelH / 2 - 11 - rowH * (idx + 0.5);
-            const row = this._uiNode(`SeedRow_${entry.plant.id}`, this._seedDrawer);
-            row.addComponent(UITransform).setContentSize(panelW - 18, rowH - 6);
-            row.setPosition(0, ry, 0);
+        // 顶部双页签栏：「灵植种子」 / 「催熟灵宝」 + 关闭钮
+        const makeTab = (title: string, active: boolean, tx: number, tw: number, onTap: () => void) => {
+            const tn = this._uiNode(`Tab_${title}`, this._seedDrawer);
+            tn.addComponent(UITransform).setContentSize(tw, 32);
+            tn.setPosition(tx, panelH / 2 - 26, 0);
+            const tg = tn.addComponent(Graphics);
+            tg.fillColor = active ? new Color(34, 118, 102, 248) : new Color(224, 212, 188, 235);
+            tg.strokeColor = active ? new Color(224, 192, 114, 250) : new Color(162, 134, 98, 200);
+            tg.lineWidth = 1.6;
+            tg.roundRect(-tw / 2, -16, tw, 32, 9);
+            tg.fill();
+            tg.stroke();
+            const tl = this._uiNode('Lbl', tn).addComponent(Label);
+            tl.string = title;
+            tl.fontSize = 14;
+            tl.isBold = active;
+            tl.color = active ? new Color(252, 246, 228, 255) : new Color(82, 62, 42, 240);
+            tn.on(Node.EventType.TOUCH_END, () => { AudioManager.inst.playSfx('tap'); onTap(); });
+        };
 
-            const selected = entry.plant.id === this._selectedPlantId;
-            const rg = row.addComponent(Graphics);
-            rg.fillColor = selected ? new Color(38, 128, 114, 240) : new Color(235, 224, 202, 230);
-            rg.strokeColor = selected ? new Color(216, 182, 108, 255) : new Color(168, 140, 106, 180);
-            rg.lineWidth = 1.6;
-            rg.roundRect(-(panelW - 18) / 2, -(rowH - 6) / 2, panelW - 18, rowH - 6, 8);
-            rg.fill();
-            rg.stroke();
+        const accelTotal = DataManager.inst.getAllAccelerators().reduce((sum, a) => sum + (app?.saveData.inventory[a.id] ?? 0), 0);
+        makeTab(`灵植种子 (${seeds.length})`, this._pouchTab === 'seeds', -138, 152, () => {
+            this._pouchTab = 'seeds';
+            this._pouchPage = 0;
+            this._refreshSeedPouch();
+        });
+        makeTab(`催熟灵宝 (${accelTotal})`, this._pouchTab === 'accel', 24, 152, () => {
+            this._pouchTab = 'accel';
+            this._pouchPage = 0;
+            this._refreshSeedPouch();
+        });
+        makeTab('收起', false, 188, 68, () => {
+            this._seedDrawerOpen = false;
+            this._refreshSeedPouch();
+        });
 
-            const lbl = this._uiNode('Lbl', row).addComponent(Label);
-            lbl.string = `${selected ? '✓ ' : ''}${entry.plant.name}  ×${entry.count}`;
-            lbl.fontSize = 14;
-            lbl.lineHeight = 18;
-            lbl.color = selected ? Color.WHITE : new Color(42, 52, 46, 255);
+        if (this._pouchTab === 'seeds') {
+            if (seeds.length === 0) {
+                const tip = this._uiNode('EmptyLbl', this._seedDrawer).addComponent(Label);
+                tip.string = '种子袋空空如也\n去找东田口的陆伯购入当季灵植种子吧！';
+                tip.fontSize = 15;
+                tip.lineHeight = 24;
+                tip.color = new Color(118, 88, 58, 235);
+                return;
+            }
+            const pageSize = 6;
+            const totalPages = Math.max(1, Math.ceil(seeds.length / pageSize));
+            this._pouchPage = Math.max(0, Math.min(totalPages - 1, this._pouchPage));
+            const pageItems = seeds.slice(this._pouchPage * pageSize, (this._pouchPage + 1) * pageSize);
 
-            row.on(Node.EventType.TOUCH_END, () => {
-                AudioManager.inst.playSfx('tap');
-                this._selectedPlantId = entry.plant.id;
-                this._seedDrawerOpen = false;
-                this._refreshSeedPouch();
-                this.showToast(`当前种子切换为：${entry.plant.name}`);
+            const cardW = 222;
+            const cardH = 74;
+            const gapX = 14;
+            const gapY = 10;
+            pageItems.forEach((entry, idx) => {
+                const col = idx % 2;
+                const row = Math.floor(idx / 2);
+                const cx = (col === 0 ? -1 : 1) * (cardW / 2 + gapX / 2);
+                const cy = 86 - row * (cardH + gapY);
+
+                const card = this._uiNode(`SeedCard_${entry.plant.id}`, this._seedDrawer);
+                card.addComponent(UITransform).setContentSize(cardW, cardH);
+                card.setPosition(cx, cy, 0);
+
+                const selected = entry.plant.id === this._selectedPlantId;
+                const inSeason = !app?.ready || app.time.canPlantToday(entry.plant, false);
+                const cg = card.addComponent(Graphics);
+                cg.fillColor = selected ? new Color(36, 124, 108, 245) : inSeason ? new Color(240, 230, 208, 242) : new Color(224, 218, 206, 220);
+                cg.strokeColor = selected ? new Color(238, 202, 112, 255) : new Color(168, 138, 102, 210);
+                cg.lineWidth = selected ? 2.4 : 1.5;
+                cg.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 10);
+                cg.fill();
+                cg.stroke();
+
+                const icoBg = this._uiNode('IcoBg', card);
+                icoBg.setPosition(-74, 0, 0);
+                const ig = icoBg.addComponent(Graphics);
+                ig.fillColor = new Color(252, 248, 238, 225);
+                ig.roundRect(-25, -25, 50, 50, 8);
+                ig.fill();
+                ArtLoader.applySprite(icoBg, this._getSeedThumbKey(entry.plant.id), 40, 40);
+
+                const nameLbl = this._uiNode('Name', card).addComponent(Label);
+                nameLbl.node.setPosition(26, 14, 0);
+                nameLbl.string = `${selected ? '✓ ' : ''}${entry.plant.name} ×${entry.count}`;
+                nameLbl.fontSize = 14;
+                nameLbl.lineHeight = 18;
+                nameLbl.isBold = true;
+                nameLbl.color = selected ? Color.WHITE : new Color(38, 48, 42, 255);
+
+                const subLbl = this._uiNode('Sub', card).addComponent(Label);
+                subLbl.node.setPosition(26, -13, 0);
+                subLbl.string = `${entry.plant.growDays}天熟 · ${inSeason ? '当季适种' : '反季需催生符'}`;
+                subLbl.fontSize = 11;
+                subLbl.color = selected
+                    ? new Color(236, 246, 224, 245)
+                    : inSeason
+                        ? new Color(36, 122, 86, 240)
+                        : new Color(148, 92, 68, 235);
+
+                card.on(Node.EventType.TOUCH_END, () => {
+                    AudioManager.inst.playSfx('tap');
+                    this._selectedPlantId = entry.plant.id;
+                    this._seedDrawerOpen = false;
+                    this._refreshSeedPouch();
+                    this.showToast(`当前种子切换为：${entry.plant.name}`);
+                });
+            });
+
+            if (totalPages > 1) {
+                const mkPg = (txt: string, px: number, enabled: boolean, fn: () => void) => {
+                    const b = this._uiNode(`Pg_${txt}`, this._seedDrawer);
+                    b.addComponent(UITransform).setContentSize(88, 28);
+                    b.setPosition(px, -panelH / 2 + 24, 0);
+                    const g2 = b.addComponent(Graphics);
+                    g2.fillColor = enabled ? new Color(62, 118, 98, 242) : new Color(176, 166, 148, 190);
+                    g2.roundRect(-44, -14, 88, 28, 8);
+                    g2.fill();
+                    const l2 = this._uiNode('Lbl', b).addComponent(Label);
+                    l2.string = txt;
+                    l2.fontSize = 12;
+                    l2.color = Color.WHITE;
+                    b.on(Node.EventType.TOUCH_END, () => { if (enabled) { AudioManager.inst.playSfx('tap'); fn(); } });
+                };
+                mkPg('◀ 上一页', -110, this._pouchPage > 0, () => { this._pouchPage -= 1; this._refreshSeedPouch(); });
+                const pl = this._uiNode('PgInfo', this._seedDrawer).addComponent(Label);
+                pl.node.setPosition(0, -panelH / 2 + 24, 0);
+                pl.string = `第 ${this._pouchPage + 1}/${totalPages} 页`;
+                pl.fontSize = 12;
+                pl.color = new Color(98, 74, 50, 255);
+                mkPg('下一页 ▶', 110, this._pouchPage < totalPages - 1, () => { this._pouchPage += 1; this._refreshSeedPouch(); });
+            }
+            return;
+        }
+
+        // 页签 2：5 种催熟灵宝一键施用入口（彻底盘活背包里的草木灰/甘露壶/灵泉水/催生符/时光沙漏！）
+        const accels = DataManager.inst.getAllAccelerators();
+        const cardW = 222;
+        const cardH = 78;
+        const gapX = 14;
+        const gapY = 10;
+        accels.slice(0, 6).forEach((acc, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const cx = (col === 0 ? -1 : 1) * (cardW / 2 + gapX / 2);
+            const cy = 86 - row * (cardH + gapY);
+            const stock = app?.saveData.inventory[acc.id] ?? 0;
+
+            const card = this._uiNode(`AccelCard_${acc.id}`, this._seedDrawer);
+            card.addComponent(UITransform).setContentSize(cardW, cardH);
+            card.setPosition(cx, cy, 0);
+
+            const cg = card.addComponent(Graphics);
+            cg.fillColor = stock > 0 ? new Color(242, 234, 212, 248) : new Color(224, 218, 206, 200);
+            cg.strokeColor = stock > 0 ? new Color(176, 132, 74, 240) : new Color(164, 154, 138, 175);
+            cg.lineWidth = 1.6;
+            cg.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 10);
+            cg.fill();
+            cg.stroke();
+
+            const ico = this._uiNode('AccIco', card);
+            ico.setPosition(-76, 0, 0);
+            ArtLoader.applySprite(ico, acc.id, 46, 46);
+
+            const nl = this._uiNode('Name', card).addComponent(Label);
+            nl.node.setPosition(10, 18, 0);
+            nl.string = `${acc.name} ×${stock}`;
+            nl.fontSize = 13;
+            nl.isBold = true;
+            nl.color = stock > 0 ? new Color(42, 52, 46, 255) : new Color(122, 118, 110, 220);
+
+            const dl = this._uiNode('Desc', card).addComponent(Label);
+            dl.node.setPosition(10, -2, 0);
+            const scopeCn = acc.scope === 'all' ? '全岛瞬熟' : acc.scope === 'area3x3' ? '九宫格+1天' : acc.instant ? '单株瞬熟' : `单株+${acc.addDays}天`;
+            dl.string = scopeCn;
+            dl.fontSize = 11;
+            dl.color = new Color(112, 82, 50, 235);
+
+            const useBtn = this._uiNode('UseBtn', card);
+            useBtn.addComponent(UITransform).setContentSize(86, 24);
+            useBtn.setPosition(10, -24, 0);
+            const ug = useBtn.addComponent(Graphics);
+            ug.fillColor = stock > 0 ? new Color(40, 128, 104, 245) : new Color(156, 152, 144, 190);
+            ug.roundRect(-43, -12, 86, 24, 7);
+            ug.fill();
+            const ul = this._uiNode('Lbl', useBtn).addComponent(Label);
+            ul.string = stock > 0 ? '立即施用' : '暂无库存';
+            ul.fontSize = 11;
+            ul.color = Color.WHITE;
+
+            useBtn.on(Node.EventType.TOUCH_END, () => {
+                if (stock <= 0) {
+                    this.showToast(`背包暂无【${acc.name}】，可在陆伯杂货铺购入或地牢/图鉴获取`);
+                    return;
+                }
+                const ctrl = OverworldController.inst;
+                const nearest = ctrl?.nearestTarget;
+                let targetPlotId: number | null = null;
+                if (nearest?.kind === 'plot' && nearest.plotId !== undefined) {
+                    const p = FarmSystem.inst.getPlot(nearest.plotId);
+                    if (p?.plantId && !FarmSystem.inst.isMature(p)) targetPlotId = p.plotId;
+                }
+                if (targetPlotId === null && app?.ready) {
+                    const growing = app.saveData.farm.plots.find((p) => !!p.plantId && !FarmSystem.inst.isMature(p));
+                    if (growing) targetPlotId = growing.plotId;
+                }
+                if (targetPlotId === null) {
+                    this.showToast('当前农田里没有成长中的灵植，先播下种子吧！');
+                    return;
+                }
+                const areaIds = acc.scope === 'area3x3' ? (ctrl?.getNearbyPlotIds(targetPlotId, 9) ?? [targetPlotId]) : undefined;
+                const res = FarmSystem.inst.useAccelerator(targetPlotId, acc.id, areaIds);
+                AudioManager.inst.playSfx(res.ok ? 'harvest' : 'tap');
+                if (res.ok) ctrl?.playActionSwing();
+                this.showToast(res.message);
+                ctrl?.refreshWorldObjects();
+                this._refreshHUD();
             });
         });
     }

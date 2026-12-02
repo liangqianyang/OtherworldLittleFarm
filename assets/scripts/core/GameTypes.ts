@@ -28,8 +28,8 @@ export type AdPlacementId =
 
 export type AdProviderMode = 'mock' | 'taptap' | 'wechat';
 
-/** V3 第二期：万物图鉴六大分册 ID */
-export type CodexCategoryId = 'plants' | 'fish' | 'recipes' | 'weapons' | 'bosses' | 'decor';
+/** V3/V10：万物图鉴七大分册 ID（雅居志收录家具，农宝志收录催熟灵宝） */
+export type CodexCategoryId = 'plants' | 'fish' | 'recipes' | 'weapons' | 'bosses' | 'decor' | 'tools';
 
 /** V3 第三期：百关塔防 6 阶动态地形 ID */
 export type DefenseBiomeId =

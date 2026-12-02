@@ -18,8 +18,11 @@ export interface CodexDisplayItem {
     claimedReward: boolean;
     clue: string;
     detail: string;
+    artKey?: string;
     rewardGold: number;
     rewardQi: number;
+    /** B-8：现实动森派「岁时限定」标记——不计入常规 100% 里程碑分母 */
+    isFestivalLimited?: boolean;
 }
 
 export interface CodexMilestone {
@@ -215,15 +218,50 @@ export class CodexSystem {
                 };
             });
         }
-        if (category === 'decor') {
+        if (category === 'tools') {
             return DataManager.inst.getAllAccelerators().map((a: AcceleratorDef) => {
-                const st = this.getEntryState('decor', a.id);
+                const st = this.getEntryState('tools', a.id);
+                const legacySt = this.getEntryState('decor', a.id);
                 const stock = app?.saveData.inventory[a.id] ?? 0;
+                const unlocked = stock > 0 || st.state === 'unlocked' || legacySt.state === 'unlocked';
                 return {
-                    id: a.id, category: 'decor', name: a.name, tierLabel: a.instant ? '急守瞬熟' : `推进+${a.addDays}天`,
-                    state: stock > 0 ? 'unlocked' : st.state, count: Math.max(st.count, stock), claimedReward: !!st.claimedReward,
-                    clue: a.buyPrice > 0 ? `主岛杂货铺 ${a.buyPrice} 金直购 / 杂鱼堆肥` : '地牢首领/节气活动/塔防首通获取',
-                    detail: `${a.description}（当前库存 ${stock}）`, artKey: a.id, rewardGold: 20, rewardQi: 2,
+                    id: a.id, category: 'tools', name: a.name, tierLabel: a.instant ? '急守瞬熟' : `推进+${a.addDays}天`,
+                    state: unlocked ? 'unlocked' : st.state, count: Math.max(st.count, legacySt.count, stock),
+                    claimedReward: !!(st.claimedReward || legacySt.claimedReward),
+                    clue: a.buyPrice > 0 ? `陆伯商铺 / 农耕百宝箱催熟页签施用` : '地牢首领/塔防首通/图鉴里程碑获取',
+                    detail: `${a.description}（当前库存 ${stock}，靠近农田点「农耕匣→催熟灵宝」即可施用）`, artKey: a.id, rewardGold: 20, rewardQi: 2,
+                };
+            });
+        }
+        if (category === 'decor') {
+            const FURNS: { id: string; name: string; comfort: number; clue: string; fest?: boolean }[] = [
+                { id: 'furn_bed_wood', name: '雕花木床', comfort: 6, clue: '主角雅居默认卧榻' },
+                { id: 'furn_stove_clay', name: '暖炉火盆', comfort: 4, clue: '主角雅居默认暖炉' },
+                { id: 'furn_screen_ink', name: '山水屏风', comfort: 10, clue: '南岸码头阿棠商铺购入' },
+                { id: 'furn_lantern_rabbit', name: '玉兔花灯', comfort: 8, clue: '南岸码头阿棠商铺购入' },
+                { id: 'furn_aquarium_porcelain', name: '青瓷鱼缸', comfort: 12, clue: '南岸码头阿棠商铺购入' },
+                { id: 'furn_tea_table', name: '雅致茶案', comfort: 9, clue: '南岸码头阿棠商铺购入' },
+                { id: 'furn_corn_lamp', name: '玉米暖光灯', comfort: 12, clue: '阿棠商铺 / 现实元宵庆典' },
+                { id: 'furn_pumpkin_lantern', name: '南瓜雕花门灯', comfort: 14, clue: '阿棠商铺 / 现实端午中秋庆典' },
+                { id: 'furn_chili_string', name: '红椒喜庆门串', comfort: 11, clue: '阿棠商铺 / 现实春节庆典' },
+                { id: 'furn_peach_screen', name: '十里桃花屏风', comfort: 18, clue: '阿棠好感度达到 150 专属赠予' },
+                { id: 'furn_christmas_pine', name: '圣诞灵松树', comfort: 28, clue: '现实圣诞庆典（12/23–12/27）限定绝品', fest: true },
+            ];
+            return FURNS.map((f) => {
+                const st = this.getEntryState('decor', f.id);
+                const placed = !!app?.saveData.indoor.furniture.some((x) => x.furnitureId === f.id);
+                const inBag = (app?.saveData.inventory[f.id] ?? 0) > 0;
+                const unlocked = placed || inBag || st.state === 'unlocked';
+                return {
+                    id: f.id, category: 'decor', name: f.name,
+                    tierLabel: f.fest ? `岁时限定 · 舒心+${f.comfort}` : `雅居摆件 · 舒心+${f.comfort}`,
+                    state: unlocked ? 'unlocked' : st.state,
+                    count: unlocked ? Math.max(1, st.count) : 0,
+                    claimedReward: !!st.claimedReward,
+                    clue: f.clue,
+                    detail: `摆放于主角农舍雅居可提升舒心度 +${f.comfort}，增益垂钓判定与晨起状态。`,
+                    artKey: f.id, rewardGold: 25, rewardQi: 3,
+                    isFestivalLimited: !!f.fest,
                 };
             });
         }
@@ -260,7 +298,7 @@ export class CodexSystem {
         });
         const festBosses = DataManager.inst.getAllFestivals().map((f) => {
             const st = this.getEntryState('bosses', f.bossKind);
-            return { id: f.bossKind, category: 'bosses' as CodexCategoryId, name: f.bossName, tierLabel: '节日临时Boss', state: st.state, count: st.count, claimedReward: !!st.claimedReward, clue: f.name, detail: f.description, artKey: ENEMY_STATS[f.bossKind as keyof typeof ENEMY_STATS]?.spritePrefix ?? f.bossKind, rewardGold: 60, rewardQi: 6 };
+            return { id: f.bossKind, category: 'bosses' as CodexCategoryId, name: f.bossName, tierLabel: '岁时限定 · 现实佳节Boss', state: st.state, count: st.count, claimedReward: !!st.claimedReward, clue: f.name, detail: f.description, artKey: ENEMY_STATS[f.bossKind as keyof typeof ENEMY_STATS]?.spritePrefix ?? f.bossKind, rewardGold: 60, rewardQi: 6, isFestivalLimited: true };
         });
         const miniBosses = DataManager.inst.getAllMiniBosses().map((m) => {
             const st = this.getEntryState('bosses', m.id);
@@ -300,11 +338,12 @@ export class CodexSystem {
     }
 
     public getOverallProgress(): { unlocked: number; total: number; percent: number } {
-        const cats: CodexCategoryId[] = ['plants', 'fish', 'weapons', 'decor', 'recipes', 'bosses'];
+        const cats: CodexCategoryId[] = ['plants', 'fish', 'weapons', 'decor', 'tools', 'recipes', 'bosses'];
         let unlocked = 0;
         let total = 0;
         for (const c of cats) {
-            const list = this.getCategoryItems(c);
+            // B-8：纯粹动森派解耦——现实「岁时限定」条目作为荣耀收藏，不卡常规 100% 里程碑分母！
+            const list = this.getCategoryItems(c).filter((i) => !i.isFestivalLimited && !i.id.startsWith('fest_'));
             total += list.length;
             unlocked += list.filter((i) => i.state === 'unlocked').length;
         }
@@ -329,7 +368,7 @@ export class CodexSystem {
     public getClaimableRedDotCount(): number {
         const app = GameApp.inst;
         if (!app?.ready) return 0;
-        const cats: CodexCategoryId[] = ['plants', 'fish', 'weapons', 'decor', 'recipes', 'bosses'];
+        const cats: CodexCategoryId[] = ['plants', 'fish', 'weapons', 'decor', 'tools', 'recipes', 'bosses'];
         let cnt = 0;
         for (const c of cats) {
             for (const item of this.getCategoryItems(c)) {
@@ -348,6 +387,12 @@ export class CodexSystem {
         if (itemId === 'iron_ore' || itemId === 'xuan_iron') return '玄铁';
         if (itemId === 'wood') return '木材';
         if (itemId === 'stone') return '青石';
+        if (itemId === 'spring_bamboo_shoot') return '春笋';
+        if (itemId === 'winter_bamboo_shoot') return '冬笋';
+        if (itemId === 'bamboo_leaf') return '清露竹叶';
+        if (itemId === 'peach_blossom') return '桃花瓣';
+        if (itemId === 'spirit_peach') return '水蜜灵桃';
+        if (itemId === 'immortal_peach') return '千年蟠桃';
         return DataManager.inst.getPlant(itemId)?.name ?? DataManager.inst.getFish(itemId)?.name ?? itemId;
     }
 }

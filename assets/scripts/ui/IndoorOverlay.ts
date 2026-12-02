@@ -35,6 +35,7 @@ export const FURNITURE_CATALOG: readonly FurnitureCatalogItem[] = [
     { id: 'furn_corn_lamp', name: '玉米暖光灯(DIY)', price: 65, comfort: 12, color: [236, 186, 68] },
     { id: 'furn_pumpkin_lantern', name: '南瓜雕花门灯(DIY)', price: 75, comfort: 14, color: [224, 132, 48] },
     { id: 'furn_chili_string', name: '红椒喜庆门串(DIY)', price: 60, comfort: 11, color: [204, 58, 46] },
+    { id: 'furn_peach_screen', name: '十里桃花屏风(阿棠赠礼)', price: 0, comfort: 18, color: [236, 152, 168] },
     { id: 'furn_christmas_pine', name: '圣诞灵松树(绝品DIY)', price: 180, comfort: 28, color: [48, 136, 86] },
 ] as const;
 
@@ -44,6 +45,7 @@ const FURN_ART_SIZE: Record<string, [number, number]> = {
     furn_stove_clay: [64, 52],
     furn_screen_ink: [86, 78],
     furn_screen_ink_side: [74, 84],
+    furn_peach_screen: [90, 82],
     furn_lantern_rabbit: [56, 68],
     furn_lantern_rabbit_side: [56, 68],
     furn_aquarium_porcelain: [68, 68],
@@ -660,14 +662,16 @@ export class IndoorOverlay extends Component {
         const app = GameApp.inst;
         if (!app?.ready) return;
         const greens = app.saveData.inventory['spring_greens'] ?? 0;
+        const bamboo = app.saveData.inventory['spring_bamboo_shoot'] ?? 0;
+        const peach = app.saveData.inventory['spirit_peach'] ?? 0;
+        const blossom = app.saveData.inventory['peach_blossom'] ?? 0;
         let fishTotal = 0;
         for (const key of Object.keys(app.saveData.inventory)) {
             const cnt = app.saveData.inventory[key] ?? 0;
             if (cnt > 0 && DataManager.inst.getFish(key)) fishTotal += cnt;
         }
         const qiVal = SpiritQiSystem.inst.getValue();
-        const qiLbl = SpiritQiSystem.inst.getBuffs(qiVal).label;
-        this._kStockLbl.string = `当前库存：青露菜 ×${greens} · 鲜鱼 ×${fishTotal} · 主岛灵脉 ${qiVal}(${qiLbl})`;
+        this._kStockLbl.string = `库存：青露菜×${greens} · 鲜鱼×${fishTotal} · 春笋×${bamboo} · 灵桃×${peach} · 桃花×${blossom} · 灵脉${qiVal}`;
     }
 
     private _refreshRoomView(): void {

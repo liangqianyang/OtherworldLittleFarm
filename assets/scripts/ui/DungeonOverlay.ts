@@ -1104,6 +1104,8 @@ export class DungeonOverlay extends Component {
         pg.roundRect(-550, -322, 1100, 644, 16);
         pg.fill();
         pg.stroke();
+        // B-10：应用国风深青墨石烫金九宫格底框，统一秘境大厅与主岛的纸墨视觉语言
+        ArtLoader.applySlicedSprite(panel, 'ui_panel_ink_stone', 1116, 658, () => { pg.clear(); });
 
         if (!WeaponForgeSystem.inst.isUnlocked(this._selectedStarterWeapon)) {
             this._selectedStarterWeapon = 'bamboo_sword';
@@ -1286,30 +1288,31 @@ export class DungeonOverlay extends Component {
                     () => this._startNewRun(), 15
                 );
             } else {
-                // 正常模式：从 X-1 开始（打通本洲 X-5 中 Boss 后解锁 X-6 续关）
-                const midCleared = highestCleared >= (curChap - 1) * 10 + 5;
+                // B-5：友好小关续关模式——通关 X-1 后直接支持「继续探险 X-2」（旁置重打 X-1），告别进门白打挫败感！
+                const chapBase = (curChap - 1) * 10;
+                const nextSub = Math.min(10, Math.max(1, highestCleared - chapBase + 1));
+                const canResume = nextSub > 1;
                 this._makeButton(
-                    rightBox, 'StartCh1', midCleared ? -112 : 0, -142, midCleared ? 210 : 340, 46,
-                    `从 ${curChap}-1 开始探险`,
+                    rightBox, 'StartResume', canResume ? -92 : 0, -142, canResume ? 248 : 340, 46,
+                    canResume ? `继续探险 ${curChap}-${nextSub}` : `从 ${curChap}-1 开始探险`,
                     new Color(34, 126, 98, 250), new Color(252, 224, 138, 255),
-                    () => { this._selectedStartStage = (curChap - 1) * 10 + 1; this._startNewRun(); }, 16
+                    () => { this._selectedStartStage = chapBase + nextSub; this._startNewRun(); }, 16
                 );
-                if (midCleared) {
+                if (canResume) {
                     this._makeButton(
-                        rightBox, 'StartCh6', 112, -142, 210, 46,
-                        `从 ${curChap}-6 续关`,
-                        new Color(62, 106, 54, 248), new Color(252, 232, 148, 255),
-                        () => { this._selectedStartStage = (curChap - 1) * 10 + 6; this._startNewRun(); }, 16
+                        rightBox, 'StartRestart', 124, -142, 168, 46,
+                        `从 ${curChap}-1 重打`,
+                        new Color(52, 82, 74, 244), new Color(216, 212, 184, 230),
+                        () => { this._selectedStartStage = chapBase + 1; this._startNewRun(); }, 14
                     );
                 }
             }
 
-            // 限时节日 Boss 挑战入口
-            const curTermId = GameApp.inst?.time.getDate().solarTerm.id ?? 'lichun';
-            const activeFest = DataManager.inst.getActiveFestival(curTermId);
+            // B-6：纯粹动森派现实公/农历限时节日 Boss 入口（非现实节日日期严格隐藏）
+            const activeFest = DataManager.inst.getActiveFestival();
             if (activeFest) {
                 this._makeButton(
-                    rightBox, 'BtnFestBoss', 0, -190, 434, 34, `🔥 限时节日秘境：挑战 ${activeFest.bossName}`,
+                    rightBox, 'BtnFestBoss', 0, -190, 434, 34, `现实佳节限定 · ${activeFest.name}`,
                     new Color(168, 52, 42, 250), new Color(252, 224, 134, 255),
                     () => this._startFestivalBossRun(activeFest.bossKind as EnemyKind, activeFest.name, activeFest.dropSeedId, activeFest.dropDecorId, activeFest.rewardGold),
                     13
@@ -1416,10 +1419,11 @@ export class DungeonOverlay extends Component {
         this._modalOpen = false;
         this._modalLayer.removeAllChildren();
 
+        const xuanmoFavor = Number(GameApp.inst?.saveData.npcFlags['favor_xuanmo'] ?? 0);
         this._buffs = {
-            dmgMult: 1,
+            dmgMult: xuanmoFavor >= 150 ? 1.15 : 1,
             critBonus: 0,
-            shieldMaxBonus: 0,
+            shieldMaxBonus: xuanmoFavor >= 30 ? 1 : 0,
             hpMaxBonus: 0,
             meleeRangeBonus: 0,
             killEnergyBonus: 0,
@@ -1431,8 +1435,8 @@ export class DungeonOverlay extends Component {
         };
         this._maxHp = 10;
         this._hp = 10;
-        this._maxShield = 4;
-        this._shield = 4;
+        this._maxShield = 4 + (xuanmoFavor >= 30 ? 1 : 0);
+        this._shield = this._maxShield;
         this._maxEnergy = 180;
         this._energy = 180;
         this._runGold = 0;
