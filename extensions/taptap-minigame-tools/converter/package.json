@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "terser": "^5.18.2"
+    "terser": "^5.51.3"
   },
   "dependencies": {
     "@babel/core": "^7.17.10",
