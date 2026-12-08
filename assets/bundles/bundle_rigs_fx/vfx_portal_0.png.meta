@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "58a261d7-c5d9-4aae-83b4-334f9992bac5",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "58a261d7-c5d9-4aae-83b4-334f9992bac5",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "58a261d7-c5d9-4aae-83b4-334f9992bac5@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_portal_0"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": -1.5,
+        "offsetY": 0.5,
+        "trimX": 18,
+        "trimY": 21,
+        "width": 153,
+        "height": 149,
+        "rawWidth": 192,
+        "rawHeight": 192,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "58a261d7-c5d9-4aae-83b4-334f9992bac5@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -76.5,
+            -74.5,
+            0,
+            76.5,
+            -74.5,
+            0,
+            -76.5,
+            74.5,
+            0,
+            76.5,
+            74.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            18,
+            171,
+            171,
+            171,
+            18,
+            22,
+            171,
+            22
+          ],
+          "nuv": [
+            0.09375,
+            0.11458333333333333,
+            0.890625,
+            0.11458333333333333,
+            0.09375,
+            0.890625,
+            0.890625,
+            0.890625
+          ],
+          "minPos": [
+            -76.5,
+            -74.5,
+            0
+          ],
+          "maxPos": [
+            76.5,
+            74.5,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "58a261d7-c5d9-4aae-83b4-334f9992bac5@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "vfx_portal_0"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "58a261d7-c5d9-4aae-83b4-334f9992bac5@6c48a"
+  }
+}

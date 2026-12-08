@@ -1,0 +1,19 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "73efaa81-477e-4823-b4e3-2b07e38deab3",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "bundle_islands",
+    "priority": 1,
+    "compressionType": {
+      "wechatgame": "subpackage",
+      "miniGame": "subpackage"
+    },
+    "isRemoteBundle": {},
+    "bundleConfigID": "minigame_subpackage"
+  }
+}

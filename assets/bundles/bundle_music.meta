@@ -1,0 +1,19 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "3201982f-1256-4742-b319-97ee3fd38113",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "bundle_music",
+    "priority": 1,
+    "compressionType": {
+      "wechatgame": "subpackage",
+      "miniGame": "subpackage"
+    },
+    "isRemoteBundle": {},
+    "bundleConfigID": "minigame_subpackage"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "8ea2a64f-192f-4962-97e0-e89a0e3bb72c",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "bundle_rigs",
+    "priority": 1,
+    "compressionType": {
+      "wechatgame": "subpackage",
+      "miniGame": "subpackage"
+    },
+    "isRemoteBundle": {},
+    "bundleConfigID": "minigame_subpackage"
+  }
+}

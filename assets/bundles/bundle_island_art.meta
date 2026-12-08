@@ -1,0 +1,19 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "c31b307e-10e3-457f-8f95-555eb22c2b2e",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "bundle_island_art",
+    "priority": 1,
+    "compressionType": {
+      "wechatgame": "subpackage",
+      "miniGame": "subpackage"
+    },
+    "isRemoteBundle": {},
+    "bundleConfigID": "minigame_subpackage"
+  }
+}

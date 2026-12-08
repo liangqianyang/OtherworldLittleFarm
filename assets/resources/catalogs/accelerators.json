@@ -1,0 +1,86 @@
+{
+  "$schema_version": "3.0.0",
+  "accelerators": [
+    {
+      "id": "accel_wood_ash",
+      "name": "草木灰肥",
+      "scope": "single",
+      "addDays": 1,
+      "instant": false,
+      "maxTier": "legend",
+      "ignoreSeasonPenalty": false,
+      "dailyLimited": true,
+      "buyPrice": 15,
+      "sources": [
+        "shop_overworld",
+        "compost_fish"
+      ],
+      "description": "最常用救急肥，单株灵植成长推进 +1 天（单株每日限施 1 次常规肥）。"
+    },
+    {
+      "id": "accel_spring_dew",
+      "name": "春雨甘露壶",
+      "scope": "area3x3",
+      "addDays": 1,
+      "instant": false,
+      "maxTier": "legend",
+      "ignoreSeasonPenalty": false,
+      "dailyLimited": true,
+      "buyPrice": 0,
+      "sources": [
+        "dungeon_miniboss",
+        "defense_first_clear"
+      ],
+      "description": "成片赶工神器，3×3 九宫格范围内所有灵植成长 +1 天（受单日限施保护）。"
+    },
+    {
+      "id": "accel_spirit_spring",
+      "name": "千年灵泉水",
+      "scope": "single",
+      "addDays": 9,
+      "instant": true,
+      "maxTier": "rare",
+      "ignoreSeasonPenalty": false,
+      "dailyLimited": false,
+      "buyPrice": 0,
+      "sources": [
+        "dungeon_chapter_boss",
+        "merchant_limited"
+      ],
+      "description": "珍品及以下单株灵植瞬间成熟，可打破单日施肥限制，专供封印急守救场。"
+    },
+    {
+      "id": "accel_solar_talisman",
+      "name": "节气催生符",
+      "scope": "single",
+      "addDays": 2,
+      "instant": false,
+      "maxTier": "legend",
+      "ignoreSeasonPenalty": true,
+      "dailyLimited": true,
+      "buyPrice": 0,
+      "sources": [
+        "solar_checkin",
+        "solar_quest"
+      ],
+      "description": "反季节抢种核心道具，令目标灵植无视季节限制并直接推进 2 天。"
+    },
+    {
+      "id": "accel_gold_hourglass",
+      "name": "金曦时光沙漏",
+      "scope": "single",
+      "addDays": 9,
+      "instant": true,
+      "maxTier": "legend",
+      "ignoreSeasonPenalty": true,
+      "dailyLimited": false,
+      "buyPrice": 0,
+      "sources": [
+        "festival_boss",
+        "achievement",
+        "ad_farm_accelerate"
+      ],
+      "description": "最珍贵催熟神器，含年度绝品在内任意 1 株秒熟，且无视单日施肥限制。"
+    }
+  ]
+}

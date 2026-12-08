@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "11ddacd7-c986-4c9e-8dc3-dec6fcf90938",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "11ddacd7-c986-4c9e-8dc3-dec6fcf90938",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "11ddacd7-c986-4c9e-8dc3-dec6fcf90938@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "furn_pumpkin_lantern"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0,
+        "trimX": 4,
+        "trimY": 7,
+        "width": 120,
+        "height": 114,
+        "rawWidth": 128,
+        "rawHeight": 128,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "11ddacd7-c986-4c9e-8dc3-dec6fcf90938@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -60,
+            -57,
+            0,
+            60,
+            -57,
+            0,
+            -60,
+            57,
+            0,
+            60,
+            57,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            4,
+            121,
+            124,
+            121,
+            4,
+            7,
+            124,
+            7
+          ],
+          "nuv": [
+            0.03125,
+            0.0546875,
+            0.96875,
+            0.0546875,
+            0.03125,
+            0.9453125,
+            0.96875,
+            0.9453125
+          ],
+          "minPos": [
+            -60,
+            -57,
+            0
+          ],
+          "maxPos": [
+            60,
+            57,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "11ddacd7-c986-4c9e-8dc3-dec6fcf90938@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "furn_pumpkin_lantern"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "11ddacd7-c986-4c9e-8dc3-dec6fcf90938@6c48a"
+  }
+}

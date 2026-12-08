@@ -1,0 +1,89 @@
+{
+  "$schema_version": "3.0.0",
+  "provider": "taptap",
+  "mockDelayMs": 1200,
+  "preloadRetries": 3,
+  "placements": [
+    {
+      "id": "ad_dungeon_revive",
+      "name": "地牢原地复活",
+      "enabled": true,
+      "dailyLimit": 0,
+      "runLimit": 1,
+      "adUnitId": "",
+      "rewardDesc": "原地满血满盾复活 + 2 秒无敌 + 清屏冲击波"
+    },
+    {
+      "id": "ad_defense_revive",
+      "name": "防线护印续战",
+      "enabled": true,
+      "dailyLimit": 0,
+      "runLimit": 1,
+      "adUnitId": "",
+      "rewardDesc": "保留全盘已种灵植 + 震灭近身群妖 + 恢复65%结界耐久 + 赠150天罡灵露"
+    },
+    {
+      "id": "ad_defense_bait",
+      "name": "防线鲜鱼香饵补给",
+      "enabled": true,
+      "dailyLimit": 3,
+      "runLimit": 0,
+      "adUnitId": "",
+      "rewardDesc": "立即获赠 2 条碧玉小鱼，可用于防线摆放 3×3 范围鲜鱼香饵聚怪"
+    },
+    {
+      "id": "ad_farm_accelerate",
+      "name": "农田紧急催熟",
+      "enabled": true,
+      "dailyLimit": 3,
+      "runLimit": 0,
+      "adUnitId": "",
+      "rewardDesc": "单块田立推 1 天，或单株凡/灵品瞬间成熟（打破单日施肥限制）"
+    },
+    {
+      "id": "ad_qi_emergency",
+      "name": "灵脉枯竭急救",
+      "enabled": true,
+      "dailyLimit": 1,
+      "runLimit": 0,
+      "adUnitId": "",
+      "rewardDesc": "立即补充 +30 主岛灵气并解除当日枯竭预警"
+    },
+    {
+      "id": "ad_battle_double",
+      "name": "战后收益翻倍",
+      "enabled": true,
+      "dailyLimit": 3,
+      "runLimit": 0,
+      "adUnitId": "",
+      "rewardDesc": "本场结算金币、玄铁与基础种子翻倍"
+    },
+    {
+      "id": "ad_merchant_refresh",
+      "name": "云游商人刷新",
+      "enabled": true,
+      "dailyLimit": 2,
+      "runLimit": 0,
+      "adUnitId": "",
+      "rewardDesc": "免费刷新游商货架，或塔防战前临时借用 1 株试用灵植"
+    },
+    {
+      "id": "ad_altar_reroll",
+      "name": "秘境祭坛重选",
+      "enabled": true,
+      "dailyLimit": 0,
+      "runLimit": 1,
+      "adUnitId": "",
+      "rewardDesc": "重新抽取一组祭坛祝福"
+    },
+    {
+      "id": "ad_shop_heal",
+      "name": "秘境商铺补给",
+      "enabled": true,
+      "dailyLimit": 0,
+      "runLimit": 1,
+      "adUnitId": "",
+      "rewardDesc": "恢复最多 4 点生命"
+    }
+  ]
+}

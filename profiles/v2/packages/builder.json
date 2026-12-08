@@ -1,0 +1,88 @@
+{
+  "__version__": "1.3.9",
+  "log": {
+    "level": 2
+  },
+  "common": {
+    "buildPath": "project://build"
+  },
+  "BuildTaskManager": {
+    "taskMap": {
+      "1796609510638": {
+        "type": "build",
+        "id": "1796609510638",
+        "progress": 1,
+        "state": "success",
+        "stage": "build",
+        "message": "2026-12-8 10:16:42 build success in 32 s!",
+        "detailMessage": "build task(wechatgame) in 31975!\r",
+        "options": {
+          "name": "OtherworldLittleFarmV2",
+          "server": "",
+          "engineModulesConfigKey": "defaultConfig",
+          "platform": "wechatgame",
+          "buildPath": "project://build",
+          "debug": false,
+          "buildMode": "normal",
+          "mangleProperties": false,
+          "md5Cache": false,
+          "skipCompressTexture": false,
+          "sourceMaps": false,
+          "overwriteProjectSettings": {
+            "macroConfig": {
+              "cleanupImageCache": "on"
+            },
+            "includeModules": {
+              "physics": "inherit-project-setting",
+              "physics-2d": "inherit-project-setting",
+              "gfx-webgl2": "off"
+            }
+          },
+          "nativeCodeBundleMode": "wasm",
+          "polyfills": {
+            "asyncFunctions": false
+          },
+          "experimentalEraseModules": false,
+          "startSceneAssetBundle": false,
+          "bundleConfigs": [],
+          "inlineEnum": true,
+          "useBuiltinServer": false,
+          "md5CacheOptions": {
+            "excludes": [],
+            "includes": [],
+            "replaceOnly": [],
+            "handleTemplateMd5Link": true
+          },
+          "mainBundleIsRemote": false,
+          "mainBundleCompressionType": "merge_dep",
+          "useSplashScreen": true,
+          "bundleCommonChunk": false,
+          "packAutoAtlas": true,
+          "startScene": "b5cf3ede-659f-4eec-9103-ecfa268ac4df",
+          "outputName": "wechatgame",
+          "taskName": "wechatgame",
+          "scenes": [
+            {
+              "url": "db://assets/scenes/launch.scene",
+              "uuid": "b5cf3ede-659f-4eec-9103-ecfa268ac4df"
+            }
+          ],
+          "wasmCompressionMode": false,
+          "binGroupConfig": {
+            "threshold": 16,
+            "enable": false
+          },
+          "packages": {},
+          "__version__": "1.3.9",
+          "__builderUiBuildAllBatchTime": 1796609510636,
+          "__builderUiTaskNavigation": "mxe1jkv9-xwtkfuzyuva:5",
+          "__builderUiTaskTime": 1796696170125,
+          "logDest": "project://temp/builder/log/wechatgame12-7-2026 10-11.log",
+          "taskId": "1796609510638"
+        },
+        "time": "12-8-2026 10:16:10",
+        "dirty": false
+      }
+    }
+  }
+}

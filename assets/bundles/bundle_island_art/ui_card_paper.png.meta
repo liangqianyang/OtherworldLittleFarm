@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "bfce9242-f752-4eea-a21d-2bcb302e748f",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isRGBE": false,
+        "imageUuidOrDatabaseUri": "bfce9242-f752-4eea-a21d-2bcb302e748f",
+        "isUuid": true,
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "uuid": "bfce9242-f752-4eea-a21d-2bcb302e748f@6c48a",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "ui_card_paper"
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "none",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0,
+        "trimX": 0,
+        "trimY": 0,
+        "width": 180,
+        "height": 179,
+        "rawWidth": 180,
+        "rawHeight": 179,
+        "borderTop": 22,
+        "borderBottom": 22,
+        "borderLeft": 22,
+        "borderRight": 22,
+        "packable": false,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "bfce9242-f752-4eea-a21d-2bcb302e748f@6c48a",
+        "atlasUuid": "",
+        "vertices": {
+          "rawPosition": [
+            -90,
+            -89.5,
+            0,
+            90,
+            -89.5,
+            0,
+            -90,
+            89.5,
+            0,
+            90,
+            89.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            0,
+            179,
+            180,
+            179,
+            0,
+            0,
+            180,
+            0
+          ],
+          "nuv": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "minPos": [
+            -90,
+            -89.5,
+            0
+          ],
+          "maxPos": [
+            90,
+            89.5,
+            0
+          ]
+        }
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "uuid": "bfce9242-f752-4eea-a21d-2bcb302e748f@f9941",
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "displayName": "ui_card_paper"
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "bfce9242-f752-4eea-a21d-2bcb302e748f@6c48a"
+  }
+}

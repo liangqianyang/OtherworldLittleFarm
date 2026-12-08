@@ -1,0 +1,8237 @@
+{
+  "$schema_version": "3.8.0",
+  "protectionDays": 5,
+  "totalStages": 100,
+  "stages": [
+    {
+      "id": "def_stage_1",
+      "stageNumber": 1,
+      "name": "第1关 · 三路灵茵",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.58,
+      "speedMult": 0.72,
+      "monsterPreview": [
+        "imp"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "spirit_tea",
+        "cloud_bamboo_shoot",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 59,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "新手引导首战：12秒宽裕布阵，先种2株【谷雨灵茶】产露，再用【穿云笋】迎击慢速竹篓小妖。",
+      "mainline": {
+        "scoutHp": 50.0,
+        "scoutSpeed": 21.0,
+        "waveCounts": [
+          3,
+          5,
+          8
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              2
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 3.4,
+            "gap": 5.2,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 2,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 2.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_2",
+      "stageNumber": 2,
+      "name": "第2关 · 三路灵茵",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.6,
+      "speedMult": 0.73,
+      "monsterPreview": [
+        "imp",
+        "dew_thief"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "spirit_tea",
+        "cloud_bamboo_shoot",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 63,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "【偷灵布袋妖】出没！青云灵狐会抢先捡露，击倒布袋妖还能爆出+50大灵露球。",
+      "mainline": {
+        "scoutHp": 50.0,
+        "scoutSpeed": 23.0,
+        "waveCounts": [
+          3,
+          6,
+          9
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 3.4,
+            "gap": 5.2,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "dew_thief"
+            ],
+            "fillAt": 3.4,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "dew_thief"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "dew_thief"
+            ],
+            "fillAt": 1.5,
+            "gap": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_3",
+      "stageNumber": 3,
+      "name": "第3关 · 三路灵茵",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.63,
+      "speedMult": 0.74,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "spirit_tea",
+        "cloud_bamboo_shoot",
+        "iron_melon",
+        "thunder_potato"
+      ],
+      "dualRift": false,
+      "rewardGold": 67,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "【顶锅铁甲妖】登场！前排摆【铁壳冬瓜】抗揍，后排埋【雷火薯】一炸破甲。",
+      "mainline": {
+        "scoutHp": 65.0,
+        "scoutSpeed": 29.0,
+        "waveCounts": [
+          3,
+          6,
+          10
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem"
+            ],
+            "fillAt": 4.9,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "imp"
+              },
+              {
+                "delay": 2.5,
+                "row": 1,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem"
+            ],
+            "fillAt": 1.5,
+            "gap": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_4",
+      "stageNumber": 4,
+      "name": "第4关 · 三路灵茵",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 4,
+      "waves": 3,
+      "hpMult": 0.65,
+      "speedMult": 0.75,
+      "monsterPreview": [
+        "imp",
+        "golem"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "spirit_tea",
+        "cloud_bamboo_shoot",
+        "iron_melon",
+        "thunder_potato"
+      ],
+      "dualRift": false,
+      "rewardGold": 71,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "【顶锅铁甲妖】登场！前排摆【铁壳冬瓜】抗揍，后排埋【雷火薯】一炸破甲。",
+      "mainline": {
+        "scoutHp": 70.0,
+        "scoutSpeed": 31.0,
+        "waveCounts": [
+          4,
+          7,
+          10
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem"
+            ],
+            "fillAt": 1.5,
+            "gap": 2.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 4.6,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "golem"
+              },
+              {
+                "delay": 2.2,
+                "row": 3,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_5",
+      "stageNumber": 5,
+      "name": "第5关 · 先锋统领",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 5,
+      "waves": 3,
+      "hpMult": 0.67,
+      "speedMult": 0.76,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "elite"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "spirit_tea",
+        "iron_melon",
+        "thunder_potato",
+        "golden_corn"
+      ],
+      "dualRift": false,
+      "rewardGold": 90,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_solar_talisman",
+      "description": "五关小统领战：【幽篁巡林统领】率队压境，善用【黄金玉米】黄油定身控杀统领！",
+      "mainline": {
+        "scoutHp": 75.0,
+        "scoutSpeed": 32.0,
+        "waveCounts": [
+          4,
+          8,
+          11
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 4.9,
+            "gap": 3.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "imp",
+                "speedFactor": 1.1875
+              },
+              {
+                "delay": 2.5,
+                "row": 1,
+                "kind": "imp",
+                "speedFactor": 1.1875
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 4,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1.5,
+                "row": 2,
+                "kind": "golem"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 8.4,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "imp"
+              },
+              {
+                "delay": 6,
+                "row": 2,
+                "kind": "elite"
+              },
+              {
+                "delay": 10,
+                "row": 3,
+                "kind": "golem"
+              }
+            ],
+            "restBefore": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_6",
+      "stageNumber": 6,
+      "name": "第6关 · 三路灵茵",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 5,
+      "waves": 3,
+      "hpMult": 0.7,
+      "speedMult": 0.77,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "bamboo_archer"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "iron_melon",
+        "golden_corn",
+        "peanut",
+        "thunder_potato"
+      ],
+      "dualRift": false,
+      "rewardGold": 79,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "【翠竹弓妖】会在远处停步射箭消耗前排！用【铁壳冬瓜】护阵、【黄金玉米】越障抛投反制。",
+      "mainline": {
+        "scoutHp": 75.0,
+        "scoutSpeed": 34.0,
+        "waveCounts": [
+          4,
+          8,
+          13
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 6.4,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "golem"
+              },
+              {
+                "delay": 4,
+                "row": 3,
+                "kind": "bamboo_archer"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 1.5,
+            "gap": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_7",
+      "stageNumber": 7,
+      "name": "第7关 · 三路灵茵",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 5,
+      "waves": 3,
+      "hpMult": 0.72,
+      "speedMult": 0.78,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "bamboo_archer"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "iron_melon",
+        "golden_corn",
+        "peanut",
+        "thunder_potato"
+      ],
+      "dualRift": false,
+      "rewardGold": 83,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "【翠竹弓妖】会在远处停步射箭消耗前排！用【铁壳冬瓜】护阵、【黄金玉米】越障抛投反制。",
+      "mainline": {
+        "scoutHp": 80.0,
+        "scoutSpeed": 35.0,
+        "waveCounts": [
+          5,
+          9,
+          14
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 8.4,
+            "gap": 3.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "imp",
+                "speedFactor": 1.2
+              },
+              {
+                "delay": 2.2,
+                "row": 1,
+                "kind": "imp",
+                "speedFactor": 1.2
+              },
+              {
+                "delay": 6,
+                "row": 3,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 5.4,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "golem"
+              },
+              {
+                "delay": 3,
+                "row": 1,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 1.5,
+            "gap": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_8",
+      "stageNumber": 8,
+      "name": "第8关 · 三路灵茵",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 5,
+      "waves": 3,
+      "hpMult": 0.75,
+      "speedMult": 0.79,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "bamboo_archer",
+        "dew_thief"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "iron_melon",
+        "golden_corn",
+        "peanut",
+        "thunder_potato"
+      ],
+      "dualRift": false,
+      "rewardGold": 87,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "【翠竹弓妖】会在远处停步射箭消耗前排！用【铁壳冬瓜】护阵、【黄金玉米】越障抛投反制。",
+      "mainline": {
+        "scoutHp": 85.0,
+        "scoutSpeed": 36.0,
+        "waveCounts": [
+          5,
+          9,
+          14
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 9.4,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 2,
+                "kind": "golem"
+              },
+              {
+                "delay": 7,
+                "row": 3,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 1.5,
+            "gap": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_9",
+      "stageNumber": 9,
+      "name": "第9关 · 三路灵茵",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 5,
+      "waves": 3,
+      "hpMult": 0.77,
+      "speedMult": 0.8,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "bamboo_archer",
+        "dew_thief"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "iron_melon",
+        "golden_corn",
+        "peanut",
+        "thunder_potato"
+      ],
+      "dualRift": false,
+      "rewardGold": 91,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "【翠竹弓妖】会在远处停步射箭消耗前排！用【铁壳冬瓜】护阵、【黄金玉米】越障抛投反制。",
+      "mainline": {
+        "scoutHp": 90.0,
+        "scoutSpeed": 37.0,
+        "waveCounts": [
+          5,
+          10,
+          16
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 1.5,
+            "gap": 2.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 9.2,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "imp",
+                "speedFactor": 1.135135135135135
+              },
+              {
+                "delay": 2.4,
+                "row": 1,
+                "kind": "imp",
+                "speedFactor": 1.135135135135135
+              },
+              {
+                "delay": 5.4,
+                "row": 3,
+                "kind": "imp"
+              },
+              {
+                "delay": 6.8,
+                "row": 3,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_10",
+      "stageNumber": 10,
+      "name": "第10关 · 震山石甲王",
+      "biomeId": "plain_3lane",
+      "biomeName": "一阶·三路灵茵",
+      "activeRows": [
+        1,
+        2,
+        3
+      ],
+      "cardSlots": 5,
+      "waves": 4,
+      "hpMult": 0.79,
+      "speedMult": 0.81,
+      "monsterPreview": [
+        "imp",
+        "golem",
+        "bamboo_archer",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          4,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "iron_melon",
+        "golden_corn",
+        "thunder_potato",
+        "peanut"
+      ],
+      "dualRift": false,
+      "rewardGold": 130,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "十关镇印战：【震山石甲王】亲自踏阵，周期震石减伤，备好【雷火薯】与连发射手破甲！",
+      "mainline": {
+        "scoutHp": 95.0,
+        "scoutSpeed": 38.0,
+        "waveCounts": [
+          5,
+          8,
+          11,
+          13
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 1.5,
+            "gap": 2.5
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp",
+              "imp",
+              "golem",
+              "bamboo_archer"
+            ],
+            "fillAt": 1.5,
+            "gap": 1.6
+          },
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 10,
+                "row": 2,
+                "kind": "boss"
+              }
+            ],
+            "restBefore": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_11",
+      "stageNumber": 11,
+      "name": "第11关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 0.82,
+      "speedMult": 0.82,
+      "monsterPreview": [
+        "door_shield",
+        "wall_jumper",
+        "fly_ink",
+        "dew_thief"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "flame_pepper",
+        "peanut"
+      ],
+      "dualRift": false,
+      "rewardGold": 99,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "五路立体攻势：把主力射手种在发光【✦聚灵阵】上享+32%攻速，配合【炎椒藤】引燃穿云火矢！",
+      "mainline": {
+        "scoutHp": 95.0,
+        "scoutSpeed": 38.0,
+        "waveCounts": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 3.4,
+            "gap": 3.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 2,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 3.4,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 0,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 3.4,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 4,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 3.4,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 2,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_12",
+      "stageNumber": 12,
+      "name": "第12关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 0.84,
+      "speedMult": 0.83,
+      "monsterPreview": [
+        "imp",
+        "door_shield",
+        "wall_jumper"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "golden_corn",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 103,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
+      "mainline": {
+        "scoutHp": 96.07,
+        "scoutSpeed": 38.07,
+        "waveCounts": [
+          4,
+          7,
+          10,
+          13
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 9,
+                "row": 3,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 9,
+                "row": 0,
+                "kind": "wall_jumper"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 6,
+                "row": 1,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 14,
+                "row": 3,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_13",
+      "stageNumber": 13,
+      "name": "第13关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 0.86,
+      "speedMult": 0.83,
+      "monsterPreview": [
+        "golem",
+        "fly_ink",
+        "bamboo_archer"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "sky_bamboo",
+        "cloud_bamboo_shoot",
+        "fest_dragon_calamus",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 107,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "防空对射局：【提灯纸鸢妖】悬空越过矮植，在【撑天竹】上叠种射手或用【驱邪香蒲】全屏追踪防空！",
+      "mainline": {
+        "scoutHp": 97.14,
+        "scoutSpeed": 38.14,
+        "waveCounts": [
+          4,
+          7,
+          11,
+          14
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "fly_ink"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "golem"
+              },
+              {
+                "delay": 4,
+                "row": 3,
+                "kind": "bamboo_archer"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 4,
+                "row": 2,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 8,
+                "row": 3,
+                "kind": "golem"
+              }
+            ],
+            "restBefore": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_14",
+      "stageNumber": 14,
+      "name": "第14关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 0.89,
+      "speedMult": 0.84,
+      "monsterPreview": [
+        "door_shield",
+        "wall_jumper",
+        "fly_ink",
+        "dew_thief"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "flame_pepper",
+        "peanut"
+      ],
+      "dualRift": false,
+      "rewardGold": 111,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "五路立体攻势：把主力射手种在发光【✦聚灵阵】上享+32%攻速，配合【炎椒藤】引燃穿云火矢！",
+      "mainline": {
+        "scoutHp": 98.21,
+        "scoutSpeed": 38.21,
+        "waveCounts": [
+          4,
+          8,
+          12,
+          15
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 4,
+                "row": 3,
+                "kind": "dew_thief"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 5,
+                "row": 3,
+                "kind": "wall_jumper"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 0,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 3,
+                "row": 4,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 7,
+                "row": 2,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 10,
+                "row": 3,
+                "kind": "fly_ink"
+              }
+            ],
+            "restBefore": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_15",
+      "stageNumber": 15,
+      "name": "第15关 · 先锋统领",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 0.91,
+      "speedMult": 0.85,
+      "monsterPreview": [
+        "imp",
+        "door_shield",
+        "wall_jumper",
+        "elite"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "golden_corn",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 130,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_solar_talisman",
+      "description": "先锋统领战：章节精英统领督战五路灵脉！破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
+      "mainline": {
+        "scoutHp": 99.29,
+        "scoutSpeed": 38.29,
+        "waveCounts": [
+          4,
+          8,
+          13,
+          16
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 0,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 6,
+                "row": 2,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 6,
+                "row": 0,
+                "kind": "wall_jumper"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 7,
+                "row": 2,
+                "kind": "elite"
+              },
+              {
+                "delay": 13,
+                "row": 3,
+                "kind": "wall_jumper"
+              }
+            ],
+            "restBefore": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_16",
+      "stageNumber": 16,
+      "name": "第16关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 0.94,
+      "speedMult": 0.86,
+      "monsterPreview": [
+        "golem",
+        "fly_ink",
+        "bamboo_archer"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "sky_bamboo",
+        "cloud_bamboo_shoot",
+        "fest_dragon_calamus",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 119,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "防空对射局：【提灯纸鸢妖】悬空越过矮植，在【撑天竹】上叠种射手或用【驱邪香蒲】全屏追踪防空！",
+      "mainline": {
+        "scoutHp": 100.36,
+        "scoutSpeed": 38.36,
+        "waveCounts": [
+          4,
+          8,
+          13,
+          17
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "fly_ink"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 4,
+                "row": 2,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 8,
+                "row": 4,
+                "kind": "golem"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 2,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 4,
+                "row": 1,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 7,
+                "row": 4,
+                "kind": "golem"
+              },
+              {
+                "delay": 10,
+                "row": 4,
+                "kind": "bamboo_archer"
+              }
+            ],
+            "restBefore": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_17",
+      "stageNumber": 17,
+      "name": "第17关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 0.96,
+      "speedMult": 0.87,
+      "monsterPreview": [
+        "door_shield",
+        "wall_jumper",
+        "fly_ink",
+        "dew_thief"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "flame_pepper",
+        "peanut"
+      ],
+      "dualRift": false,
+      "rewardGold": 123,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "五路立体攻势：把主力射手种在发光【✦聚灵阵】上享+32%攻速，配合【炎椒藤】引燃穿云火矢！",
+      "mainline": {
+        "scoutHp": 101.43,
+        "scoutSpeed": 38.43,
+        "waveCounts": [
+          4,
+          8,
+          14,
+          17
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 5,
+                "row": 1,
+                "kind": "wall_jumper"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 6,
+                "row": 1,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 10,
+                "row": 2,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 6,
+                "row": 1,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 9,
+                "row": 2,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 12,
+                "row": 0,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_18",
+      "stageNumber": 18,
+      "name": "第18关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 0.98,
+      "speedMult": 0.88,
+      "monsterPreview": [
+        "imp",
+        "door_shield",
+        "wall_jumper"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "golden_corn",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 127,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
+      "mainline": {
+        "scoutHp": 102.5,
+        "scoutSpeed": 38.5
+      }
+    },
+    {
+      "id": "def_stage_19",
+      "stageNumber": 19,
+      "name": "第19关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 4,
+      "hpMult": 1.01,
+      "speedMult": 0.89,
+      "monsterPreview": [
+        "golem",
+        "fly_ink",
+        "bamboo_archer"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "sky_bamboo",
+        "cloud_bamboo_shoot",
+        "fest_dragon_calamus",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 131,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "防空对射局：【提灯纸鸢妖】悬空越过矮植，在【撑天竹】上叠种射手或用【驱邪香蒲】全屏追踪防空！",
+      "mainline": {
+        "scoutHp": 103.57,
+        "scoutSpeed": 38.57,
+        "waveCounts": [
+          4,
+          8,
+          15,
+          18
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1.5,
+            "gap": 3.5
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 6,
+                "row": 3,
+                "kind": "bamboo_archer"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 3,
+                "kind": "golem"
+              },
+              {
+                "delay": 6,
+                "row": 2,
+                "kind": "fly_ink"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 3,
+                "row": 2,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 9,
+                "row": 4,
+                "kind": "golem"
+              },
+              {
+                "delay": 12,
+                "row": 4,
+                "kind": "bamboo_archer"
+              }
+            ],
+            "restBefore": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_20",
+      "stageNumber": 20,
+      "name": "第20关 · 青竹千钧王",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.03,
+      "speedMult": 0.9,
+      "monsterPreview": [
+        "door_shield",
+        "wall_jumper",
+        "fly_ink",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "flame_pepper",
+        "peanut"
+      ],
+      "dualRift": false,
+      "rewardGold": 170,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "镇关大妖王【青竹千钧王】降临！注意利用聚灵阵高攻速集火破除首领护体罡气。",
+      "mainline": {
+        "scoutHp": 104.64,
+        "scoutSpeed": 38.64,
+        "waveCounts": [
+          4,
+          8,
+          12,
+          14,
+          16
+        ],
+        "wavePlans": [
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 5.4,
+            "gap": 3.5,
+            "spawns": [
+              {
+                "delay": 3,
+                "row": 2,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 2.5,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 5,
+                "row": 2,
+                "kind": "fly_ink"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 1,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 5,
+                "row": 3,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 10,
+                "row": 2,
+                "kind": "fly_ink"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 2.5,
+            "gap": 1.6,
+            "spawns": [
+              {
+                "delay": 1,
+                "row": 0,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 5,
+                "row": 2,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 9,
+                "row": 3,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 13,
+                "row": 4,
+                "kind": "door_shield"
+              }
+            ],
+            "restBefore": 6
+          },
+          {
+            "rows": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "fillPool": [
+              "imp"
+            ],
+            "fillAt": 1,
+            "gap": 1.15,
+            "spawns": [
+              {
+                "delay": 2,
+                "row": 0,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 5,
+                "row": 3,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 9,
+                "row": 1,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 18,
+                "row": 2,
+                "kind": "boss"
+              },
+              {
+                "delay": 26,
+                "row": 3,
+                "kind": "door_shield"
+              },
+              {
+                "delay": 28,
+                "row": 1,
+                "kind": "wall_jumper"
+              },
+              {
+                "delay": 30,
+                "row": 2,
+                "kind": "fly_ink"
+              },
+              {
+                "delay": 32,
+                "row": 4,
+                "kind": "imp"
+              }
+            ],
+            "restBefore": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "def_stage_21",
+      "stageNumber": 21,
+      "name": "第21关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.05,
+      "speedMult": 0.91,
+      "monsterPreview": [
+        "imp",
+        "door_shield",
+        "wall_jumper"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "golden_corn",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 139,
+      "rewardShards": 1,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
+      "mainline": {
+        "scoutHp": 105.71,
+        "scoutSpeed": 38.71
+      }
+    },
+    {
+      "id": "def_stage_22",
+      "stageNumber": 22,
+      "name": "第22关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.08,
+      "speedMult": 0.92,
+      "monsterPreview": [
+        "golem",
+        "fly_ink",
+        "bamboo_archer"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "sky_bamboo",
+        "cloud_bamboo_shoot",
+        "fest_dragon_calamus",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 143,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "防空对射局：【提灯纸鸢妖】悬空越过矮植，在【撑天竹】上叠种射手或用【驱邪香蒲】全屏追踪防空！",
+      "mainline": {
+        "scoutHp": 106.79,
+        "scoutSpeed": 38.79
+      }
+    },
+    {
+      "id": "def_stage_23",
+      "stageNumber": 23,
+      "name": "第23关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.1,
+      "speedMult": 0.93,
+      "monsterPreview": [
+        "door_shield",
+        "wall_jumper",
+        "fly_ink",
+        "dew_thief"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "flame_pepper",
+        "peanut"
+      ],
+      "dualRift": false,
+      "rewardGold": 147,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "五路立体攻势：把主力射手种在发光【✦聚灵阵】上享+32%攻速，配合【炎椒藤】引燃穿云火矢！",
+      "mainline": {
+        "scoutHp": 107.86,
+        "scoutSpeed": 38.86
+      }
+    },
+    {
+      "id": "def_stage_24",
+      "stageNumber": 24,
+      "name": "第24关 · 五路灵脉",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.13,
+      "speedMult": 0.94,
+      "monsterPreview": [
+        "imp",
+        "door_shield",
+        "wall_jumper"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "sky_bamboo",
+        "golden_corn",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 151,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
+      "mainline": {
+        "scoutHp": 108.93,
+        "scoutSpeed": 38.93
+      }
+    },
+    {
+      "id": "def_stage_25",
+      "stageNumber": 25,
+      "name": "第25关 · 鬼面织网毒蛛",
+      "biomeId": "leyline_5lane",
+      "biomeName": "二阶·五路灵脉",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 6,
+      "waves": 5,
+      "hpMult": 1.15,
+      "speedMult": 0.95,
+      "monsterPreview": [
+        "door_shield",
+        "wall_jumper",
+        "fly_ink",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "sky_bamboo",
+        "cloud_bamboo_shoot",
+        "fest_dragon_calamus",
+        "iron_melon"
+      ],
+      "dualRift": false,
+      "rewardGold": 190,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_gold_hourglass",
+      "description": "镇关大妖王【鬼面织网毒蛛】降临！注意利用聚灵阵高攻速集火破除首领护体罡气。",
+      "mainline": {
+        "scoutHp": 110.0,
+        "scoutSpeed": 39.0
+      }
+    },
+    {
+      "id": "def_stage_26",
+      "stageNumber": 26,
+      "name": "第26关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.16,
+      "speedMult": 0.95,
+      "monsterPreview": [
+        "kelp_guard",
+        "pearl_jelly",
+        "venom_frog",
+        "dew_thief"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "mystic_ice_lotus",
+        "venom_mushroom"
+      ],
+      "dualRift": false,
+      "rewardGold": 159,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
+      "mainline": {
+        "scoutHp": 111.25,
+        "scoutSpeed": 39.05
+      }
+    },
+    {
+      "id": "def_stage_27",
+      "stageNumber": 27,
+      "name": "第27关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.18,
+      "speedMult": 0.95,
+      "monsterPreview": [
+        "coral_crab",
+        "kelp_guard",
+        "door_shield",
+        "fly_ink"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "golden_corn",
+        "jade_lotus_root"
+      ],
+      "dualRift": false,
+      "rewardGold": 163,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
+      "mainline": {
+        "scoutHp": 112.5,
+        "scoutSpeed": 39.1
+      }
+    },
+    {
+      "id": "def_stage_28",
+      "stageNumber": 28,
+      "name": "第28关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.19,
+      "speedMult": 0.96,
+      "monsterPreview": [
+        "coral_crab",
+        "pearl_jelly",
+        "venom_frog",
+        "bamboo_archer"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "jade_lotus_root",
+        "frost_melon",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 167,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
+      "mainline": {
+        "scoutHp": 113.75,
+        "scoutSpeed": 39.15
+      }
+    },
+    {
+      "id": "def_stage_29",
+      "stageNumber": 29,
+      "name": "第29关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.2,
+      "speedMult": 0.96,
+      "monsterPreview": [
+        "kelp_guard",
+        "pearl_jelly",
+        "venom_frog",
+        "dew_thief"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "mystic_ice_lotus",
+        "venom_mushroom"
+      ],
+      "dualRift": false,
+      "rewardGold": 171,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
+      "mainline": {
+        "scoutHp": 115.0,
+        "scoutSpeed": 39.2
+      }
+    },
+    {
+      "id": "def_stage_30",
+      "stageNumber": 30,
+      "name": "第30关 · 覆水玄甲龟王",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.22,
+      "speedMult": 0.96,
+      "monsterPreview": [
+        "coral_crab",
+        "kelp_guard",
+        "pearl_jelly",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "golden_corn",
+        "jade_lotus_root"
+      ],
+      "dualRift": false,
+      "rewardGold": 210,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "水脉镇印战：【覆水玄甲龟王】掀起滔天水幕，备齐【聚水荷】与雷冰守卫迎战！",
+      "mainline": {
+        "scoutHp": 116.25,
+        "scoutSpeed": 39.25
+      }
+    },
+    {
+      "id": "def_stage_31",
+      "stageNumber": 31,
+      "name": "第31关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.23,
+      "speedMult": 0.96,
+      "monsterPreview": [
+        "coral_crab",
+        "pearl_jelly",
+        "venom_frog",
+        "bamboo_archer"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "jade_lotus_root",
+        "frost_melon",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 179,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
+      "mainline": {
+        "scoutHp": 117.5,
+        "scoutSpeed": 39.3
+      }
+    },
+    {
+      "id": "def_stage_32",
+      "stageNumber": 32,
+      "name": "第32关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.24,
+      "speedMult": 0.96,
+      "monsterPreview": [
+        "kelp_guard",
+        "pearl_jelly",
+        "venom_frog",
+        "dew_thief"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "mystic_ice_lotus",
+        "venom_mushroom"
+      ],
+      "dualRift": false,
+      "rewardGold": 183,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
+      "mainline": {
+        "scoutHp": 118.75,
+        "scoutSpeed": 39.35
+      }
+    },
+    {
+      "id": "def_stage_33",
+      "stageNumber": 33,
+      "name": "第33关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.26,
+      "speedMult": 0.97,
+      "monsterPreview": [
+        "coral_crab",
+        "kelp_guard",
+        "door_shield",
+        "fly_ink"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "golden_corn",
+        "jade_lotus_root"
+      ],
+      "dualRift": false,
+      "rewardGold": 187,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
+      "mainline": {
+        "scoutHp": 120.0,
+        "scoutSpeed": 39.4
+      }
+    },
+    {
+      "id": "def_stage_34",
+      "stageNumber": 34,
+      "name": "第34关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.27,
+      "speedMult": 0.97,
+      "monsterPreview": [
+        "coral_crab",
+        "pearl_jelly",
+        "venom_frog",
+        "bamboo_archer"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "jade_lotus_root",
+        "frost_melon",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 191,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
+      "mainline": {
+        "scoutHp": 121.25,
+        "scoutSpeed": 39.45
+      }
+    },
+    {
+      "id": "def_stage_35",
+      "stageNumber": 35,
+      "name": "第35关 · 先锋统领",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.28,
+      "speedMult": 0.97,
+      "monsterPreview": [
+        "kelp_guard",
+        "pearl_jelly",
+        "venom_frog",
+        "elite"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "mystic_ice_lotus",
+        "venom_mushroom"
+      ],
+      "dualRift": false,
+      "rewardGold": 210,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_solar_talisman",
+      "description": "水泽统领战：归墟先锋统领踏浪压阵！碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
+      "mainline": {
+        "scoutHp": 122.5,
+        "scoutSpeed": 39.5
+      }
+    },
+    {
+      "id": "def_stage_36",
+      "stageNumber": 36,
+      "name": "第36关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.3,
+      "speedMult": 0.97,
+      "monsterPreview": [
+        "coral_crab",
+        "kelp_guard",
+        "door_shield",
+        "fly_ink"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "golden_corn",
+        "jade_lotus_root"
+      ],
+      "dualRift": false,
+      "rewardGold": 199,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
+      "mainline": {
+        "scoutHp": 123.75,
+        "scoutSpeed": 39.55
+      }
+    },
+    {
+      "id": "def_stage_37",
+      "stageNumber": 37,
+      "name": "第37关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.31,
+      "speedMult": 0.97,
+      "monsterPreview": [
+        "coral_crab",
+        "pearl_jelly",
+        "venom_frog",
+        "bamboo_archer"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "jade_lotus_root",
+        "frost_melon",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 203,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
+      "mainline": {
+        "scoutHp": 125.0,
+        "scoutSpeed": 39.6
+      }
+    },
+    {
+      "id": "def_stage_38",
+      "stageNumber": 38,
+      "name": "第38关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.33,
+      "speedMult": 0.98,
+      "monsterPreview": [
+        "kelp_guard",
+        "pearl_jelly",
+        "venom_frog",
+        "dew_thief"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "mystic_ice_lotus",
+        "venom_mushroom"
+      ],
+      "dualRift": false,
+      "rewardGold": 207,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
+      "mainline": {
+        "scoutHp": 126.25,
+        "scoutSpeed": 39.65
+      }
+    },
+    {
+      "id": "def_stage_39",
+      "stageNumber": 39,
+      "name": "第39关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.34,
+      "speedMult": 0.98,
+      "monsterPreview": [
+        "coral_crab",
+        "kelp_guard",
+        "door_shield",
+        "fly_ink"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "golden_corn",
+        "jade_lotus_root"
+      ],
+      "dualRift": false,
+      "rewardGold": 211,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
+      "mainline": {
+        "scoutHp": 127.5,
+        "scoutSpeed": 39.7
+      }
+    },
+    {
+      "id": "def_stage_40",
+      "stageNumber": 40,
+      "name": "第40关 · 百目墨莲妖主",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.35,
+      "speedMult": 0.98,
+      "monsterPreview": [
+        "coral_crab",
+        "kelp_guard",
+        "pearl_jelly",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "jade_lotus_root",
+        "frost_melon",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 250,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "水脉镇印战：【百目墨莲妖主】掀起滔天水幕，备齐【聚水荷】与雷冰守卫迎战！",
+      "mainline": {
+        "scoutHp": 128.75,
+        "scoutSpeed": 39.75
+      }
+    },
+    {
+      "id": "def_stage_41",
+      "stageNumber": 41,
+      "name": "第41关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.37,
+      "speedMult": 0.98,
+      "monsterPreview": [
+        "kelp_guard",
+        "pearl_jelly",
+        "venom_frog",
+        "dew_thief"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "mystic_ice_lotus",
+        "venom_mushroom"
+      ],
+      "dualRift": false,
+      "rewardGold": 219,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
+      "mainline": {
+        "scoutHp": 130.0,
+        "scoutSpeed": 39.8
+      }
+    },
+    {
+      "id": "def_stage_42",
+      "stageNumber": 42,
+      "name": "第42关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.38,
+      "speedMult": 0.98,
+      "monsterPreview": [
+        "coral_crab",
+        "kelp_guard",
+        "door_shield",
+        "fly_ink"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "golden_corn",
+        "jade_lotus_root"
+      ],
+      "dualRift": false,
+      "rewardGold": 223,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
+      "mainline": {
+        "scoutHp": 131.25,
+        "scoutSpeed": 39.85
+      }
+    },
+    {
+      "id": "def_stage_43",
+      "stageNumber": 43,
+      "name": "第43关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.39,
+      "speedMult": 0.99,
+      "monsterPreview": [
+        "coral_crab",
+        "pearl_jelly",
+        "venom_frog",
+        "bamboo_archer"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "jade_lotus_root",
+        "frost_melon",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 227,
+      "rewardShards": 2,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
+      "mainline": {
+        "scoutHp": 132.5,
+        "scoutSpeed": 39.9
+      }
+    },
+    {
+      "id": "def_stage_44",
+      "stageNumber": 44,
+      "name": "第44关 · 碧水横渠",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.41,
+      "speedMult": 0.99,
+      "monsterPreview": [
+        "kelp_guard",
+        "pearl_jelly",
+        "venom_frog",
+        "dew_thief"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "mystic_ice_lotus",
+        "venom_mushroom"
+      ],
+      "dualRift": false,
+      "rewardGold": 231,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
+      "mainline": {
+        "scoutHp": 133.75,
+        "scoutSpeed": 39.95
+      }
+    },
+    {
+      "id": "def_stage_45",
+      "stageNumber": 45,
+      "name": "第45关 · 沧浪龙舟青蛟",
+      "biomeId": "jade_waterway",
+      "biomeName": "三阶·碧水横渠",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.42,
+      "speedMult": 0.99,
+      "monsterPreview": [
+        "coral_crab",
+        "kelp_guard",
+        "pearl_jelly",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "water_lotus",
+        "thunder_grass",
+        "golden_corn",
+        "jade_lotus_root"
+      ],
+      "dualRift": false,
+      "rewardGold": 270,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_gold_hourglass",
+      "description": "水脉镇印战：【沧浪龙舟青蛟】掀起滔天水幕，备齐【聚水荷】与雷冰守卫迎战！",
+      "mainline": {
+        "scoutHp": 135.0,
+        "scoutSpeed": 40.0
+      }
+    },
+    {
+      "id": "def_stage_46",
+      "stageNumber": 46,
+      "name": "第46关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.43,
+      "speedMult": 0.99,
+      "monsterPreview": [
+        "cart_boar",
+        "bomb_ember",
+        "burrower",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "fest_qixi_star_vine",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 239,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
+      "mainline": {
+        "scoutHp": 136.0,
+        "scoutSpeed": 40.05
+      }
+    },
+    {
+      "id": "def_stage_47",
+      "stageNumber": 47,
+      "name": "第47关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.45,
+      "speedMult": 0.99,
+      "monsterPreview": [
+        "fire_taoist",
+        "cart_boar",
+        "bomb_ember",
+        "bell_shaman"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_qingming_jade_ai",
+        "frost_plum",
+        "fest_qixi_star_vine",
+        "golden_pumpkin"
+      ],
+      "dualRift": false,
+      "rewardGold": 243,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
+      "mainline": {
+        "scoutHp": 137.0,
+        "scoutSpeed": 40.1
+      }
+    },
+    {
+      "id": "def_stage_48",
+      "stageNumber": 48,
+      "name": "第48关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.46,
+      "speedMult": 1,
+      "monsterPreview": [
+        "bomb_ember",
+        "fire_taoist",
+        "burrower",
+        "door_shield"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "frost_plum",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 247,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
+      "mainline": {
+        "scoutHp": 138.0,
+        "scoutSpeed": 40.15
+      }
+    },
+    {
+      "id": "def_stage_49",
+      "stageNumber": 49,
+      "name": "第49关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.48,
+      "speedMult": 1,
+      "monsterPreview": [
+        "cart_boar",
+        "bomb_ember",
+        "burrower",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "fest_qixi_star_vine",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 251,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
+      "mainline": {
+        "scoutHp": 139.0,
+        "scoutSpeed": 40.2
+      }
+    },
+    {
+      "id": "def_stage_50",
+      "stageNumber": 50,
+      "name": "第50关 · 赤焰吞丹蛟王",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.49,
+      "speedMult": 1,
+      "monsterPreview": [
+        "bomb_ember",
+        "cart_boar",
+        "fire_taoist",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_qingming_jade_ai",
+        "frost_plum",
+        "fest_qixi_star_vine",
+        "golden_pumpkin"
+      ],
+      "dualRift": false,
+      "rewardGold": 290,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "烈焰镇印战：【赤焰吞丹蛟王】携浓雾烈火降临，冰系守卫可对其造成巨额克制伤害！",
+      "mainline": {
+        "scoutHp": 140.0,
+        "scoutSpeed": 40.25
+      }
+    },
+    {
+      "id": "def_stage_51",
+      "stageNumber": 51,
+      "name": "第51关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.51,
+      "speedMult": 1,
+      "monsterPreview": [
+        "bomb_ember",
+        "fire_taoist",
+        "burrower",
+        "door_shield"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "frost_plum",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 259,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
+      "mainline": {
+        "scoutHp": 141.0,
+        "scoutSpeed": 40.3
+      }
+    },
+    {
+      "id": "def_stage_52",
+      "stageNumber": 52,
+      "name": "第52关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.52,
+      "speedMult": 1,
+      "monsterPreview": [
+        "cart_boar",
+        "bomb_ember",
+        "burrower",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "fest_qixi_star_vine",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 263,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
+      "mainline": {
+        "scoutHp": 142.0,
+        "scoutSpeed": 40.35
+      }
+    },
+    {
+      "id": "def_stage_53",
+      "stageNumber": 53,
+      "name": "第53关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.54,
+      "speedMult": 1.01,
+      "monsterPreview": [
+        "fire_taoist",
+        "cart_boar",
+        "bomb_ember",
+        "bell_shaman"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_qingming_jade_ai",
+        "frost_plum",
+        "fest_qixi_star_vine",
+        "golden_pumpkin"
+      ],
+      "dualRift": false,
+      "rewardGold": 267,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
+      "mainline": {
+        "scoutHp": 143.0,
+        "scoutSpeed": 40.4
+      }
+    },
+    {
+      "id": "def_stage_54",
+      "stageNumber": 54,
+      "name": "第54关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.55,
+      "speedMult": 1.01,
+      "monsterPreview": [
+        "bomb_ember",
+        "fire_taoist",
+        "burrower",
+        "door_shield"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "frost_plum",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 271,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
+      "mainline": {
+        "scoutHp": 144.0,
+        "scoutSpeed": 40.45
+      }
+    },
+    {
+      "id": "def_stage_55",
+      "stageNumber": 55,
+      "name": "第55关 · 先锋统领",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 7,
+      "waves": 5,
+      "hpMult": 1.57,
+      "speedMult": 1.01,
+      "monsterPreview": [
+        "cart_boar",
+        "bomb_ember",
+        "burrower",
+        "elite"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "fest_qixi_star_vine",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 290,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_solar_talisman",
+      "description": "焦岩统领战：熔火先锋统领借夜雾奇袭！冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
+      "mainline": {
+        "scoutHp": 145.0,
+        "scoutSpeed": 40.5
+      }
+    },
+    {
+      "id": "def_stage_56",
+      "stageNumber": 56,
+      "name": "第56关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 1.58,
+      "speedMult": 1.01,
+      "monsterPreview": [
+        "fire_taoist",
+        "cart_boar",
+        "bomb_ember",
+        "bell_shaman"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_qingming_jade_ai",
+        "frost_plum",
+        "fest_qixi_star_vine",
+        "golden_pumpkin"
+      ],
+      "dualRift": false,
+      "rewardGold": 279,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
+      "mainline": {
+        "scoutHp": 146.0,
+        "scoutSpeed": 40.55
+      }
+    },
+    {
+      "id": "def_stage_57",
+      "stageNumber": 57,
+      "name": "第57关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 1.6,
+      "speedMult": 1.01,
+      "monsterPreview": [
+        "bomb_ember",
+        "fire_taoist",
+        "burrower",
+        "door_shield"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "frost_plum",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 283,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
+      "mainline": {
+        "scoutHp": 147.0,
+        "scoutSpeed": 40.6
+      }
+    },
+    {
+      "id": "def_stage_58",
+      "stageNumber": 58,
+      "name": "第58关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 1.61,
+      "speedMult": 1.02,
+      "monsterPreview": [
+        "cart_boar",
+        "bomb_ember",
+        "burrower",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "fest_qixi_star_vine",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 287,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
+      "mainline": {
+        "scoutHp": 148.0,
+        "scoutSpeed": 40.65
+      }
+    },
+    {
+      "id": "def_stage_59",
+      "stageNumber": 59,
+      "name": "第59关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 5,
+      "hpMult": 1.63,
+      "speedMult": 1.02,
+      "monsterPreview": [
+        "fire_taoist",
+        "cart_boar",
+        "bomb_ember",
+        "bell_shaman"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_qingming_jade_ai",
+        "frost_plum",
+        "fest_qixi_star_vine",
+        "golden_pumpkin"
+      ],
+      "dualRift": false,
+      "rewardGold": 291,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
+      "mainline": {
+        "scoutHp": 149.0,
+        "scoutSpeed": 40.7
+      }
+    },
+    {
+      "id": "def_stage_60",
+      "stageNumber": 60,
+      "name": "第60关 · 百面走马灯妖",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.65,
+      "speedMult": 1.02,
+      "monsterPreview": [
+        "bomb_ember",
+        "cart_boar",
+        "fire_taoist",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "frost_plum",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 330,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "烈焰镇印战：【百面走马灯妖】携浓雾烈火降临，冰系守卫可对其造成巨额克制伤害！",
+      "mainline": {
+        "scoutHp": 150.0,
+        "scoutSpeed": 40.75
+      }
+    },
+    {
+      "id": "def_stage_61",
+      "stageNumber": 61,
+      "name": "第61关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.66,
+      "speedMult": 1.02,
+      "monsterPreview": [
+        "cart_boar",
+        "bomb_ember",
+        "burrower",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "fest_qixi_star_vine",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 299,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
+      "mainline": {
+        "scoutHp": 151.0,
+        "scoutSpeed": 40.8
+      }
+    },
+    {
+      "id": "def_stage_62",
+      "stageNumber": 62,
+      "name": "第62关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.67,
+      "speedMult": 1.02,
+      "monsterPreview": [
+        "fire_taoist",
+        "cart_boar",
+        "bomb_ember",
+        "bell_shaman"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_qingming_jade_ai",
+        "frost_plum",
+        "fest_qixi_star_vine",
+        "golden_pumpkin"
+      ],
+      "dualRift": false,
+      "rewardGold": 303,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
+      "mainline": {
+        "scoutHp": 152.0,
+        "scoutSpeed": 40.85
+      }
+    },
+    {
+      "id": "def_stage_63",
+      "stageNumber": 63,
+      "name": "第63关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.69,
+      "speedMult": 1.03,
+      "monsterPreview": [
+        "bomb_ember",
+        "fire_taoist",
+        "burrower",
+        "door_shield"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "frost_plum",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 307,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
+      "mainline": {
+        "scoutHp": 153.0,
+        "scoutSpeed": 40.9
+      }
+    },
+    {
+      "id": "def_stage_64",
+      "stageNumber": 64,
+      "name": "第64关 · 夜雾焦岩",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.71,
+      "speedMult": 1.03,
+      "monsterPreview": [
+        "cart_boar",
+        "bomb_ember",
+        "burrower",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_lantern_fruit",
+        "fest_qixi_star_vine",
+        "frost_melon",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 311,
+      "rewardShards": 3,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
+      "mainline": {
+        "scoutHp": 154.0,
+        "scoutSpeed": 40.95
+      }
+    },
+    {
+      "id": "def_stage_65",
+      "stageNumber": 65,
+      "name": "第65关 · 赤炎贺岁年兽",
+      "biomeId": "mist_crag",
+      "biomeName": "四阶·夜雾焦岩",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.72,
+      "speedMult": 1.03,
+      "monsterPreview": [
+        "bomb_ember",
+        "cart_boar",
+        "fire_taoist",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "fogCols": [
+        6,
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [],
+      "recommendCards": [
+        "fest_qingming_jade_ai",
+        "frost_plum",
+        "fest_qixi_star_vine",
+        "golden_pumpkin"
+      ],
+      "dualRift": false,
+      "rewardGold": 350,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_gold_hourglass",
+      "description": "烈焰镇印战：【赤炎贺岁年兽】携浓雾烈火降临，冰系守卫可对其造成巨额克制伤害！",
+      "mainline": {
+        "scoutHp": 155.0,
+        "scoutSpeed": 41.0
+      }
+    },
+    {
+      "id": "def_stage_66",
+      "stageNumber": 66,
+      "name": "第66关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.74,
+      "speedMult": 1.03,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "bell_shaman",
+        "cart_boar"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "golden_pumpkin",
+        "thunder_grass",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 319,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
+      "mainline": {
+        "scoutHp": 156.25,
+        "scoutSpeed": 41.05
+      }
+    },
+    {
+      "id": "def_stage_67",
+      "stageNumber": 67,
+      "name": "第67关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.76,
+      "speedMult": 1.03,
+      "monsterPreview": [
+        "frost_guard",
+        "clock_bomb",
+        "catapult_cart",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "frost_plum",
+        "purple_thunder_bamboo",
+        "golden_pumpkin",
+        "fest_spring_plum"
+      ],
+      "dualRift": false,
+      "rewardGold": 323,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
+      "mainline": {
+        "scoutHp": 157.5,
+        "scoutSpeed": 41.1
+      }
+    },
+    {
+      "id": "def_stage_68",
+      "stageNumber": 68,
+      "name": "第68关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.77,
+      "speedMult": 1.03,
+      "monsterPreview": [
+        "catapult_cart",
+        "clock_bomb",
+        "frost_guard",
+        "burrower"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "golden_pumpkin",
+        "venom_mushroom",
+        "purple_thunder_bamboo",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 327,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
+      "mainline": {
+        "scoutHp": 158.75,
+        "scoutSpeed": 41.15
+      }
+    },
+    {
+      "id": "def_stage_69",
+      "stageNumber": 69,
+      "name": "第69关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.79,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "bell_shaman",
+        "cart_boar"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "golden_pumpkin",
+        "thunder_grass",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 331,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
+      "mainline": {
+        "scoutHp": 160.0,
+        "scoutSpeed": 41.2
+      }
+    },
+    {
+      "id": "def_stage_70",
+      "stageNumber": 70,
+      "name": "第70关 · 紫电狂雷狮王",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.81,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "clock_bomb",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "frost_plum",
+        "purple_thunder_bamboo",
+        "golden_pumpkin",
+        "fest_spring_plum"
+      ],
+      "dualRift": false,
+      "rewardGold": 370,
+      "rewardShards": 6,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "雷冰镇印战：【紫电狂雷狮王】镇守导电冰径，善用冰轨雷电增伤与爆竹红梅破甲决胜！",
+      "mainline": {
+        "scoutHp": 161.25,
+        "scoutSpeed": 41.25
+      }
+    },
+    {
+      "id": "def_stage_71",
+      "stageNumber": 71,
+      "name": "第71关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.83,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "catapult_cart",
+        "clock_bomb",
+        "frost_guard",
+        "burrower"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "golden_pumpkin",
+        "venom_mushroom",
+        "purple_thunder_bamboo",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 339,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
+      "mainline": {
+        "scoutHp": 162.5,
+        "scoutSpeed": 41.3
+      }
+    },
+    {
+      "id": "def_stage_72",
+      "stageNumber": 72,
+      "name": "第72关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.85,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "bell_shaman",
+        "cart_boar"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "golden_pumpkin",
+        "thunder_grass",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 343,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
+      "mainline": {
+        "scoutHp": 163.75,
+        "scoutSpeed": 41.35
+      }
+    },
+    {
+      "id": "def_stage_73",
+      "stageNumber": 73,
+      "name": "第73关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.86,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "frost_guard",
+        "clock_bomb",
+        "catapult_cart",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "frost_plum",
+        "purple_thunder_bamboo",
+        "golden_pumpkin",
+        "fest_spring_plum"
+      ],
+      "dualRift": false,
+      "rewardGold": 347,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
+      "mainline": {
+        "scoutHp": 165.0,
+        "scoutSpeed": 41.4
+      }
+    },
+    {
+      "id": "def_stage_74",
+      "stageNumber": 74,
+      "name": "第74关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.88,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "catapult_cart",
+        "clock_bomb",
+        "frost_guard",
+        "burrower"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "golden_pumpkin",
+        "venom_mushroom",
+        "purple_thunder_bamboo",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 351,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
+      "mainline": {
+        "scoutHp": 166.25,
+        "scoutSpeed": 41.45
+      }
+    },
+    {
+      "id": "def_stage_75",
+      "stageNumber": 75,
+      "name": "第75关 · 先锋统领",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.9,
+      "speedMult": 1.04,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "bell_shaman",
+        "elite"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "golden_pumpkin",
+        "thunder_grass",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 370,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_solar_talisman",
+      "description": "玄冰统领战：重甲机巧统领踏冰轨突进！镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
+      "mainline": {
+        "scoutHp": 167.5,
+        "scoutSpeed": 41.5
+      }
+    },
+    {
+      "id": "def_stage_76",
+      "stageNumber": 76,
+      "name": "第76关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.92,
+      "speedMult": 1.05,
+      "monsterPreview": [
+        "frost_guard",
+        "clock_bomb",
+        "catapult_cart",
+        "fly_ink"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "frost_plum",
+        "purple_thunder_bamboo",
+        "golden_pumpkin",
+        "fest_spring_plum"
+      ],
+      "dualRift": false,
+      "rewardGold": 359,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
+      "mainline": {
+        "scoutHp": 168.75,
+        "scoutSpeed": 41.55
+      }
+    },
+    {
+      "id": "def_stage_77",
+      "stageNumber": 77,
+      "name": "第77关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.94,
+      "speedMult": 1.05,
+      "monsterPreview": [
+        "catapult_cart",
+        "clock_bomb",
+        "frost_guard",
+        "burrower"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "golden_pumpkin",
+        "venom_mushroom",
+        "purple_thunder_bamboo",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 363,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
+      "mainline": {
+        "scoutHp": 170.0,
+        "scoutSpeed": 41.6
+      }
+    },
+    {
+      "id": "def_stage_78",
+      "stageNumber": 78,
+      "name": "第78关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.95,
+      "speedMult": 1.05,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "bell_shaman",
+        "cart_boar"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "golden_pumpkin",
+        "thunder_grass",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 367,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
+      "mainline": {
+        "scoutHp": 171.25,
+        "scoutSpeed": 41.65
+      }
+    },
+    {
+      "id": "def_stage_79",
+      "stageNumber": 79,
+      "name": "第79关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.97,
+      "speedMult": 1.05,
+      "monsterPreview": [
+        "frost_guard",
+        "clock_bomb",
+        "catapult_cart",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "frost_plum",
+        "purple_thunder_bamboo",
+        "golden_pumpkin",
+        "fest_spring_plum"
+      ],
+      "dualRift": false,
+      "rewardGold": 371,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
+      "mainline": {
+        "scoutHp": 172.5,
+        "scoutSpeed": 41.7
+      }
+    },
+    {
+      "id": "def_stage_80",
+      "stageNumber": 80,
+      "name": "第80关 · 广寒机甲玉兔",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 1.99,
+      "speedMult": 1.05,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "clock_bomb",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "golden_pumpkin",
+        "venom_mushroom",
+        "purple_thunder_bamboo",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 410,
+      "rewardShards": 6,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "雷冰镇印战：【广寒机甲玉兔】镇守导电冰径，善用冰轨雷电增伤与爆竹红梅破甲决胜！",
+      "mainline": {
+        "scoutHp": 173.75,
+        "scoutSpeed": 41.75
+      }
+    },
+    {
+      "id": "def_stage_81",
+      "stageNumber": 81,
+      "name": "第81关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.01,
+      "speedMult": 1.05,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "bell_shaman",
+        "cart_boar"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "golden_pumpkin",
+        "thunder_grass",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 379,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
+      "mainline": {
+        "scoutHp": 175.0,
+        "scoutSpeed": 41.8
+      }
+    },
+    {
+      "id": "def_stage_82",
+      "stageNumber": 82,
+      "name": "第82关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.03,
+      "speedMult": 1.06,
+      "monsterPreview": [
+        "frost_guard",
+        "clock_bomb",
+        "catapult_cart",
+        "fly_ink"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "frost_plum",
+        "purple_thunder_bamboo",
+        "golden_pumpkin",
+        "fest_spring_plum"
+      ],
+      "dualRift": false,
+      "rewardGold": 383,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
+      "mainline": {
+        "scoutHp": 176.25,
+        "scoutSpeed": 41.85
+      }
+    },
+    {
+      "id": "def_stage_83",
+      "stageNumber": 83,
+      "name": "第83关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.04,
+      "speedMult": 1.06,
+      "monsterPreview": [
+        "catapult_cart",
+        "clock_bomb",
+        "frost_guard",
+        "burrower"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "golden_pumpkin",
+        "venom_mushroom",
+        "purple_thunder_bamboo",
+        "qingming_mugwort"
+      ],
+      "dualRift": false,
+      "rewardGold": 387,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
+      "mainline": {
+        "scoutHp": 177.5,
+        "scoutSpeed": 41.9
+      }
+    },
+    {
+      "id": "def_stage_84",
+      "stageNumber": 84,
+      "name": "第84关 · 玄冰导电径",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.06,
+      "speedMult": 1.06,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "bell_shaman",
+        "cart_boar"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "venom_mushroom",
+        "golden_pumpkin",
+        "thunder_grass",
+        "fest_dragon_calamus"
+      ],
+      "dualRift": false,
+      "rewardGold": 391,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
+      "mainline": {
+        "scoutHp": 178.75,
+        "scoutSpeed": 41.95
+      }
+    },
+    {
+      "id": "def_stage_85",
+      "stageNumber": 85,
+      "name": "第85关 · 镇陵青铜巨神",
+      "biomeId": "frost_conduit",
+      "biomeName": "五阶·玄冰导电径",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.08,
+      "speedMult": 1.06,
+      "monsterPreview": [
+        "frost_guard",
+        "catapult_cart",
+        "clock_bomb",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          2
+        ]
+      ],
+      "leylineCells": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [],
+      "recommendCards": [
+        "frost_plum",
+        "purple_thunder_bamboo",
+        "golden_pumpkin",
+        "fest_spring_plum"
+      ],
+      "dualRift": false,
+      "rewardGold": 430,
+      "rewardShards": 6,
+      "firstClearAccelerator": "accel_gold_hourglass",
+      "description": "雷冰镇印战：【镇陵青铜巨神】镇守导电冰径，善用冰轨雷电增伤与爆竹红梅破甲决胜！",
+      "mainline": {
+        "scoutHp": 180.0,
+        "scoutSpeed": 42.0
+      }
+    },
+    {
+      "id": "def_stage_86",
+      "stageNumber": 86,
+      "name": "第86关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.11,
+      "speedMult": 1.06,
+      "monsterPreview": [
+        "giant_carrier",
+        "catapult_cart",
+        "frost_guard",
+        "clock_bomb"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "fest_christmas_pine",
+        "golden_pumpkin",
+        "fest_spring_plum",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 399,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双裂隙合围局：群妖自双裂隙涌出！后排套【金丝南瓜】防投石与飞天小鬼，留【玄冰莲+爆竹红梅】救场清屏！",
+      "mainline": {
+        "scoutHp": 182.33,
+        "scoutSpeed": 42.07
+      }
+    },
+    {
+      "id": "def_stage_87",
+      "stageNumber": 87,
+      "name": "第87关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.14,
+      "speedMult": 1.07,
+      "monsterPreview": [
+        "giant_carrier",
+        "star_knight",
+        "void_phoenix",
+        "catapult_cart"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "golden_pumpkin",
+        "fest_christmas_pine",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 403,
+      "rewardShards": 4,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "太虚星阵局：将主力【太虚星兰/天音松果】种在3座【★星阵格】激活共鸣（全星阵+25%攻速与回血护盾），严防【背篓子母妖】抛投小鬼与【虚空冥凤】！",
+      "mainline": {
+        "scoutHp": 184.67,
+        "scoutSpeed": 42.13
+      }
+    },
+    {
+      "id": "def_stage_88",
+      "stageNumber": 88,
+      "name": "第88关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.17,
+      "speedMult": 1.07,
+      "monsterPreview": [
+        "star_knight",
+        "frost_guard",
+        "clock_bomb",
+        "void_phoenix"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "fest_qixi_star_vine",
+        "frost_plum",
+        "purple_thunder_bamboo"
+      ],
+      "dualRift": true,
+      "rewardGold": 407,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "星骑破阵局：【星辉重骑】冲锋配【寒玉镜盾卫】护航！用【鹊桥星藤】断骑冲锋，星阵核心叠高台防空与穿透火力！",
+      "mainline": {
+        "scoutHp": 187.0,
+        "scoutSpeed": 42.2
+      }
+    },
+    {
+      "id": "def_stage_89",
+      "stageNumber": 89,
+      "name": "第89关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.2,
+      "speedMult": 1.07,
+      "monsterPreview": [
+        "giant_carrier",
+        "catapult_cart",
+        "frost_guard",
+        "clock_bomb"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "fest_christmas_pine",
+        "golden_pumpkin",
+        "fest_spring_plum",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 411,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双裂隙合围局：群妖自双裂隙涌出！后排套【金丝南瓜】防投石与飞天小鬼，留【玄冰莲+爆竹红梅】救场清屏！",
+      "mainline": {
+        "scoutHp": 189.33,
+        "scoutSpeed": 42.27
+      }
+    },
+    {
+      "id": "def_stage_90",
+      "stageNumber": 90,
+      "name": "第90关 · 归墟深海龙王",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.23,
+      "speedMult": 1.07,
+      "monsterPreview": [
+        "giant_carrier",
+        "star_knight",
+        "void_phoenix",
+        "catapult_cart",
+        "boss"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "golden_pumpkin",
+        "fest_christmas_pine",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 450,
+      "rewardShards": 7,
+      "firstClearAccelerator": "accel_spirit_spring",
+      "description": "终局封魔战：【归墟深海龙王】撕裂太虚降临！激活三才星阵共鸣，集结绝品灵植死守青玉镇印！",
+      "mainline": {
+        "scoutHp": 191.67,
+        "scoutSpeed": 42.33
+      }
+    },
+    {
+      "id": "def_stage_91",
+      "stageNumber": 91,
+      "name": "第91关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.26,
+      "speedMult": 1.08,
+      "monsterPreview": [
+        "star_knight",
+        "frost_guard",
+        "clock_bomb",
+        "void_phoenix"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "fest_qixi_star_vine",
+        "frost_plum",
+        "purple_thunder_bamboo"
+      ],
+      "dualRift": true,
+      "rewardGold": 419,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "星骑破阵局：【星辉重骑】冲锋配【寒玉镜盾卫】护航！用【鹊桥星藤】断骑冲锋，星阵核心叠高台防空与穿透火力！",
+      "mainline": {
+        "scoutHp": 194.0,
+        "scoutSpeed": 42.4
+      }
+    },
+    {
+      "id": "def_stage_92",
+      "stageNumber": 92,
+      "name": "第92关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.29,
+      "speedMult": 1.08,
+      "monsterPreview": [
+        "giant_carrier",
+        "catapult_cart",
+        "frost_guard",
+        "clock_bomb"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "fest_christmas_pine",
+        "golden_pumpkin",
+        "fest_spring_plum",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 423,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "双裂隙合围局：群妖自双裂隙涌出！后排套【金丝南瓜】防投石与飞天小鬼，留【玄冰莲+爆竹红梅】救场清屏！",
+      "mainline": {
+        "scoutHp": 196.33,
+        "scoutSpeed": 42.47
+      }
+    },
+    {
+      "id": "def_stage_93",
+      "stageNumber": 93,
+      "name": "第93关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.33,
+      "speedMult": 1.08,
+      "monsterPreview": [
+        "giant_carrier",
+        "star_knight",
+        "void_phoenix",
+        "catapult_cart"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "golden_pumpkin",
+        "fest_christmas_pine",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 427,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "太虚星阵局：将主力【太虚星兰/天音松果】种在3座【★星阵格】激活共鸣（全星阵+25%攻速与回血护盾），严防【背篓子母妖】抛投小鬼与【虚空冥凤】！",
+      "mainline": {
+        "scoutHp": 198.67,
+        "scoutSpeed": 42.53
+      }
+    },
+    {
+      "id": "def_stage_94",
+      "stageNumber": 94,
+      "name": "第94关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.36,
+      "speedMult": 1.08,
+      "monsterPreview": [
+        "star_knight",
+        "frost_guard",
+        "clock_bomb",
+        "void_phoenix"
+      ],
+      "waterRows": [
+        2
+      ],
+      "rockCells": [],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "fest_qixi_star_vine",
+        "frost_plum",
+        "purple_thunder_bamboo"
+      ],
+      "dualRift": true,
+      "rewardGold": 431,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "星骑破阵局：【星辉重骑】冲锋配【寒玉镜盾卫】护航！用【鹊桥星藤】断骑冲锋，星阵核心叠高台防空与穿透火力！",
+      "mainline": {
+        "scoutHp": 201.0,
+        "scoutSpeed": 42.6
+      }
+    },
+    {
+      "id": "def_stage_95",
+      "stageNumber": 95,
+      "name": "第95关 · 凛冬雪橇魔鹿",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.39,
+      "speedMult": 1.09,
+      "monsterPreview": [
+        "giant_carrier",
+        "star_knight",
+        "void_phoenix",
+        "catapult_cart",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "fest_christmas_pine",
+        "golden_pumpkin",
+        "fest_spring_plum",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 470,
+      "rewardShards": 7,
+      "firstClearAccelerator": "accel_gold_hourglass",
+      "description": "终局封魔战：【凛冬雪橇魔鹿】撕裂太虚降临！激活三才星阵共鸣，集结绝品灵植死守青玉镇印！",
+      "mainline": {
+        "scoutHp": 203.33,
+        "scoutSpeed": 42.67
+      }
+    },
+    {
+      "id": "def_stage_96",
+      "stageNumber": 96,
+      "name": "第96关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.42,
+      "speedMult": 1.09,
+      "monsterPreview": [
+        "giant_carrier",
+        "star_knight",
+        "void_phoenix",
+        "catapult_cart"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "golden_pumpkin",
+        "fest_christmas_pine",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 439,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "太虚星阵局：将主力【太虚星兰/天音松果】种在3座【★星阵格】激活共鸣（全星阵+25%攻速与回血护盾），严防【背篓子母妖】抛投小鬼与【虚空冥凤】！",
+      "mainline": {
+        "scoutHp": 205.67,
+        "scoutSpeed": 42.73
+      }
+    },
+    {
+      "id": "def_stage_97",
+      "stageNumber": 97,
+      "name": "第97关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.45,
+      "speedMult": 1.09,
+      "monsterPreview": [
+        "star_knight",
+        "frost_guard",
+        "clock_bomb",
+        "void_phoenix"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [
+        7,
+        8
+      ],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "fest_qixi_star_vine",
+        "frost_plum",
+        "purple_thunder_bamboo"
+      ],
+      "dualRift": true,
+      "rewardGold": 443,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "星骑破阵局：【星辉重骑】冲锋配【寒玉镜盾卫】护航！用【鹊桥星藤】断骑冲锋，星阵核心叠高台防空与穿透火力！",
+      "mainline": {
+        "scoutHp": 208.0,
+        "scoutSpeed": 42.8
+      }
+    },
+    {
+      "id": "def_stage_98",
+      "stageNumber": 98,
+      "name": "第98关 · 紫微太虚星帝",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.48,
+      "speedMult": 1.09,
+      "monsterPreview": [
+        "giant_carrier",
+        "star_knight",
+        "void_phoenix",
+        "catapult_cart",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "fest_christmas_pine",
+        "golden_pumpkin",
+        "fest_spring_plum",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 482,
+      "rewardShards": 7,
+      "firstClearAccelerator": "accel_wood_ash",
+      "description": "终局封魔战：【紫微太虚星帝】撕裂太虚降临！激活三才星阵共鸣，集结绝品灵植死守青玉镇印！",
+      "mainline": {
+        "scoutHp": 210.33,
+        "scoutSpeed": 42.87
+      }
+    },
+    {
+      "id": "def_stage_99",
+      "stageNumber": 99,
+      "name": "第99关 · 太虚共鸣星坪",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.51,
+      "speedMult": 1.1,
+      "monsterPreview": [
+        "giant_carrier",
+        "star_knight",
+        "void_phoenix",
+        "catapult_cart"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [
+        1,
+        3
+      ],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "golden_pumpkin",
+        "fest_christmas_pine",
+        "mystic_ice_lotus"
+      ],
+      "dualRift": true,
+      "rewardGold": 451,
+      "rewardShards": 5,
+      "firstClearAccelerator": "accel_spring_dew",
+      "description": "太虚星阵局：将主力【太虚星兰/天音松果】种在3座【★星阵格】激活共鸣（全星阵+25%攻速与回血护盾），严防【背篓子母妖】抛投小鬼与【虚空冥凤】！",
+      "mainline": {
+        "scoutHp": 212.67,
+        "scoutSpeed": 42.93
+      }
+    },
+    {
+      "id": "def_stage_100",
+      "stageNumber": 100,
+      "name": "第100关 · 归墟裂隙魔尊",
+      "biomeId": "dual_rift_finale",
+      "biomeName": "六阶·太虚共鸣星坪",
+      "activeRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cardSlots": 8,
+      "waves": 6,
+      "hpMult": 2.54,
+      "speedMult": 1.1,
+      "monsterPreview": [
+        "giant_carrier",
+        "star_knight",
+        "void_phoenix",
+        "catapult_cart",
+        "boss"
+      ],
+      "waterRows": [],
+      "rockCells": [
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "leylineCells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "fogCols": [],
+      "iceRows": [],
+      "starCells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "recommendCards": [
+        "taixu_star_orchid",
+        "fest_qixi_star_vine",
+        "frost_plum",
+        "purple_thunder_bamboo"
+      ],
+      "dualRift": true,
+      "rewardGold": 490,
+      "rewardShards": 7,
+      "firstClearAccelerator": "accel_gold_hourglass",
+      "description": "终局封魔战：【归墟裂隙魔尊】撕裂太虚降临！激活三才星阵共鸣，集结绝品灵植死守青玉镇印！",
+      "mainline": {
+        "scoutHp": 215.0,
+        "scoutSpeed": 43.0
+      }
+    }
+  ]
+}

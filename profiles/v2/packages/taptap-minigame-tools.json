@@ -1,0 +1,34 @@
+{
+  "__version__": "1.2.2",
+  "builder": {
+    "taskOptionsMap": {
+      "1796374886911": {
+        "enableTapConvert": true,
+        "tapAppid": "",
+        "gameVersion": "0.0.3",
+        "usePythonScript": false,
+        "deleteWechatBuild": false,
+        "__version__": "1.2.2"
+      },
+      "1796609510638": {
+        "enableTapConvert": true,
+        "tapAppid": "tapmczq0ch5fhy4vmz",
+        "gameVersion": "0.0.5",
+        "usePythonScript": false,
+        "deleteWechatBuild": false,
+        "__version__": "1.2.2"
+      }
+    },
+    "__version__": "1.3.9",
+    "options": {
+      "wechatgame": {
+        "enableTapConvert": true,
+        "tapAppid": "tapmczq0ch5fhy4vmz",
+        "gameVersion": "0.0.5",
+        "usePythonScript": false,
+        "deleteWechatBuild": false,
+        "__version__": "1.2.2"
+      }
+    }
+  }
+}
