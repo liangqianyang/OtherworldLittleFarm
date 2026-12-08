@@ -16,7 +16,7 @@
       ],
       "cardSlots": 4,
       "waves": 3,
-      "hpMult": 0.58,
+      "hpMult": 0.78,
       "speedMult": 0.72,
       "monsterPreview": [
         "imp"
@@ -25,7 +25,7 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
+          1,
           2
         ]
       ],
@@ -109,7 +109,7 @@
       ],
       "cardSlots": 4,
       "waves": 3,
-      "hpMult": 0.6,
+      "hpMult": 0.8,
       "speedMult": 0.73,
       "monsterPreview": [
         "imp",
@@ -119,8 +119,8 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
-          2
+          2,
+          3
         ]
       ],
       "fogCols": [],
@@ -215,7 +215,7 @@
       ],
       "cardSlots": 4,
       "waves": 3,
-      "hpMult": 0.63,
+      "hpMult": 0.84,
       "speedMult": 0.74,
       "monsterPreview": [
         "imp",
@@ -225,8 +225,8 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
-          2
+          0,
+          1
         ]
       ],
       "fogCols": [],
@@ -321,7 +321,7 @@
       ],
       "cardSlots": 4,
       "waves": 3,
-      "hpMult": 0.65,
+      "hpMult": 0.87,
       "speedMult": 0.75,
       "monsterPreview": [
         "imp",
@@ -331,7 +331,7 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
+          2,
           2
         ]
       ],
@@ -425,7 +425,7 @@
       ],
       "cardSlots": 5,
       "waves": 3,
-      "hpMult": 0.67,
+      "hpMult": 0.9,
       "speedMult": 0.76,
       "monsterPreview": [
         "imp",
@@ -436,8 +436,8 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
-          2
+          1,
+          3
         ]
       ],
       "fogCols": [],
@@ -556,7 +556,7 @@
       ],
       "cardSlots": 5,
       "waves": 3,
-      "hpMult": 0.7,
+      "hpMult": 0.94,
       "speedMult": 0.77,
       "monsterPreview": [
         "imp",
@@ -567,8 +567,8 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
-          2
+          3,
+          1
         ]
       ],
       "fogCols": [],
@@ -665,7 +665,7 @@
       ],
       "cardSlots": 5,
       "waves": 3,
-      "hpMult": 0.72,
+      "hpMult": 0.96,
       "speedMult": 0.78,
       "monsterPreview": [
         "imp",
@@ -676,7 +676,7 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
+          0,
           2
         ]
       ],
@@ -794,7 +794,7 @@
       ],
       "cardSlots": 5,
       "waves": 3,
-      "hpMult": 0.75,
+      "hpMult": 1.0,
       "speedMult": 0.79,
       "monsterPreview": [
         "imp",
@@ -806,8 +806,8 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
-          2
+          2,
+          3
         ]
       ],
       "fogCols": [],
@@ -904,7 +904,7 @@
       ],
       "cardSlots": 5,
       "waves": 3,
-      "hpMult": 0.77,
+      "hpMult": 1.03,
       "speedMult": 0.8,
       "monsterPreview": [
         "imp",
@@ -916,8 +916,8 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
-          2
+          1,
+          1
         ]
       ],
       "fogCols": [],
@@ -1026,7 +1026,7 @@
       ],
       "cardSlots": 5,
       "waves": 4,
-      "hpMult": 0.79,
+      "hpMult": 1.05,
       "speedMult": 0.81,
       "monsterPreview": [
         "imp",
@@ -1038,7 +1038,7 @@
       "rockCells": [],
       "leylineCells": [
         [
-          4,
+          3,
           2
         ]
       ],
@@ -1146,7 +1146,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 0.82,
+      "hpMult": 1.09,
       "speedMult": 0.82,
       "monsterPreview": [
         "door_shield",
@@ -1167,11 +1167,11 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           1
         ],
         [
-          3,
+          2,
           3
         ]
       ],
@@ -1302,7 +1302,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 0.84,
+      "hpMult": 1.12,
       "speedMult": 0.83,
       "monsterPreview": [
         "imp",
@@ -1322,12 +1322,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          2
         ],
         [
           3,
-          3
+          4
         ]
       ],
       "fogCols": [],
@@ -1472,7 +1472,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 0.86,
+      "hpMult": 1.14,
       "speedMult": 0.83,
       "monsterPreview": [
         "golem",
@@ -1492,12 +1492,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          0,
+          3
         ],
         [
           3,
-          3
+          0
         ]
       ],
       "fogCols": [],
@@ -1637,7 +1637,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 0.89,
+      "hpMult": 1.18,
       "speedMult": 0.84,
       "monsterPreview": [
         "door_shield",
@@ -1658,12 +1658,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          4
         ],
         [
-          3,
-          3
+          2,
+          1
         ]
       ],
       "fogCols": [],
@@ -1813,7 +1813,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 0.91,
+      "hpMult": 1.21,
       "speedMult": 0.85,
       "monsterPreview": [
         "imp",
@@ -1834,12 +1834,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          2,
+          0
         ],
         [
-          3,
-          3
+          4,
+          2
         ]
       ],
       "fogCols": [],
@@ -1984,7 +1984,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 0.94,
+      "hpMult": 1.25,
       "speedMult": 0.86,
       "monsterPreview": [
         "golem",
@@ -2004,11 +2004,11 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           1
         ],
         [
-          3,
+          1,
           3
         ]
       ],
@@ -2159,7 +2159,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 0.96,
+      "hpMult": 1.27,
       "speedMult": 0.87,
       "monsterPreview": [
         "door_shield",
@@ -2180,12 +2180,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          2
         ],
         [
-          3,
-          3
+          4,
+          4
         ]
       ],
       "fogCols": [],
@@ -2340,7 +2340,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 0.98,
+      "hpMult": 1.3,
       "speedMult": 0.88,
       "monsterPreview": [
         "imp",
@@ -2360,12 +2360,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          2,
+          3
         ],
         [
           3,
-          3
+          0
         ]
       ],
       "fogCols": [],
@@ -2402,7 +2402,7 @@
       ],
       "cardSlots": 6,
       "waves": 4,
-      "hpMult": 1.01,
+      "hpMult": 1.34,
       "speedMult": 0.89,
       "monsterPreview": [
         "golem",
@@ -2422,12 +2422,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          0,
+          4
         ],
         [
-          3,
-          3
+          2,
+          1
         ]
       ],
       "fogCols": [],
@@ -2577,7 +2577,7 @@
       ],
       "cardSlots": 6,
       "waves": 5,
-      "hpMult": 1.03,
+      "hpMult": 1.36,
       "speedMult": 0.9,
       "monsterPreview": [
         "door_shield",
@@ -2598,12 +2598,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          0
         ],
         [
           3,
-          3
+          2
         ]
       ],
       "fogCols": [],
@@ -2824,7 +2824,7 @@
       ],
       "cardSlots": 6,
       "waves": 5,
-      "hpMult": 1.05,
+      "hpMult": 1.39,
       "speedMult": 0.91,
       "monsterPreview": [
         "imp",
@@ -2844,11 +2844,11 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           1
         ],
         [
-          3,
+          2,
           3
         ]
       ],
@@ -2886,7 +2886,7 @@
       ],
       "cardSlots": 6,
       "waves": 5,
-      "hpMult": 1.08,
+      "hpMult": 1.43,
       "speedMult": 0.92,
       "monsterPreview": [
         "golem",
@@ -2906,12 +2906,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          2
         ],
         [
           3,
-          3
+          4
         ]
       ],
       "fogCols": [],
@@ -2948,7 +2948,7 @@
       ],
       "cardSlots": 6,
       "waves": 5,
-      "hpMult": 1.1,
+      "hpMult": 1.45,
       "speedMult": 0.93,
       "monsterPreview": [
         "door_shield",
@@ -2969,12 +2969,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          0,
+          3
         ],
         [
           3,
-          3
+          0
         ]
       ],
       "fogCols": [],
@@ -3011,7 +3011,7 @@
       ],
       "cardSlots": 6,
       "waves": 5,
-      "hpMult": 1.13,
+      "hpMult": 1.49,
       "speedMult": 0.94,
       "monsterPreview": [
         "imp",
@@ -3031,12 +3031,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          4
         ],
         [
-          3,
-          3
+          2,
+          1
         ]
       ],
       "fogCols": [],
@@ -3073,7 +3073,7 @@
       ],
       "cardSlots": 6,
       "waves": 5,
-      "hpMult": 1.15,
+      "hpMult": 1.52,
       "speedMult": 0.95,
       "monsterPreview": [
         "door_shield",
@@ -3094,12 +3094,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          2,
+          0
         ],
         [
-          3,
-          3
+          4,
+          2
         ]
       ],
       "fogCols": [],
@@ -3136,7 +3136,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.16,
+      "hpMult": 1.53,
       "speedMult": 0.95,
       "monsterPreview": [
         "kelp_guard",
@@ -3159,12 +3159,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          0,
+          3
         ],
         [
-          3,
-          3
+          1,
+          0
         ]
       ],
       "fogCols": [],
@@ -3201,7 +3201,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.18,
+      "hpMult": 1.56,
       "speedMult": 0.95,
       "monsterPreview": [
         "coral_crab",
@@ -3224,12 +3224,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          4
         ],
         [
-          3,
-          3
+          4,
+          1
         ]
       ],
       "fogCols": [],
@@ -3266,7 +3266,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.19,
+      "hpMult": 1.57,
       "speedMult": 0.96,
       "monsterPreview": [
         "coral_crab",
@@ -3289,8 +3289,8 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          2,
+          0
         ],
         [
           3,
@@ -3331,7 +3331,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.2,
+      "hpMult": 1.58,
       "speedMult": 0.96,
       "monsterPreview": [
         "kelp_guard",
@@ -3354,12 +3354,12 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           1
         ],
         [
-          3,
-          3
+          2,
+          4
         ]
       ],
       "fogCols": [],
@@ -3396,7 +3396,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.22,
+      "hpMult": 1.61,
       "speedMult": 0.96,
       "monsterPreview": [
         "coral_crab",
@@ -3419,12 +3419,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          3
         ],
         [
           3,
-          3
+          0
         ]
       ],
       "fogCols": [],
@@ -3461,7 +3461,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.23,
+      "hpMult": 1.62,
       "speedMult": 0.96,
       "monsterPreview": [
         "coral_crab",
@@ -3484,12 +3484,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          0,
+          4
         ],
         [
-          3,
-          3
+          2,
+          1
         ]
       ],
       "fogCols": [],
@@ -3526,7 +3526,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.24,
+      "hpMult": 1.63,
       "speedMult": 0.96,
       "monsterPreview": [
         "kelp_guard",
@@ -3549,8 +3549,8 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          0
         ],
         [
           3,
@@ -3591,7 +3591,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.26,
+      "hpMult": 1.66,
       "speedMult": 0.97,
       "monsterPreview": [
         "coral_crab",
@@ -3614,12 +3614,12 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           1
         ],
         [
           3,
-          3
+          4
         ]
       ],
       "fogCols": [],
@@ -3656,7 +3656,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.27,
+      "hpMult": 1.67,
       "speedMult": 0.97,
       "monsterPreview": [
         "coral_crab",
@@ -3679,12 +3679,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          3
         ],
         [
-          3,
-          3
+          2,
+          0
         ]
       ],
       "fogCols": [],
@@ -3721,7 +3721,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.28,
+      "hpMult": 1.68,
       "speedMult": 0.97,
       "monsterPreview": [
         "kelp_guard",
@@ -3744,12 +3744,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          2,
+          4
         ],
         [
-          3,
-          3
+          4,
+          1
         ]
       ],
       "fogCols": [],
@@ -3786,7 +3786,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.3,
+      "hpMult": 1.71,
       "speedMult": 0.97,
       "monsterPreview": [
         "coral_crab",
@@ -3809,11 +3809,11 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          0,
+          0
         ],
         [
-          3,
+          1,
           3
         ]
       ],
@@ -3851,7 +3851,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.31,
+      "hpMult": 1.72,
       "speedMult": 0.97,
       "monsterPreview": [
         "coral_crab",
@@ -3874,12 +3874,12 @@
       ],
       "leylineCells": [
         [
-          3,
+          1,
           1
         ],
         [
-          3,
-          3
+          4,
+          4
         ]
       ],
       "fogCols": [],
@@ -3916,7 +3916,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.33,
+      "hpMult": 1.74,
       "speedMult": 0.98,
       "monsterPreview": [
         "kelp_guard",
@@ -3939,12 +3939,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          2,
+          3
         ],
         [
           3,
-          3
+          0
         ]
       ],
       "fogCols": [],
@@ -3981,7 +3981,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.34,
+      "hpMult": 1.75,
       "speedMult": 0.98,
       "monsterPreview": [
         "coral_crab",
@@ -4004,12 +4004,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          0,
+          4
         ],
         [
-          3,
-          3
+          2,
+          1
         ]
       ],
       "fogCols": [],
@@ -4046,7 +4046,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.35,
+      "hpMult": 1.77,
       "speedMult": 0.98,
       "monsterPreview": [
         "coral_crab",
@@ -4069,8 +4069,8 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          0
         ],
         [
           3,
@@ -4111,7 +4111,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.37,
+      "hpMult": 1.79,
       "speedMult": 0.98,
       "monsterPreview": [
         "kelp_guard",
@@ -4134,12 +4134,12 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           1
         ],
         [
-          3,
-          3
+          2,
+          4
         ]
       ],
       "fogCols": [],
@@ -4176,7 +4176,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.38,
+      "hpMult": 1.8,
       "speedMult": 0.98,
       "monsterPreview": [
         "coral_crab",
@@ -4199,12 +4199,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          3
         ],
         [
           3,
-          3
+          0
         ]
       ],
       "fogCols": [],
@@ -4241,7 +4241,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.39,
+      "hpMult": 1.82,
       "speedMult": 0.99,
       "monsterPreview": [
         "coral_crab",
@@ -4264,12 +4264,12 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          0,
+          4
         ],
         [
           3,
-          3
+          1
         ]
       ],
       "fogCols": [],
@@ -4306,7 +4306,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.41,
+      "hpMult": 1.84,
       "speedMult": 0.99,
       "monsterPreview": [
         "kelp_guard",
@@ -4329,11 +4329,11 @@
       ],
       "leylineCells": [
         [
-          3,
-          1
+          1,
+          0
         ],
         [
-          3,
+          2,
           3
         ]
       ],
@@ -4371,7 +4371,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.42,
+      "hpMult": 1.85,
       "speedMult": 0.99,
       "monsterPreview": [
         "coral_crab",
@@ -4394,12 +4394,12 @@
       ],
       "leylineCells": [
         [
-          3,
+          2,
           1
         ],
         [
-          3,
-          3
+          4,
+          4
         ]
       ],
       "fogCols": [],
@@ -4436,7 +4436,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.43,
+      "hpMult": 1.86,
       "speedMult": 0.99,
       "monsterPreview": [
         "cart_boar",
@@ -4457,16 +4457,16 @@
       ],
       "leylineCells": [
         [
+          2,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
           3,
           0
-        ],
-        [
-          3,
-          2
-        ],
-        [
-          3,
-          4
         ]
       ],
       "fogCols": [
@@ -4507,7 +4507,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.45,
+      "hpMult": 1.89,
       "speedMult": 0.99,
       "monsterPreview": [
         "fire_taoist",
@@ -4528,16 +4528,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          0
-        ],
-        [
-          3,
+          1,
           2
         ],
         [
-          3,
+          4,
           4
+        ],
+        [
+          1,
+          1
         ]
       ],
       "fogCols": [
@@ -4578,7 +4578,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.46,
+      "hpMult": 1.9,
       "speedMult": 1,
       "monsterPreview": [
         "bomb_ember",
@@ -4599,16 +4599,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
+          3
+        ],
+        [
+          1,
           0
         ],
         [
           3,
           2
-        ],
-        [
-          3,
-          4
         ]
       ],
       "fogCols": [
@@ -4649,7 +4649,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.48,
+      "hpMult": 1.93,
       "speedMult": 1,
       "monsterPreview": [
         "cart_boar",
@@ -4670,16 +4670,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          0
-        ],
-        [
-          3,
-          2
-        ],
-        [
-          3,
+          2,
           4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          3
         ]
       ],
       "fogCols": [
@@ -4720,7 +4720,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.49,
+      "hpMult": 1.94,
       "speedMult": 1,
       "monsterPreview": [
         "bomb_ember",
@@ -4741,15 +4741,15 @@
       ],
       "leylineCells": [
         [
-          3,
+          1,
           0
         ],
         [
-          3,
+          0,
           2
         ],
         [
-          3,
+          2,
           4
         ]
       ],
@@ -4791,7 +4791,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.51,
+      "hpMult": 1.96,
       "speedMult": 1,
       "monsterPreview": [
         "bomb_ember",
@@ -4812,16 +4812,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
           0
-        ],
-        [
-          3,
-          2
-        ],
-        [
-          3,
-          4
         ]
       ],
       "fogCols": [
@@ -4862,7 +4862,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.52,
+      "hpMult": 1.97,
       "speedMult": 1,
       "monsterPreview": [
         "cart_boar",
@@ -4883,16 +4883,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          0
-        ],
-        [
-          3,
+          1,
           2
         ],
         [
           3,
           4
+        ],
+        [
+          0,
+          1
         ]
       ],
       "fogCols": [
@@ -4933,7 +4933,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.54,
+      "hpMult": 2.0,
       "speedMult": 1.01,
       "monsterPreview": [
         "fire_taoist",
@@ -4954,16 +4954,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
+          3
+        ],
+        [
+          2,
           0
         ],
         [
-          3,
+          4,
           2
-        ],
-        [
-          3,
-          4
         ]
       ],
       "fogCols": [
@@ -5004,7 +5004,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.55,
+      "hpMult": 2.01,
       "speedMult": 1.01,
       "monsterPreview": [
         "bomb_ember",
@@ -5025,16 +5025,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          0
-        ],
-        [
-          3,
-          2
-        ],
-        [
-          3,
+          1,
           4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          3
         ]
       ],
       "fogCols": [
@@ -5075,7 +5075,7 @@
       ],
       "cardSlots": 7,
       "waves": 5,
-      "hpMult": 1.57,
+      "hpMult": 2.04,
       "speedMult": 1.01,
       "monsterPreview": [
         "cart_boar",
@@ -5096,7 +5096,7 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           0
         ],
         [
@@ -5104,7 +5104,7 @@
           2
         ],
         [
-          3,
+          1,
           4
         ]
       ],
@@ -5146,7 +5146,7 @@
       ],
       "cardSlots": 8,
       "waves": 5,
-      "hpMult": 1.58,
+      "hpMult": 2.05,
       "speedMult": 1.01,
       "monsterPreview": [
         "fire_taoist",
@@ -5167,16 +5167,16 @@
       ],
       "leylineCells": [
         [
+          2,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
           3,
           0
-        ],
-        [
-          3,
-          2
-        ],
-        [
-          3,
-          4
         ]
       ],
       "fogCols": [
@@ -5217,7 +5217,7 @@
       ],
       "cardSlots": 8,
       "waves": 5,
-      "hpMult": 1.6,
+      "hpMult": 2.07,
       "speedMult": 1.01,
       "monsterPreview": [
         "bomb_ember",
@@ -5238,16 +5238,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          0
-        ],
-        [
-          3,
+          1,
           2
         ],
         [
-          3,
+          4,
           4
+        ],
+        [
+          1,
+          1
         ]
       ],
       "fogCols": [
@@ -5288,7 +5288,7 @@
       ],
       "cardSlots": 8,
       "waves": 5,
-      "hpMult": 1.61,
+      "hpMult": 2.08,
       "speedMult": 1.02,
       "monsterPreview": [
         "cart_boar",
@@ -5309,16 +5309,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
+          3
+        ],
+        [
+          1,
           0
         ],
         [
           3,
           2
-        ],
-        [
-          3,
-          4
         ]
       ],
       "fogCols": [
@@ -5359,7 +5359,7 @@
       ],
       "cardSlots": 8,
       "waves": 5,
-      "hpMult": 1.63,
+      "hpMult": 2.11,
       "speedMult": 1.02,
       "monsterPreview": [
         "fire_taoist",
@@ -5380,16 +5380,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          0
-        ],
-        [
-          3,
-          2
-        ],
-        [
-          3,
+          2,
           4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          3
         ]
       ],
       "fogCols": [
@@ -5430,7 +5430,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.65,
+      "hpMult": 2.13,
       "speedMult": 1.02,
       "monsterPreview": [
         "bomb_ember",
@@ -5451,15 +5451,15 @@
       ],
       "leylineCells": [
         [
-          3,
+          1,
           0
         ],
         [
-          3,
+          0,
           2
         ],
         [
-          3,
+          2,
           4
         ]
       ],
@@ -5501,7 +5501,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.66,
+      "hpMult": 2.14,
       "speedMult": 1.02,
       "monsterPreview": [
         "cart_boar",
@@ -5522,16 +5522,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
           0
-        ],
-        [
-          3,
-          2
-        ],
-        [
-          3,
-          4
         ]
       ],
       "fogCols": [
@@ -5572,7 +5572,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.67,
+      "hpMult": 2.16,
       "speedMult": 1.02,
       "monsterPreview": [
         "fire_taoist",
@@ -5593,16 +5593,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          0
-        ],
-        [
-          3,
+          1,
           2
         ],
         [
           3,
           4
+        ],
+        [
+          0,
+          1
         ]
       ],
       "fogCols": [
@@ -5643,7 +5643,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.69,
+      "hpMult": 2.18,
       "speedMult": 1.03,
       "monsterPreview": [
         "bomb_ember",
@@ -5664,16 +5664,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
+          3
+        ],
+        [
+          2,
           0
         ],
         [
-          3,
+          4,
           2
-        ],
-        [
-          3,
-          4
         ]
       ],
       "fogCols": [
@@ -5714,7 +5714,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.71,
+      "hpMult": 2.2,
       "speedMult": 1.03,
       "monsterPreview": [
         "cart_boar",
@@ -5735,16 +5735,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          0
-        ],
-        [
-          3,
-          2
-        ],
-        [
-          3,
+          1,
           4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          3
         ]
       ],
       "fogCols": [
@@ -5785,7 +5785,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.72,
+      "hpMult": 2.22,
       "speedMult": 1.03,
       "monsterPreview": [
         "bomb_ember",
@@ -5806,7 +5806,7 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           0
         ],
         [
@@ -5814,7 +5814,7 @@
           2
         ],
         [
-          3,
+          1,
           4
         ]
       ],
@@ -5856,7 +5856,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.74,
+      "hpMult": 2.24,
       "speedMult": 1.03,
       "monsterPreview": [
         "frost_guard",
@@ -5873,16 +5873,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          2,
           0
         ],
         [
-          4,
+          0,
           4
+        ],
+        [
+          3,
+          2
         ]
       ],
       "fogCols": [],
@@ -5922,7 +5922,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.76,
+      "hpMult": 2.26,
       "speedMult": 1.03,
       "monsterPreview": [
         "frost_guard",
@@ -5939,7 +5939,7 @@
       ],
       "leylineCells": [
         [
-          3,
+          1,
           2
         ],
         [
@@ -5947,7 +5947,7 @@
           0
         ],
         [
-          4,
+          1,
           4
         ]
       ],
@@ -5988,7 +5988,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.77,
+      "hpMult": 2.28,
       "speedMult": 1.03,
       "monsterPreview": [
         "catapult_cart",
@@ -6002,16 +6002,16 @@
       "rockCells": [],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          0,
           0
         ],
         [
-          4,
-          4
+          1,
+          0
+        ],
+        [
+          3,
+          0
         ]
       ],
       "fogCols": [],
@@ -6051,7 +6051,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.79,
+      "hpMult": 2.3,
       "speedMult": 1.04,
       "monsterPreview": [
         "frost_guard",
@@ -6068,16 +6068,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          2,
           0
         ],
         [
-          4,
+          1,
           4
+        ],
+        [
+          4,
+          2
         ]
       ],
       "fogCols": [],
@@ -6117,7 +6117,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.81,
+      "hpMult": 2.32,
       "speedMult": 1.04,
       "monsterPreview": [
         "frost_guard",
@@ -6134,15 +6134,15 @@
       ],
       "leylineCells": [
         [
-          3,
+          1,
           2
         ],
         [
-          4,
+          0,
           0
         ],
         [
-          4,
+          2,
           4
         ]
       ],
@@ -6183,7 +6183,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.83,
+      "hpMult": 2.35,
       "speedMult": 1.04,
       "monsterPreview": [
         "catapult_cart",
@@ -6200,16 +6200,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
+          4
+        ],
+        [
+          2,
           2
         ],
         [
-          4,
+          1,
           0
-        ],
-        [
-          4,
-          4
         ]
       ],
       "fogCols": [],
@@ -6249,7 +6249,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.85,
+      "hpMult": 2.37,
       "speedMult": 1.04,
       "monsterPreview": [
         "frost_guard",
@@ -6263,16 +6263,16 @@
       "rockCells": [],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          1,
           0
         ],
         [
-          4,
-          4
+          3,
+          0
+        ],
+        [
+          0,
+          0
         ]
       ],
       "fogCols": [],
@@ -6312,7 +6312,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.86,
+      "hpMult": 2.38,
       "speedMult": 1.04,
       "monsterPreview": [
         "frost_guard",
@@ -6329,11 +6329,11 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           2
         ],
         [
-          4,
+          2,
           0
         ],
         [
@@ -6378,7 +6378,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.88,
+      "hpMult": 2.41,
       "speedMult": 1.04,
       "monsterPreview": [
         "catapult_cart",
@@ -6395,16 +6395,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          1,
+          4
+        ],
+        [
+          2,
           2
         ],
         [
-          4,
+          0,
           0
-        ],
-        [
-          4,
-          4
         ]
       ],
       "fogCols": [],
@@ -6444,7 +6444,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.9,
+      "hpMult": 2.43,
       "speedMult": 1.04,
       "monsterPreview": [
         "frost_guard",
@@ -6461,16 +6461,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          0,
           0
         ],
         [
-          4,
+          3,
           4
+        ],
+        [
+          1,
+          2
         ]
       ],
       "fogCols": [],
@@ -6510,7 +6510,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.92,
+      "hpMult": 2.46,
       "speedMult": 1.05,
       "monsterPreview": [
         "frost_guard",
@@ -6524,16 +6524,16 @@
       "rockCells": [],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          2,
           0
         ],
         [
-          4,
-          4
+          0,
+          0
+        ],
+        [
+          3,
+          0
         ]
       ],
       "fogCols": [],
@@ -6573,7 +6573,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.94,
+      "hpMult": 2.48,
       "speedMult": 1.05,
       "monsterPreview": [
         "catapult_cart",
@@ -6590,16 +6590,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          1,
+          4
+        ],
+        [
+          4,
           2
         ],
         [
-          4,
+          1,
           0
-        ],
-        [
-          4,
-          4
         ]
       ],
       "fogCols": [],
@@ -6639,7 +6639,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.95,
+      "hpMult": 2.49,
       "speedMult": 1.05,
       "monsterPreview": [
         "frost_guard",
@@ -6656,16 +6656,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          0,
           0
         ],
         [
-          4,
+          1,
           4
+        ],
+        [
+          3,
+          2
         ]
       ],
       "fogCols": [],
@@ -6705,7 +6705,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.97,
+      "hpMult": 2.52,
       "speedMult": 1.05,
       "monsterPreview": [
         "frost_guard",
@@ -6722,11 +6722,11 @@
       ],
       "leylineCells": [
         [
-          3,
+          2,
           2
         ],
         [
-          4,
+          1,
           0
         ],
         [
@@ -6771,7 +6771,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 1.99,
+      "hpMult": 2.54,
       "speedMult": 1.05,
       "monsterPreview": [
         "frost_guard",
@@ -6785,16 +6785,16 @@
       "rockCells": [],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          1,
           0
         ],
         [
-          4,
-          4
+          0,
+          0
+        ],
+        [
+          2,
+          0
         ]
       ],
       "fogCols": [],
@@ -6834,7 +6834,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.01,
+      "hpMult": 2.56,
       "speedMult": 1.05,
       "monsterPreview": [
         "frost_guard",
@@ -6851,16 +6851,16 @@
       ],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          0,
           0
         ],
         [
-          4,
+          2,
           4
+        ],
+        [
+          1,
+          2
         ]
       ],
       "fogCols": [],
@@ -6900,7 +6900,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.03,
+      "hpMult": 2.59,
       "speedMult": 1.06,
       "monsterPreview": [
         "frost_guard",
@@ -6917,15 +6917,15 @@
       ],
       "leylineCells": [
         [
-          3,
+          1,
           2
         ],
         [
-          4,
+          3,
           0
         ],
         [
-          4,
+          0,
           4
         ]
       ],
@@ -6966,7 +6966,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.04,
+      "hpMult": 2.6,
       "speedMult": 1.06,
       "monsterPreview": [
         "catapult_cart",
@@ -6983,16 +6983,16 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
+          4
+        ],
+        [
+          2,
           2
         ],
         [
           4,
           0
-        ],
-        [
-          4,
-          4
         ]
       ],
       "fogCols": [],
@@ -7032,7 +7032,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.06,
+      "hpMult": 2.62,
       "speedMult": 1.06,
       "monsterPreview": [
         "frost_guard",
@@ -7046,16 +7046,16 @@
       "rockCells": [],
       "leylineCells": [
         [
-          3,
-          2
-        ],
-        [
-          4,
+          1,
           0
         ],
         [
-          4,
-          4
+          2,
+          0
+        ],
+        [
+          0,
+          0
         ]
       ],
       "fogCols": [],
@@ -7095,7 +7095,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.08,
+      "hpMult": 2.65,
       "speedMult": 1.06,
       "monsterPreview": [
         "frost_guard",
@@ -7112,15 +7112,15 @@
       ],
       "leylineCells": [
         [
-          3,
+          0,
           2
         ],
         [
-          4,
+          3,
           0
         ],
         [
-          4,
+          1,
           4
         ]
       ],
@@ -7161,7 +7161,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.11,
+      "hpMult": 2.68,
       "speedMult": 1.06,
       "monsterPreview": [
         "giant_carrier",
@@ -7183,7 +7183,7 @@
       "leylineCells": [
         [
           2,
-          2
+          1
         ]
       ],
       "fogCols": [],
@@ -7233,7 +7233,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.14,
+      "hpMult": 2.72,
       "speedMult": 1.07,
       "monsterPreview": [
         "giant_carrier",
@@ -7254,7 +7254,7 @@
       ],
       "leylineCells": [
         [
-          2,
+          0,
           2
         ]
       ],
@@ -7305,7 +7305,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.17,
+      "hpMult": 2.76,
       "speedMult": 1.07,
       "monsterPreview": [
         "star_knight",
@@ -7320,7 +7320,7 @@
       "leylineCells": [
         [
           2,
-          2
+          0
         ]
       ],
       "fogCols": [],
@@ -7370,7 +7370,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.2,
+      "hpMult": 2.79,
       "speedMult": 1.07,
       "monsterPreview": [
         "giant_carrier",
@@ -7391,8 +7391,8 @@
       ],
       "leylineCells": [
         [
-          2,
-          2
+          1,
+          4
         ]
       ],
       "fogCols": [],
@@ -7445,7 +7445,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.23,
+      "hpMult": 2.83,
       "speedMult": 1.07,
       "monsterPreview": [
         "giant_carrier",
@@ -7461,7 +7461,7 @@
       "leylineCells": [
         [
           2,
-          2
+          3
         ]
       ],
       "fogCols": [],
@@ -7511,7 +7511,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.26,
+      "hpMult": 2.86,
       "speedMult": 1.08,
       "monsterPreview": [
         "star_knight",
@@ -7532,8 +7532,8 @@
       ],
       "leylineCells": [
         [
-          2,
-          2
+          1,
+          1
         ]
       ],
       "fogCols": [
@@ -7586,7 +7586,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.29,
+      "hpMult": 2.9,
       "speedMult": 1.08,
       "monsterPreview": [
         "giant_carrier",
@@ -7661,7 +7661,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.33,
+      "hpMult": 2.95,
       "speedMult": 1.08,
       "monsterPreview": [
         "giant_carrier",
@@ -7682,8 +7682,8 @@
       ],
       "leylineCells": [
         [
-          2,
-          2
+          0,
+          0
         ]
       ],
       "fogCols": [],
@@ -7736,7 +7736,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.36,
+      "hpMult": 2.99,
       "speedMult": 1.08,
       "monsterPreview": [
         "star_knight",
@@ -7751,7 +7751,7 @@
       "leylineCells": [
         [
           2,
-          2
+          3
         ]
       ],
       "fogCols": [],
@@ -7801,7 +7801,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.39,
+      "hpMult": 3.02,
       "speedMult": 1.09,
       "monsterPreview": [
         "giant_carrier",
@@ -7823,8 +7823,8 @@
       ],
       "leylineCells": [
         [
-          2,
-          2
+          1,
+          4
         ]
       ],
       "fogCols": [],
@@ -7877,7 +7877,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.42,
+      "hpMult": 3.06,
       "speedMult": 1.09,
       "monsterPreview": [
         "giant_carrier",
@@ -7899,7 +7899,7 @@
       "leylineCells": [
         [
           2,
-          2
+          1
         ]
       ],
       "fogCols": [
@@ -7952,7 +7952,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.45,
+      "hpMult": 3.09,
       "speedMult": 1.09,
       "monsterPreview": [
         "star_knight",
@@ -7973,7 +7973,7 @@
       ],
       "leylineCells": [
         [
-          2,
+          0,
           2
         ]
       ],
@@ -8027,7 +8027,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.48,
+      "hpMult": 3.13,
       "speedMult": 1.09,
       "monsterPreview": [
         "giant_carrier",
@@ -8050,7 +8050,7 @@
       "leylineCells": [
         [
           2,
-          2
+          3
         ]
       ],
       "fogCols": [],
@@ -8100,7 +8100,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.51,
+      "hpMult": 3.16,
       "speedMult": 1.1,
       "monsterPreview": [
         "giant_carrier",
@@ -8121,8 +8121,8 @@
       ],
       "leylineCells": [
         [
-          2,
-          2
+          1,
+          0
         ]
       ],
       "fogCols": [],
@@ -8175,7 +8175,7 @@
       ],
       "cardSlots": 8,
       "waves": 6,
-      "hpMult": 2.54,
+      "hpMult": 3.2,
       "speedMult": 1.1,
       "monsterPreview": [
         "giant_carrier",
@@ -8197,8 +8197,8 @@
       ],
       "leylineCells": [
         [
-          2,
-          2
+          3,
+          0
         ]
       ],
       "fogCols": [],

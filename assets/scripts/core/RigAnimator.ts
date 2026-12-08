@@ -905,6 +905,7 @@ const LEFT_FACING_DUAL_PREFIXES = new Set<string>([
     'def_basket_imp',
     'def_dew_thief',
     'mob_ch4_venom_frog',
+    'mob_ch8_coral_crab',
     'mob_ch10_void_phoenix',
     'boss_ch1_stone_spirit',
     'boss_fest_dragonboat',

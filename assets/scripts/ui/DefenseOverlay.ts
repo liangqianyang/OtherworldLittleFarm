@@ -1995,11 +1995,41 @@ export class DefenseOverlay extends Component {
                 const isEven = (gx + gy) % 2 === 0;
 
                 if (terr === 'water') {
-                    const waterNode = this._uiNode('WaterTile', cell);
-                    ArtLoader.applySprite(waterNode, 'def_tile_water', CELL_W - 2, CELL_H - 2, () => {
-                        const sp = waterNode.getChildByName('ArtSprite')?.getComponent(Sprite);
-                        if (sp && !isEven) sp.color = new Color(235, 246, 248, 255);
-                    });
+                    // 连续水墨碧波河渠（与四周国风荷塘无缝融色，去掉违和的亮白圆角漩涡方砖）
+                    const halfW = CELL_W / 2;
+                    const halfH = CELL_H / 2;
+                    g.fillColor = isEven ? new Color(56, 152, 144, 148) : new Color(46, 138, 132, 158);
+                    g.rect(-halfW, -halfH + 2, CELL_W, CELL_H - 4);
+                    g.fill();
+
+                    // 上下暗青石岸阴影与近岸浅水高光，形成连续横向河道纵深
+                    g.fillColor = new Color(28, 80, 76, 175);
+                    g.rect(-halfW, halfH - 5, CELL_W, 5);
+                    g.rect(-halfW, -halfH, CELL_W, 4);
+                    g.fill();
+
+                    g.strokeColor = new Color(176, 238, 224, 96);
+                    g.lineWidth = 1.4;
+                    g.moveTo(-halfW, halfH - 6);
+                    g.lineTo(halfW, halfH - 6);
+                    g.stroke();
+
+                    // 按列错落的柔和水墨波纹（每格形态微异，绝不重复贴图感）
+                    const waveShift = ((gx * 19 + gy * 7) % 24) - 12;
+                    g.strokeColor = new Color(198, 246, 234, 82);
+                    g.lineWidth = 1.5;
+                    g.moveTo(-halfW + 10 + waveShift * 0.4, 12);
+                    g.quadraticCurveTo(waveShift * 0.3, 16, halfW - 14 + waveShift * 0.3, 11);
+                    g.moveTo(-halfW + 18 - waveShift * 0.4, -10);
+                    g.quadraticCurveTo(-waveShift * 0.2, -14, halfW - 10 - waveShift * 0.3, -9);
+                    g.stroke();
+
+                    // 极淡竖向格线，兼顾连续水流与清晰种植格位提示
+                    g.strokeColor = new Color(192, 242, 230, 44);
+                    g.lineWidth = 1.0;
+                    g.moveTo(-halfW, -halfH + 4);
+                    g.lineTo(-halfW, halfH - 5);
+                    g.stroke();
                 } else if (terr === 'rock') {
                     g.fillColor = new Color(62, 86, 72, 60);
                     g.roundRect(-CELL_W / 2 + 2, -CELL_H / 2 + 2, CELL_W - 4, CELL_H - 4, 6);
@@ -4396,10 +4426,11 @@ export class DefenseOverlay extends Component {
                         const tMult = (this._nightEvent.id === 'thunder' ? 1.35 : 1.0) * (wet ? 1.35 : 1.0) * (onIce ? 1.25 : 1.0);
                         let prevX = pos.x;
                         let prevY = pos.y + (elevated ? 40 : 20);
-                        for (const t of cands) {
+                        for (const [index, t] of cands.entries()) {
                             t.submerged = false;
                             const rowIceBonus = !onIce && this._iceRowSet.has(t.row) ? 1.25 : 1.0;
-                            t.hp -= Math.round(34 * tMult * rowIceBonus * dmgMult);
+                            const chainMult = wet && index > 0 ? 0.80 : 1;
+                            t.hp -= Math.round(34 * tMult * rowIceBonus * dmgMult * chainMult);
                             t.flashTimer = 0.15;
                             this._fxLines.push({ x1: prevX, y1: prevY, x2: t.x, y2: t.y + (t.flying ? 20 : 6), color: new Color(152, 224, 255, 240), width: 3.2, life: 0.18, maxLife: 0.18 });
                             this._spawnVfxFlipbook('vfx_thunder', t.x, t.y + 8, 72, 22);
