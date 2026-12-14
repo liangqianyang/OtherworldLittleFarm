@@ -25,17 +25,17 @@ import { getAspectFillSize, sizeFullScreenMask } from '../core/ScreenLayout';
 const { ccclass } = _decorator;
 
 const OVERWORLD_FIRST_VIEW_KEYS: readonly string[] = [
-    'bg_overworld_tile_1_0', 'bg_overworld_tile_1_1',
     'bg_overworld_tile_0_0', 'bg_overworld_tile_0_1',
+    'bg_overworld_tile_1_0', 'bg_overworld_tile_1_1',
     'bg_overworld_tile_2_0', 'bg_overworld_tile_2_1',
-    'prop_courtyard_paving', 'bldg_cottage', 'bldg_kitchen_shed',
-    'bldg_shipping_stall', 'prop_wood_bridge', 'prop_bamboo_fence_h',
-    'prop_bamboo_fence_v', 'prop_stone_path_tile', 'farm_soil_dry',
+    'prop_courtyard_stone', 'bld_cottage', 'bld_kitchen_shed',
+    'prop_bridge_wood', 'prop_fence_bamboo_h', 'prop_fence_bamboo_v',
+    'prop_stone_path', 'prop_plot_dry',
 ];
 
 const OVERWORLD_CENTER_REQUIRED_KEYS: readonly string[] = [
     'bg_overworld_tile_1_0', 'bg_overworld_tile_1_1',
-    'prop_courtyard_paving', 'bldg_cottage', 'bldg_kitchen_shed',
+    'prop_courtyard_stone', 'bld_cottage', 'bld_kitchen_shed',
 ];
 
 @ccclass('OverworldHUD')

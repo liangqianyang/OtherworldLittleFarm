@@ -31,10 +31,102 @@
         ".json"
       ],
       "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "c27eba06-265a-419e-b149-86ffa1880289@f9941",
+      "displayName": "furn_grain_vase",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0,
+        "trimX": 23,
+        "trimY": 6,
+        "width": 94,
+        "height": 128,
+        "rawWidth": 140,
+        "rawHeight": 140,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -47,
+            -64,
+            0,
+            47,
+            -64,
+            0,
+            -47,
+            64,
+            0,
+            47,
+            64,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            23,
+            134,
+            117,
+            134,
+            23,
+            6,
+            117,
+            6
+          ],
+          "nuv": [
+            0.16428571428571428,
+            0.04285714285714286,
+            0.8357142857142857,
+            0.04285714285714286,
+            0.16428571428571428,
+            0.9571428571428572,
+            0.8357142857142857,
+            0.9571428571428572
+          ],
+          "minPos": [
+            -47,
+            -64,
+            0
+          ],
+          "maxPos": [
+            47,
+            64,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "c27eba06-265a-419e-b149-86ffa1880289@6c48a",
+        "atlasUuid": "",
+        "trimType": "auto"
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
     }
   },
   "userData": {
-    "type": "texture",
+    "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
     "redirect": "c27eba06-265a-419e-b149-86ffa1880289@6c48a"

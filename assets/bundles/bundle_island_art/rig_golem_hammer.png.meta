@@ -31,10 +31,102 @@
         ".json"
       ],
       "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "068067fd-0560-4bd9-a484-17cd3c4b1541@f9941",
+      "displayName": "rig_golem_hammer",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": -0.5,
+        "offsetY": 0,
+        "trimX": 14,
+        "trimY": 2,
+        "width": 27,
+        "height": 52,
+        "rawWidth": 56,
+        "rawHeight": 56,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -13.5,
+            -26,
+            0,
+            13.5,
+            -26,
+            0,
+            -13.5,
+            26,
+            0,
+            13.5,
+            26,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            14,
+            54,
+            41,
+            54,
+            14,
+            2,
+            41,
+            2
+          ],
+          "nuv": [
+            0.25,
+            0.03571428571428571,
+            0.7321428571428571,
+            0.03571428571428571,
+            0.25,
+            0.9642857142857143,
+            0.7321428571428571,
+            0.9642857142857143
+          ],
+          "minPos": [
+            -13.5,
+            -26,
+            0
+          ],
+          "maxPos": [
+            13.5,
+            26,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "068067fd-0560-4bd9-a484-17cd3c4b1541@6c48a",
+        "atlasUuid": "",
+        "trimType": "auto"
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
     }
   },
   "userData": {
-    "type": "texture",
+    "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
     "redirect": "068067fd-0560-4bd9-a484-17cd3c4b1541@6c48a"
