@@ -784,18 +784,6 @@ export class OverworldController extends Component {
         stonePaths.forEach(([x, y, w, h, ang], idx) => {
             this._placeProp(layer, `StonePath_${idx}`, 'prop_stone_path', x, y, w, h, ang);
         });
-
-        // 野花草丛点缀（M3 素材管线 dogfood 素材，确定性摆放在空草地，避开石径/篱笆/地标）
-        const wildflowers: [number, number][] = [
-            [-160, -60],   // 中庭西侧草地
-            [120, 320],    // 北门石径西侧
-            [900, 130],    // 东步道与荷塘之间
-            [450, -400],   // 中庭南侧草地
-            [640, 240],    // 荷塘西北角
-        ];
-        wildflowers.forEach(([x, y], idx) => {
-            this._placeProp(layer, `WildflowerClump_${idx}`, 'prop_wildflower_clump', x, y, 154, 121);
-        });
     }
 
     private _buildModularSceneryProps(): void {

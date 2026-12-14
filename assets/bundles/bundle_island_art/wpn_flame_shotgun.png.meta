@@ -31,102 +31,10 @@
         ".json"
       ],
       "subMetas": {}
-    },
-    "f9941": {
-      "importer": "sprite-frame",
-      "uuid": "1dd62386-b6de-4a15-bbbf-90b9b8727134@f9941",
-      "displayName": "wpn_flame_shotgun",
-      "id": "f9941",
-      "name": "spriteFrame",
-      "userData": {
-        "trimThreshold": 1,
-        "rotated": false,
-        "offsetX": 0,
-        "offsetY": 0,
-        "trimX": 0,
-        "trimY": 0,
-        "width": 120,
-        "height": 45,
-        "rawWidth": 120,
-        "rawHeight": 45,
-        "borderTop": 0,
-        "borderBottom": 0,
-        "borderLeft": 0,
-        "borderRight": 0,
-        "packable": true,
-        "pixelsToUnit": 100,
-        "pivotX": 0.5,
-        "pivotY": 0.5,
-        "meshType": 0,
-        "vertices": {
-          "rawPosition": [
-            -60,
-            -22.5,
-            0,
-            60,
-            -22.5,
-            0,
-            -60,
-            22.5,
-            0,
-            60,
-            22.5,
-            0
-          ],
-          "indexes": [
-            0,
-            1,
-            2,
-            2,
-            1,
-            3
-          ],
-          "uv": [
-            0,
-            45,
-            120,
-            45,
-            0,
-            0,
-            120,
-            0
-          ],
-          "nuv": [
-            0,
-            0,
-            1,
-            0,
-            0,
-            1,
-            1,
-            1
-          ],
-          "minPos": [
-            -60,
-            -22.5,
-            0
-          ],
-          "maxPos": [
-            60,
-            22.5,
-            0
-          ]
-        },
-        "isUuid": true,
-        "imageUuidOrDatabaseUri": "1dd62386-b6de-4a15-bbbf-90b9b8727134@6c48a",
-        "atlasUuid": "",
-        "trimType": "auto"
-      },
-      "ver": "1.0.12",
-      "imported": true,
-      "files": [
-        ".json"
-      ],
-      "subMetas": {}
     }
   },
   "userData": {
-    "type": "sprite-frame",
+    "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
     "redirect": "1dd62386-b6de-4a15-bbbf-90b9b8727134@6c48a"

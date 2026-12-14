@@ -31,102 +31,10 @@
         ".json"
       ],
       "subMetas": {}
-    },
-    "f9941": {
-      "importer": "sprite-frame",
-      "uuid": "5f7ad419-7fa5-41d2-87ae-d27761214bc5@f9941",
-      "displayName": "fx_hazard_poison",
-      "id": "f9941",
-      "name": "spriteFrame",
-      "userData": {
-        "trimThreshold": 1,
-        "rotated": false,
-        "offsetX": -0.5,
-        "offsetY": 0,
-        "trimX": 8,
-        "trimY": 17,
-        "width": 111,
-        "height": 94,
-        "rawWidth": 128,
-        "rawHeight": 128,
-        "borderTop": 0,
-        "borderBottom": 0,
-        "borderLeft": 0,
-        "borderRight": 0,
-        "packable": true,
-        "pixelsToUnit": 100,
-        "pivotX": 0.5,
-        "pivotY": 0.5,
-        "meshType": 0,
-        "vertices": {
-          "rawPosition": [
-            -55.5,
-            -47,
-            0,
-            55.5,
-            -47,
-            0,
-            -55.5,
-            47,
-            0,
-            55.5,
-            47,
-            0
-          ],
-          "indexes": [
-            0,
-            1,
-            2,
-            2,
-            1,
-            3
-          ],
-          "uv": [
-            8,
-            111,
-            119,
-            111,
-            8,
-            17,
-            119,
-            17
-          ],
-          "nuv": [
-            0.0625,
-            0.1328125,
-            0.9296875,
-            0.1328125,
-            0.0625,
-            0.8671875,
-            0.9296875,
-            0.8671875
-          ],
-          "minPos": [
-            -55.5,
-            -47,
-            0
-          ],
-          "maxPos": [
-            55.5,
-            47,
-            0
-          ]
-        },
-        "isUuid": true,
-        "imageUuidOrDatabaseUri": "5f7ad419-7fa5-41d2-87ae-d27761214bc5@6c48a",
-        "atlasUuid": "",
-        "trimType": "auto"
-      },
-      "ver": "1.0.12",
-      "imported": true,
-      "files": [
-        ".json"
-      ],
-      "subMetas": {}
     }
   },
   "userData": {
-    "type": "sprite-frame",
+    "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
     "redirect": "5f7ad419-7fa5-41d2-87ae-d27761214bc5@6c48a"
