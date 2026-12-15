@@ -5,11 +5,13 @@
  * - 支持战前玄关右上角「试炼全开」快捷测试开关，一键体验全部 27 种灵植搭配。
  */
 
+import { DEV } from 'cc/env';
 import type { DefenseStageDef } from '../../core/GameTypes';
 import { DataManager } from '../../core/DataManager';
 import { CodexSystem } from '../../core/CodexSystem';
 import { GameApp } from '../../app/GameApp';
 import { AdService } from '../../platform/AdService';
+import { DebugPanel } from '../../ui/DebugPanel';
 
 /** 塔防工具 ID -> 农田作物图鉴 ID 映射（兼容 iron_melon 与 48 作物中的 iron_wax_gourd） */
 const TOOL_TO_PLANT_ALIASES: Record<string, string[]> = {
@@ -131,13 +133,20 @@ export class DefenseStageSystem {
         return list.length > 0 ? list.length : 100;
     }
 
-    /** 是否开启「试炼全开」测试解锁模式 */
+    /** 当前是否处于开发版且已在设置中开启 DBG 调试模式 */
+    public isDebugModeAvailable(): boolean {
+        return DEV && DebugPanel.isDebugVisible;
+    }
+
+    /** 是否开启「试炼全开」测试解锁模式（仅 DBG 模式生效，正式包或未开 DBG 时强制关闭） */
     public isDebugUnlockAll(): boolean {
+        if (!this.isDebugModeAvailable()) return false;
         const app = GameApp.inst;
         return !!app?.ready && !!app.saveData.defense.debugUnlockAllCards;
     }
 
     public toggleDebugUnlockAll(): boolean {
+        if (!this.isDebugModeAvailable()) return false;
         const app = GameApp.inst;
         if (!app?.ready) return false;
         const next = !app.saveData.defense.debugUnlockAllCards;

@@ -43,7 +43,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "新手引导首战：12秒宽裕布阵，先种2株【谷雨灵茶】产露，再用【穿云笋】迎击慢速竹篓小妖。",
       "mainline": {
-        "scoutHp": 50.0,
+        "scoutHp": 65.0,
         "scoutSpeed": 21.0,
         "waveCounts": [
           3,
@@ -137,7 +137,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "【偷灵布袋妖】出没！青云灵狐会抢先捡露，击倒布袋妖还能爆出+50大灵露球。",
       "mainline": {
-        "scoutHp": 50.0,
+        "scoutHp": 70.0,
         "scoutSpeed": 23.0,
         "waveCounts": [
           3,
@@ -244,7 +244,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "【顶锅铁甲妖】登场！前排摆【铁壳冬瓜】抗揍，后排埋【雷火薯】一炸破甲。",
       "mainline": {
-        "scoutHp": 65.0,
+        "scoutHp": 85.0,
         "scoutSpeed": 29.0,
         "waveCounts": [
           3,
@@ -262,7 +262,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -276,7 +276,7 @@
               "golem"
             ],
             "fillAt": 4.9,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -289,7 +289,7 @@
                 "kind": "imp"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -303,7 +303,7 @@
               "golem"
             ],
             "fillAt": 1.5,
-            "gap": 1.6
+            "gap": 1.45
           }
         ]
       }
@@ -350,7 +350,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "【顶锅铁甲妖】登场！前排摆【铁壳冬瓜】抗揍，后排埋【雷火薯】一炸破甲。",
       "mainline": {
-        "scoutHp": 70.0,
+        "scoutHp": 92.5,
         "scoutSpeed": 31.0,
         "waveCounts": [
           4,
@@ -368,7 +368,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -382,7 +382,7 @@
               "golem"
             ],
             "fillAt": 1.5,
-            "gap": 2.5
+            "gap": 2.15
           },
           {
             "rows": [
@@ -394,7 +394,7 @@
               "imp"
             ],
             "fillAt": 4.6,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -407,7 +407,7 @@
                 "kind": "imp"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           }
         ]
       }
@@ -455,7 +455,7 @@
       "firstClearAccelerator": "accel_solar_talisman",
       "description": "五关小统领战：【幽篁巡林统领】率队压境，善用【黄金玉米】黄油定身控杀统领！",
       "mainline": {
-        "scoutHp": 75.0,
+        "scoutHp": 100.0,
         "scoutSpeed": 32.0,
         "waveCounts": [
           4,
@@ -473,7 +473,7 @@
               "imp"
             ],
             "fillAt": 4.9,
-            "gap": 3.5,
+            "gap": 3.0,
             "spawns": [
               {
                 "delay": 1,
@@ -488,7 +488,7 @@
                 "speedFactor": 1.1875
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -500,7 +500,7 @@
               "imp"
             ],
             "fillAt": 4,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1.5,
@@ -508,7 +508,7 @@
                 "kind": "golem"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -520,7 +520,7 @@
               "imp"
             ],
             "fillAt": 8.4,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -538,7 +538,7 @@
                 "kind": "golem"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           }
         ]
       }
@@ -586,7 +586,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "【翠竹弓妖】会在远处停步射箭消耗前排！用【铁壳冬瓜】护阵、【黄金玉米】越障抛投反制。",
       "mainline": {
-        "scoutHp": 75.0,
+        "scoutHp": 106.0,
         "scoutSpeed": 34.0,
         "waveCounts": [
           4,
@@ -604,7 +604,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -619,7 +619,7 @@
               "bamboo_archer"
             ],
             "fillAt": 6.4,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -632,7 +632,7 @@
                 "kind": "bamboo_archer"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -647,7 +647,7 @@
               "bamboo_archer"
             ],
             "fillAt": 1.5,
-            "gap": 1.6
+            "gap": 1.45
           }
         ]
       }
@@ -695,7 +695,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "【翠竹弓妖】会在远处停步射箭消耗前排！用【铁壳冬瓜】护阵、【黄金玉米】越障抛投反制。",
       "mainline": {
-        "scoutHp": 80.0,
+        "scoutHp": 112.0,
         "scoutSpeed": 35.0,
         "waveCounts": [
           5,
@@ -713,7 +713,7 @@
               "imp"
             ],
             "fillAt": 8.4,
-            "gap": 3.5,
+            "gap": 3.0,
             "spawns": [
               {
                 "delay": 1,
@@ -733,7 +733,7 @@
                 "kind": "imp"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -748,7 +748,7 @@
               "bamboo_archer"
             ],
             "fillAt": 5.4,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -761,7 +761,7 @@
                 "kind": "imp"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -776,7 +776,7 @@
               "bamboo_archer"
             ],
             "fillAt": 1.5,
-            "gap": 1.6
+            "gap": 1.45
           }
         ]
       }
@@ -825,7 +825,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "【翠竹弓妖】会在远处停步射箭消耗前排！用【铁壳冬瓜】护阵、【黄金玉米】越障抛投反制。",
       "mainline": {
-        "scoutHp": 85.0,
+        "scoutHp": 118.0,
         "scoutSpeed": 36.0,
         "waveCounts": [
           5,
@@ -843,7 +843,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -858,7 +858,7 @@
               "bamboo_archer"
             ],
             "fillAt": 9.4,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -871,7 +871,7 @@
                 "kind": "imp"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -886,7 +886,7 @@
               "bamboo_archer"
             ],
             "fillAt": 1.5,
-            "gap": 1.6
+            "gap": 1.45
           }
         ]
       }
@@ -935,7 +935,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "【翠竹弓妖】会在远处停步射箭消耗前排！用【铁壳冬瓜】护阵、【黄金玉米】越障抛投反制。",
       "mainline": {
-        "scoutHp": 90.0,
+        "scoutHp": 124.0,
         "scoutSpeed": 37.0,
         "waveCounts": [
           5,
@@ -953,7 +953,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -968,7 +968,7 @@
               "bamboo_archer"
             ],
             "fillAt": 1.5,
-            "gap": 2.5
+            "gap": 2.15
           },
           {
             "rows": [
@@ -983,7 +983,7 @@
               "bamboo_archer"
             ],
             "fillAt": 9.2,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1008,7 +1008,7 @@
                 "kind": "imp"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           }
         ]
       }
@@ -1057,7 +1057,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "十关镇印战：【震山石甲王】亲自踏阵，周期震石减伤，备好【雷火薯】与连发射手破甲！",
       "mainline": {
-        "scoutHp": 95.0,
+        "scoutHp": 130.0,
         "scoutSpeed": 38.0,
         "waveCounts": [
           5,
@@ -1076,7 +1076,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -1091,7 +1091,7 @@
               "bamboo_archer"
             ],
             "fillAt": 1.5,
-            "gap": 2.5
+            "gap": 2.15
           },
           {
             "rows": [
@@ -1106,7 +1106,7 @@
               "bamboo_archer"
             ],
             "fillAt": 1.5,
-            "gap": 1.6
+            "gap": 1.45
           },
           {
             "rows": [
@@ -1118,7 +1118,7 @@
               "imp"
             ],
             "fillAt": 1,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 10,
@@ -1126,7 +1126,7 @@
                 "kind": "boss"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           }
         ]
       }
@@ -1190,7 +1190,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "五路立体攻势：把主力射手种在发光【✦聚灵阵】上享+32%攻速，配合【炎椒藤】引燃穿云火矢！",
       "mainline": {
-        "scoutHp": 95.0,
+        "scoutHp": 133.5,
         "scoutSpeed": 38.0,
         "waveCounts": [
           4,
@@ -1209,7 +1209,7 @@
               "imp"
             ],
             "fillAt": 3.4,
-            "gap": 3.5,
+            "gap": 3.0,
             "spawns": [
               {
                 "delay": 1,
@@ -1217,7 +1217,7 @@
                 "kind": "imp"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1230,7 +1230,7 @@
               "imp"
             ],
             "fillAt": 3.4,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -1238,7 +1238,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1252,7 +1252,7 @@
               "imp"
             ],
             "fillAt": 3.4,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1260,7 +1260,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1274,7 +1274,7 @@
               "imp"
             ],
             "fillAt": 3.4,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1282,7 +1282,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           }
         ]
       }
@@ -1345,7 +1345,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
       "mainline": {
-        "scoutHp": 96.07,
+        "scoutHp": 137.0,
         "scoutSpeed": 38.07,
         "waveCounts": [
           4,
@@ -1366,7 +1366,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -1380,7 +1380,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -1393,7 +1393,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1407,7 +1407,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1420,7 +1420,7 @@
                 "kind": "wall_jumper"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1434,7 +1434,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1452,7 +1452,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           }
         ]
       }
@@ -1515,7 +1515,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "防空对射局：【提灯纸鸢妖】悬空越过矮植，在【撑天竹】上叠种射手或用【驱邪香蒲】全屏追踪防空！",
       "mainline": {
-        "scoutHp": 97.14,
+        "scoutHp": 140.5,
         "scoutSpeed": 38.14,
         "waveCounts": [
           4,
@@ -1536,7 +1536,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -1550,7 +1550,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -1558,7 +1558,7 @@
                 "kind": "fly_ink"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1572,7 +1572,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1585,7 +1585,7 @@
                 "kind": "bamboo_archer"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1599,7 +1599,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1617,7 +1617,7 @@
                 "kind": "golem"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           }
         ]
       }
@@ -1681,7 +1681,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "五路立体攻势：把主力射手种在发光【✦聚灵阵】上享+32%攻速，配合【炎椒藤】引燃穿云火矢！",
       "mainline": {
-        "scoutHp": 98.21,
+        "scoutHp": 144.0,
         "scoutSpeed": 38.21,
         "waveCounts": [
           4,
@@ -1702,7 +1702,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -1716,7 +1716,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -1729,7 +1729,7 @@
                 "kind": "dew_thief"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1743,7 +1743,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1756,7 +1756,7 @@
                 "kind": "wall_jumper"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1770,7 +1770,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1793,7 +1793,7 @@
                 "kind": "fly_ink"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           }
         ]
       }
@@ -1857,7 +1857,7 @@
       "firstClearAccelerator": "accel_solar_talisman",
       "description": "先锋统领战：章节精英统领督战五路灵脉！破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
       "mainline": {
-        "scoutHp": 99.29,
+        "scoutHp": 147.5,
         "scoutSpeed": 38.29,
         "waveCounts": [
           4,
@@ -1878,7 +1878,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -1892,7 +1892,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -1905,7 +1905,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1919,7 +1919,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1932,7 +1932,7 @@
                 "kind": "wall_jumper"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -1946,7 +1946,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -1964,7 +1964,7 @@
                 "kind": "wall_jumper"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           }
         ]
       }
@@ -2027,7 +2027,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "防空对射局：【提灯纸鸢妖】悬空越过矮植，在【撑天竹】上叠种射手或用【驱邪香蒲】全屏追踪防空！",
       "mainline": {
-        "scoutHp": 100.36,
+        "scoutHp": 151.0,
         "scoutSpeed": 38.36,
         "waveCounts": [
           4,
@@ -2048,7 +2048,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -2062,7 +2062,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -2070,7 +2070,7 @@
                 "kind": "fly_ink"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2084,7 +2084,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -2102,7 +2102,7 @@
                 "kind": "golem"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2116,7 +2116,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -2139,7 +2139,7 @@
                 "kind": "bamboo_archer"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           }
         ]
       }
@@ -2203,7 +2203,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "五路立体攻势：把主力射手种在发光【✦聚灵阵】上享+32%攻速，配合【炎椒藤】引燃穿云火矢！",
       "mainline": {
-        "scoutHp": 101.43,
+        "scoutHp": 154.5,
         "scoutSpeed": 38.43,
         "waveCounts": [
           4,
@@ -2224,7 +2224,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -2238,7 +2238,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -2251,7 +2251,7 @@
                 "kind": "wall_jumper"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2265,7 +2265,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -2283,7 +2283,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2297,7 +2297,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -2320,7 +2320,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 5
+            "restBefore": 4
           }
         ]
       }
@@ -2383,7 +2383,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
       "mainline": {
-        "scoutHp": 102.5,
+        "scoutHp": 158.0,
         "scoutSpeed": 38.5
       }
     },
@@ -2445,7 +2445,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "防空对射局：【提灯纸鸢妖】悬空越过矮植，在【撑天竹】上叠种射手或用【驱邪香蒲】全屏追踪防空！",
       "mainline": {
-        "scoutHp": 103.57,
+        "scoutHp": 161.5,
         "scoutSpeed": 38.57,
         "waveCounts": [
           4,
@@ -2466,7 +2466,7 @@
               "imp"
             ],
             "fillAt": 1.5,
-            "gap": 3.5
+            "gap": 3.0
           },
           {
             "rows": [
@@ -2480,7 +2480,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -2493,7 +2493,7 @@
                 "kind": "bamboo_archer"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2507,7 +2507,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -2520,7 +2520,7 @@
                 "kind": "fly_ink"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2534,7 +2534,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -2557,7 +2557,7 @@
                 "kind": "bamboo_archer"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           }
         ]
       }
@@ -2621,7 +2621,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "镇关大妖王【青竹千钧王】降临！注意利用聚灵阵高攻速集火破除首领护体罡气。",
       "mainline": {
-        "scoutHp": 104.64,
+        "scoutHp": 165.0,
         "scoutSpeed": 38.64,
         "waveCounts": [
           4,
@@ -2643,7 +2643,7 @@
               "imp"
             ],
             "fillAt": 5.4,
-            "gap": 3.5,
+            "gap": 3.0,
             "spawns": [
               {
                 "delay": 3,
@@ -2651,7 +2651,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2665,7 +2665,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 2.5,
+            "gap": 2.15,
             "spawns": [
               {
                 "delay": 1,
@@ -2678,7 +2678,7 @@
                 "kind": "fly_ink"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2692,7 +2692,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -2710,7 +2710,7 @@
                 "kind": "fly_ink"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2724,7 +2724,7 @@
               "imp"
             ],
             "fillAt": 2.5,
-            "gap": 1.6,
+            "gap": 1.45,
             "spawns": [
               {
                 "delay": 1,
@@ -2747,7 +2747,7 @@
                 "kind": "door_shield"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           },
           {
             "rows": [
@@ -2804,7 +2804,7 @@
                 "kind": "imp"
               }
             ],
-            "restBefore": 6
+            "restBefore": 4
           }
         ]
       }
@@ -2867,7 +2867,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
       "mainline": {
-        "scoutHp": 105.71,
+        "scoutHp": 167.5,
         "scoutSpeed": 38.71
       }
     },
@@ -2929,7 +2929,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "防空对射局：【提灯纸鸢妖】悬空越过矮植，在【撑天竹】上叠种射手或用【驱邪香蒲】全屏追踪防空！",
       "mainline": {
-        "scoutHp": 106.79,
+        "scoutHp": 170.0,
         "scoutSpeed": 38.79
       }
     },
@@ -2992,7 +2992,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "五路立体攻势：把主力射手种在发光【✦聚灵阵】上享+32%攻速，配合【炎椒藤】引燃穿云火矢！",
       "mainline": {
-        "scoutHp": 107.86,
+        "scoutHp": 172.5,
         "scoutSpeed": 38.86
       }
     },
@@ -3054,7 +3054,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "破盾防跃局：【门板盾牌妖】正面木门挡平射箭，需【幽毒菇】穿透毒雾或【黄金玉米】抛投越盾，【撑天竹】死拦跃墙狸！",
       "mainline": {
-        "scoutHp": 108.93,
+        "scoutHp": 175.0,
         "scoutSpeed": 38.93
       }
     },
@@ -3117,7 +3117,7 @@
       "firstClearAccelerator": "accel_gold_hourglass",
       "description": "镇关大妖王【鬼面织网毒蛛】降临！注意利用聚灵阵高攻速集火破除首领护体罡气。",
       "mainline": {
-        "scoutHp": 110.0,
+        "scoutHp": 177.5,
         "scoutSpeed": 39.0
       }
     },
@@ -3182,7 +3182,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
       "mainline": {
-        "scoutHp": 111.25,
+        "scoutHp": 180.0,
         "scoutSpeed": 39.05
       }
     },
@@ -3247,7 +3247,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
       "mainline": {
-        "scoutHp": 112.5,
+        "scoutHp": 182.5,
         "scoutSpeed": 39.1
       }
     },
@@ -3312,7 +3312,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
       "mainline": {
-        "scoutHp": 113.75,
+        "scoutHp": 185.0,
         "scoutSpeed": 39.15
       }
     },
@@ -3377,7 +3377,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
       "mainline": {
-        "scoutHp": 115.0,
+        "scoutHp": 187.5,
         "scoutSpeed": 39.2
       }
     },
@@ -3442,7 +3442,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "水脉镇印战：【覆水玄甲龟王】掀起滔天水幕，备齐【聚水荷】与雷冰守卫迎战！",
       "mainline": {
-        "scoutHp": 116.25,
+        "scoutHp": 190.0,
         "scoutSpeed": 39.25
       }
     },
@@ -3507,7 +3507,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
       "mainline": {
-        "scoutHp": 117.5,
+        "scoutHp": 192.0,
         "scoutSpeed": 39.3
       }
     },
@@ -3572,7 +3572,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
       "mainline": {
-        "scoutHp": 118.75,
+        "scoutHp": 194.0,
         "scoutSpeed": 39.35
       }
     },
@@ -3637,7 +3637,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
       "mainline": {
-        "scoutHp": 120.0,
+        "scoutHp": 196.0,
         "scoutSpeed": 39.4
       }
     },
@@ -3702,7 +3702,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
       "mainline": {
-        "scoutHp": 121.25,
+        "scoutHp": 198.0,
         "scoutSpeed": 39.45
       }
     },
@@ -3767,7 +3767,7 @@
       "firstClearAccelerator": "accel_solar_talisman",
       "description": "水泽统领战：归墟先锋统领踏浪压阵！碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
       "mainline": {
-        "scoutHp": 122.5,
+        "scoutHp": 200.0,
         "scoutSpeed": 39.5
       }
     },
@@ -3832,7 +3832,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
       "mainline": {
-        "scoutHp": 123.75,
+        "scoutHp": 202.0,
         "scoutSpeed": 39.55
       }
     },
@@ -3897,7 +3897,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
       "mainline": {
-        "scoutHp": 125.0,
+        "scoutHp": 204.0,
         "scoutSpeed": 39.6
       }
     },
@@ -3962,7 +3962,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
       "mainline": {
-        "scoutHp": 126.25,
+        "scoutHp": 206.0,
         "scoutSpeed": 39.65
       }
     },
@@ -4027,7 +4027,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
       "mainline": {
-        "scoutHp": 127.5,
+        "scoutHp": 208.0,
         "scoutSpeed": 39.7
       }
     },
@@ -4092,7 +4092,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "水脉镇印战：【百目墨莲妖主】掀起滔天水幕，备齐【聚水荷】与雷冰守卫迎战！",
       "mainline": {
-        "scoutHp": 128.75,
+        "scoutHp": 210.0,
         "scoutSpeed": 39.75
       }
     },
@@ -4157,7 +4157,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
       "mainline": {
-        "scoutHp": 130.0,
+        "scoutHp": 212.0,
         "scoutSpeed": 39.8
       }
     },
@@ -4222,7 +4222,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "水路潜袭局：中路【潜泳海藻卫】水下潜行免疫平射箭！必带【聚水荷】承托水路，用【引雷草】导电或【黄金玉米】抛投轰击水下！",
       "mainline": {
-        "scoutHp": 131.25,
+        "scoutHp": 214.0,
         "scoutSpeed": 39.85
       }
     },
@@ -4287,7 +4287,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "两栖麻痹局：【珍珠水母】近身放电麻痹灵植，【剧毒跳蛙】跨水蛙跳！中路种【聚水荷+白玉莲藕】远程贯通截杀。",
       "mainline": {
-        "scoutHp": 132.5,
+        "scoutHp": 216.0,
         "scoutSpeed": 39.9
       }
     },
@@ -4352,7 +4352,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "碧水潮涌局：水路【引雷草】触发整道河渠导电连环雷，搭配【玄冰莲】全屏冰封轻松控场！",
       "mainline": {
-        "scoutHp": 133.75,
+        "scoutHp": 218.0,
         "scoutSpeed": 39.95
       }
     },
@@ -4417,7 +4417,7 @@
       "firstClearAccelerator": "accel_gold_hourglass",
       "description": "水脉镇印战：【沧浪龙舟青蛟】掀起滔天水幕，备齐【聚水荷】与雷冰守卫迎战！",
       "mainline": {
-        "scoutHp": 135.0,
+        "scoutHp": 220.0,
         "scoutSpeed": 40.0
       }
     },
@@ -4488,7 +4488,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
       "mainline": {
-        "scoutHp": 136.0,
+        "scoutHp": 222.0,
         "scoutSpeed": 40.05
       }
     },
@@ -4559,7 +4559,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
       "mainline": {
-        "scoutHp": 137.0,
+        "scoutHp": 224.0,
         "scoutSpeed": 40.1
       }
     },
@@ -4630,7 +4630,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
       "mainline": {
-        "scoutHp": 138.0,
+        "scoutHp": 226.0,
         "scoutSpeed": 40.15
       }
     },
@@ -4701,7 +4701,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
       "mainline": {
-        "scoutHp": 139.0,
+        "scoutHp": 228.0,
         "scoutSpeed": 40.2
       }
     },
@@ -4772,7 +4772,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "烈焰镇印战：【赤焰吞丹蛟王】携浓雾烈火降临，冰系守卫可对其造成巨额克制伤害！",
       "mainline": {
-        "scoutHp": 140.0,
+        "scoutHp": 230.0,
         "scoutSpeed": 40.25
       }
     },
@@ -4843,7 +4843,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
       "mainline": {
-        "scoutHp": 141.0,
+        "scoutHp": 231.75,
         "scoutSpeed": 40.3
       }
     },
@@ -4914,7 +4914,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
       "mainline": {
-        "scoutHp": 142.0,
+        "scoutHp": 233.5,
         "scoutSpeed": 40.35
       }
     },
@@ -4985,7 +4985,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
       "mainline": {
-        "scoutHp": 143.0,
+        "scoutHp": 235.25,
         "scoutSpeed": 40.4
       }
     },
@@ -5056,7 +5056,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
       "mainline": {
-        "scoutHp": 144.0,
+        "scoutHp": 237.0,
         "scoutSpeed": 40.45
       }
     },
@@ -5127,7 +5127,7 @@
       "firstClearAccelerator": "accel_solar_talisman",
       "description": "焦岩统领战：熔火先锋统领借夜雾奇袭！冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
       "mainline": {
-        "scoutHp": 145.0,
+        "scoutHp": 238.75,
         "scoutSpeed": 40.5
       }
     },
@@ -5198,7 +5198,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
       "mainline": {
-        "scoutHp": 146.0,
+        "scoutHp": 240.5,
         "scoutSpeed": 40.55
       }
     },
@@ -5269,7 +5269,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
       "mainline": {
-        "scoutHp": 147.0,
+        "scoutHp": 242.25,
         "scoutSpeed": 40.6
       }
     },
@@ -5340,7 +5340,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
       "mainline": {
-        "scoutHp": 148.0,
+        "scoutHp": 244.0,
         "scoutSpeed": 40.65
       }
     },
@@ -5411,7 +5411,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
       "mainline": {
-        "scoutHp": 149.0,
+        "scoutHp": 245.75,
         "scoutSpeed": 40.7
       }
     },
@@ -5482,7 +5482,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "烈焰镇印战：【百面走马灯妖】携浓雾烈火降临，冰系守卫可对其造成巨额克制伤害！",
       "mainline": {
-        "scoutHp": 150.0,
+        "scoutHp": 247.5,
         "scoutSpeed": 40.75
       }
     },
@@ -5553,7 +5553,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
       "mainline": {
-        "scoutHp": 151.0,
+        "scoutHp": 249.25,
         "scoutSpeed": 40.8
       }
     },
@@ -5624,7 +5624,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "焦岩巫火局：【赤火符师】远程掷符、【摇铃巫】加速群妖！必带【寒霜梅】群体冰缓熄火与【金丝南瓜】套壳护卫！",
       "mainline": {
-        "scoutHp": 152.0,
+        "scoutHp": 251.0,
         "scoutSpeed": 40.85
       }
     },
@@ -5695,7 +5695,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "夜雾自爆局：右侧3列浓雾遮眼，且【自爆火炭妖】贴脸炸阵！种【灯笼果/炎椒藤】驱雾，用【寒霜梅/霜露瓜】冰霜直接浇灭自爆引信！",
       "mainline": {
-        "scoutHp": 153.0,
+        "scoutHp": 252.75,
         "scoutSpeed": 40.9
       }
     },
@@ -5766,7 +5766,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "冲车遁地局：【推车狂猪】高速冲阵、【遁地土拨】偷袭第0列！前排铺【鹊桥星藤】一击扎爆木车，后排种【清明艾草】逼土拨现形！",
       "mainline": {
-        "scoutHp": 154.0,
+        "scoutHp": 254.5,
         "scoutSpeed": 40.95
       }
     },
@@ -5837,7 +5837,7 @@
       "firstClearAccelerator": "accel_gold_hourglass",
       "description": "烈焰镇印战：【赤炎贺岁年兽】携浓雾烈火降临，冰系守卫可对其造成巨额克制伤害！",
       "mainline": {
-        "scoutHp": 155.0,
+        "scoutHp": 256.25,
         "scoutSpeed": 41.0
       }
     },
@@ -5903,7 +5903,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
       "mainline": {
-        "scoutHp": 156.25,
+        "scoutHp": 258.0,
         "scoutSpeed": 41.05
       }
     },
@@ -5969,7 +5969,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
       "mainline": {
-        "scoutHp": 157.5,
+        "scoutHp": 259.75,
         "scoutSpeed": 41.1
       }
     },
@@ -6032,7 +6032,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
       "mainline": {
-        "scoutHp": 158.75,
+        "scoutHp": 261.5,
         "scoutSpeed": 41.15
       }
     },
@@ -6098,7 +6098,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
       "mainline": {
-        "scoutHp": 160.0,
+        "scoutHp": 263.25,
         "scoutSpeed": 41.2
       }
     },
@@ -6164,7 +6164,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "雷冰镇印战：【紫电狂雷狮王】镇守导电冰径，善用冰轨雷电增伤与爆竹红梅破甲决胜！",
       "mainline": {
-        "scoutHp": 161.25,
+        "scoutHp": 265.0,
         "scoutSpeed": 41.25
       }
     },
@@ -6230,7 +6230,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
       "mainline": {
-        "scoutHp": 162.5,
+        "scoutHp": 266.5,
         "scoutSpeed": 41.3
       }
     },
@@ -6293,7 +6293,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
       "mainline": {
-        "scoutHp": 163.75,
+        "scoutHp": 268.0,
         "scoutSpeed": 41.35
       }
     },
@@ -6359,7 +6359,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
       "mainline": {
-        "scoutHp": 165.0,
+        "scoutHp": 269.5,
         "scoutSpeed": 41.4
       }
     },
@@ -6425,7 +6425,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
       "mainline": {
-        "scoutHp": 166.25,
+        "scoutHp": 271.0,
         "scoutSpeed": 41.45
       }
     },
@@ -6491,7 +6491,7 @@
       "firstClearAccelerator": "accel_solar_talisman",
       "description": "玄冰统领战：重甲机巧统领踏冰轨突进！镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
       "mainline": {
-        "scoutHp": 167.5,
+        "scoutHp": 272.5,
         "scoutSpeed": 41.5
       }
     },
@@ -6554,7 +6554,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
       "mainline": {
-        "scoutHp": 168.75,
+        "scoutHp": 274.0,
         "scoutSpeed": 41.55
       }
     },
@@ -6620,7 +6620,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
       "mainline": {
-        "scoutHp": 170.0,
+        "scoutHp": 275.5,
         "scoutSpeed": 41.6
       }
     },
@@ -6686,7 +6686,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
       "mainline": {
-        "scoutHp": 171.25,
+        "scoutHp": 277.0,
         "scoutSpeed": 41.65
       }
     },
@@ -6752,7 +6752,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
       "mainline": {
-        "scoutHp": 172.5,
+        "scoutHp": 278.5,
         "scoutSpeed": 41.7
       }
     },
@@ -6815,7 +6815,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "雷冰镇印战：【广寒机甲玉兔】镇守导电冰径，善用冰轨雷电增伤与爆竹红梅破甲决胜！",
       "mainline": {
-        "scoutHp": 173.75,
+        "scoutHp": 280.0,
         "scoutSpeed": 41.75
       }
     },
@@ -6881,7 +6881,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
       "mainline": {
-        "scoutHp": 175.0,
+        "scoutHp": 281.5,
         "scoutSpeed": 41.8
       }
     },
@@ -6947,7 +6947,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "导电冰轨局：第2/4路为【玄冰导电径】，滑行车怪提速20%，但冰雷守卫享+25%增伤与额外雷电弹射！用冰控瘫痪【发条自爆兵】。",
       "mainline": {
-        "scoutHp": 176.25,
+        "scoutHp": 283.0,
         "scoutSpeed": 41.85
       }
     },
@@ -7013,7 +7013,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "机关重围局：投石车与遁地妖前后夹击！第1列产露花务必套【金丝南瓜】金钟罩，中场布【紫霄雷竹】导电清场！",
       "mainline": {
-        "scoutHp": 177.5,
+        "scoutHp": 284.5,
         "scoutSpeed": 41.9
       }
     },
@@ -7076,7 +7076,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "镜盾投石局：【寒玉镜盾卫】正面弹开平射箭，【投石机关车】远程砸后排！给后排套【金丝南瓜】，用【幽毒菇/投手/引雷草】破镜盾！",
       "mainline": {
-        "scoutHp": 178.75,
+        "scoutHp": 286.0,
         "scoutSpeed": 41.95
       }
     },
@@ -7142,7 +7142,7 @@
       "firstClearAccelerator": "accel_gold_hourglass",
       "description": "雷冰镇印战：【镇陵青铜巨神】镇守导电冰径，善用冰轨雷电增伤与爆竹红梅破甲决胜！",
       "mainline": {
-        "scoutHp": 180.0,
+        "scoutHp": 287.5,
         "scoutSpeed": 42.0
       }
     },
@@ -7214,7 +7214,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "双裂隙合围局：群妖自双裂隙涌出！后排套【金丝南瓜】防投石与飞天小鬼，留【玄冰莲+爆竹红梅】救场清屏！",
       "mainline": {
-        "scoutHp": 182.33,
+        "scoutHp": 289.0,
         "scoutSpeed": 42.07
       }
     },
@@ -7286,7 +7286,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "太虚星阵局：将主力【太虚星兰/天音松果】种在3座【★星阵格】激活共鸣（全星阵+25%攻速与回血护盾），严防【背篓子母妖】抛投小鬼与【虚空冥凤】！",
       "mainline": {
-        "scoutHp": 184.67,
+        "scoutHp": 290.5,
         "scoutSpeed": 42.13
       }
     },
@@ -7351,7 +7351,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "星骑破阵局：【星辉重骑】冲锋配【寒玉镜盾卫】护航！用【鹊桥星藤】断骑冲锋，星阵核心叠高台防空与穿透火力！",
       "mainline": {
-        "scoutHp": 187.0,
+        "scoutHp": 292.0,
         "scoutSpeed": 42.2
       }
     },
@@ -7426,7 +7426,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "双裂隙合围局：群妖自双裂隙涌出！后排套【金丝南瓜】防投石与飞天小鬼，留【玄冰莲+爆竹红梅】救场清屏！",
       "mainline": {
-        "scoutHp": 189.33,
+        "scoutHp": 293.5,
         "scoutSpeed": 42.27
       }
     },
@@ -7492,7 +7492,7 @@
       "firstClearAccelerator": "accel_spirit_spring",
       "description": "终局封魔战：【归墟深海龙王】撕裂太虚降临！激活三才星阵共鸣，集结绝品灵植死守青玉镇印！",
       "mainline": {
-        "scoutHp": 191.67,
+        "scoutHp": 295.0,
         "scoutSpeed": 42.33
       }
     },
@@ -7567,7 +7567,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "星骑破阵局：【星辉重骑】冲锋配【寒玉镜盾卫】护航！用【鹊桥星藤】断骑冲锋，星阵核心叠高台防空与穿透火力！",
       "mainline": {
-        "scoutHp": 194.0,
+        "scoutHp": 297.0,
         "scoutSpeed": 42.4
       }
     },
@@ -7642,7 +7642,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "双裂隙合围局：群妖自双裂隙涌出！后排套【金丝南瓜】防投石与飞天小鬼，留【玄冰莲+爆竹红梅】救场清屏！",
       "mainline": {
-        "scoutHp": 196.33,
+        "scoutHp": 299.0,
         "scoutSpeed": 42.47
       }
     },
@@ -7717,7 +7717,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "太虚星阵局：将主力【太虚星兰/天音松果】种在3座【★星阵格】激活共鸣（全星阵+25%攻速与回血护盾），严防【背篓子母妖】抛投小鬼与【虚空冥凤】！",
       "mainline": {
-        "scoutHp": 198.67,
+        "scoutHp": 301.0,
         "scoutSpeed": 42.53
       }
     },
@@ -7782,7 +7782,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "星骑破阵局：【星辉重骑】冲锋配【寒玉镜盾卫】护航！用【鹊桥星藤】断骑冲锋，星阵核心叠高台防空与穿透火力！",
       "mainline": {
-        "scoutHp": 201.0,
+        "scoutHp": 303.0,
         "scoutSpeed": 42.6
       }
     },
@@ -7858,7 +7858,7 @@
       "firstClearAccelerator": "accel_gold_hourglass",
       "description": "终局封魔战：【凛冬雪橇魔鹿】撕裂太虚降临！激活三才星阵共鸣，集结绝品灵植死守青玉镇印！",
       "mainline": {
-        "scoutHp": 203.33,
+        "scoutHp": 305.0,
         "scoutSpeed": 42.67
       }
     },
@@ -7933,7 +7933,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "太虚星阵局：将主力【太虚星兰/天音松果】种在3座【★星阵格】激活共鸣（全星阵+25%攻速与回血护盾），严防【背篓子母妖】抛投小鬼与【虚空冥凤】！",
       "mainline": {
-        "scoutHp": 205.67,
+        "scoutHp": 307.0,
         "scoutSpeed": 42.73
       }
     },
@@ -8008,7 +8008,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "星骑破阵局：【星辉重骑】冲锋配【寒玉镜盾卫】护航！用【鹊桥星藤】断骑冲锋，星阵核心叠高台防空与穿透火力！",
       "mainline": {
-        "scoutHp": 208.0,
+        "scoutHp": 309.0,
         "scoutSpeed": 42.8
       }
     },
@@ -8081,7 +8081,7 @@
       "firstClearAccelerator": "accel_wood_ash",
       "description": "终局封魔战：【紫微太虚星帝】撕裂太虚降临！激活三才星阵共鸣，集结绝品灵植死守青玉镇印！",
       "mainline": {
-        "scoutHp": 210.33,
+        "scoutHp": 311.0,
         "scoutSpeed": 42.87
       }
     },
@@ -8156,7 +8156,7 @@
       "firstClearAccelerator": "accel_spring_dew",
       "description": "太虚星阵局：将主力【太虚星兰/天音松果】种在3座【★星阵格】激活共鸣（全星阵+25%攻速与回血护盾），严防【背篓子母妖】抛投小鬼与【虚空冥凤】！",
       "mainline": {
-        "scoutHp": 212.67,
+        "scoutHp": 313.0,
         "scoutSpeed": 42.93
       }
     },
@@ -8229,7 +8229,7 @@
       "firstClearAccelerator": "accel_gold_hourglass",
       "description": "终局封魔战：【归墟裂隙魔尊】撕裂太虚降临！激活三才星阵共鸣，集结绝品灵植死守青玉镇印！",
       "mainline": {
-        "scoutHp": 215.0,
+        "scoutHp": 315.0,
         "scoutSpeed": 43.0
       }
     }

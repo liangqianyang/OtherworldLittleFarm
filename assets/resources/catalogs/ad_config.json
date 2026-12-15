@@ -10,8 +10,8 @@
       "enabled": true,
       "dailyLimit": 0,
       "runLimit": 1,
-      "adUnitId": "",
-      "rewardDesc": "原地满血满盾复活 + 2 秒无敌 + 清屏冲击波"
+      "adUnitId": "1082756",
+      "rewardDesc": "原地满血满盾复活 + 2 秒无敌 + 清除周围敌方弹幕"
     },
     {
       "id": "ad_defense_revive",
@@ -19,7 +19,7 @@
       "enabled": true,
       "dailyLimit": 0,
       "runLimit": 1,
-      "adUnitId": "",
+      "adUnitId": "1082763",
       "rewardDesc": "保留全盘已种灵植 + 震灭近身群妖 + 恢复65%结界耐久 + 赠150天罡灵露"
     },
     {
@@ -28,7 +28,7 @@
       "enabled": true,
       "dailyLimit": 3,
       "runLimit": 0,
-      "adUnitId": "",
+      "adUnitId": "1082773",
       "rewardDesc": "立即获赠 2 条碧玉小鱼，可用于防线摆放 3×3 范围鲜鱼香饵聚怪"
     },
     {
@@ -37,7 +37,7 @@
       "enabled": true,
       "dailyLimit": 3,
       "runLimit": 0,
-      "adUnitId": "",
+      "adUnitId": "1082767",
       "rewardDesc": "单块田立推 1 天，或单株凡/灵品瞬间成熟（打破单日施肥限制）"
     },
     {
@@ -46,7 +46,7 @@
       "enabled": true,
       "dailyLimit": 1,
       "runLimit": 0,
-      "adUnitId": "",
+      "adUnitId": "1082769",
       "rewardDesc": "立即补充 +30 主岛灵气并解除当日枯竭预警"
     },
     {
@@ -55,7 +55,7 @@
       "enabled": true,
       "dailyLimit": 3,
       "runLimit": 0,
-      "adUnitId": "",
+      "adUnitId": "1082765",
       "rewardDesc": "本场结算金币、玄铁与基础种子翻倍"
     },
     {
@@ -64,7 +64,7 @@
       "enabled": true,
       "dailyLimit": 2,
       "runLimit": 0,
-      "adUnitId": "",
+      "adUnitId": "1082771",
       "rewardDesc": "免费刷新游商货架，或塔防战前临时借用 1 株试用灵植"
     },
     {
@@ -73,7 +73,7 @@
       "enabled": true,
       "dailyLimit": 0,
       "runLimit": 1,
-      "adUnitId": "",
+      "adUnitId": "1082775",
       "rewardDesc": "重新抽取一组祭坛祝福"
     },
     {
@@ -82,7 +82,7 @@
       "enabled": true,
       "dailyLimit": 0,
       "runLimit": 1,
-      "adUnitId": "",
+      "adUnitId": "1082777",
       "rewardDesc": "恢复最多 4 点生命"
     }
   ]

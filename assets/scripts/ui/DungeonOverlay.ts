@@ -6954,11 +6954,11 @@ export class DungeonOverlay extends Component {
         bg.stroke();
 
         this._addLabel(box, '力竭倒地 · 灵契续命', 24, new Color(252, 228, 152, 255), 0, 102, true, 2);
-        this._addLabel(box, '观看激励广告（测试期 Mock 模拟）可原地满血满盾复活', 15, new Color(224, 242, 236, 255), 0, 48, false, 1.3);
-        this._addLabel(box, '复活附带：2 秒无敌 + 全屏清弹冲击波（每局限 1 次）', 14, new Color(168, 228, 212, 255), 0, 16, false, 1.2);
+        this._addLabel(box, '观看激励视频可原地满血满盾复活（编辑器预览使用模拟广告）', 15, new Color(224, 242, 236, 255), 0, 48, false, 1.3);
+        this._addLabel(box, '复活附带：2 秒无敌 + 清除周围敌方弹幕（每局限 1 次）', 14, new Color(168, 228, 212, 255), 0, 16, false, 1.2);
 
         this._makeButton(
-            box, 'BtnAdRevive', 0, -48, 320, 48, '激励广告(Mock) 原地满血复活',
+            box, 'BtnAdRevive', 0, -48, 320, 48, '观看激励视频 · 原地满血复活',
             new Color(34, 134, 98, 252), new Color(252, 224, 138, 255),
             () => {
                 void AdService.inst.showRewarded('ad_dungeon_revive').then((res) => {
@@ -6973,7 +6973,7 @@ export class DungeonOverlay extends Component {
                         this._clearEnemyBulletsInRadius(this._px, this._py, 1100);
                         this._ringBursts.push({ x: this._px, y: this._py, r: 20, maxR: 260, life: 0.5, maxLife: 0.5, color: new Color(120, 248, 204, 245) });
                         this._refreshHud();
-                        this._showBanner('✦ 灵契复活成功！2秒无敌并震散全屏弹幕！');
+                        this._showBanner('✦ 灵契复活成功！2秒无敌并清除周围敌方弹幕！');
                     }
                 });
             },

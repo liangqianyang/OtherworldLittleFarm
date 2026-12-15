@@ -3589,7 +3589,7 @@ export class DefenseOverlay extends Component {
             if (m.kind === 'bell_shaman') {
                 m.skillCd -= dt;
                 if (m.skillCd <= 0) {
-                    m.skillCd = 4.6;
+                    m.skillCd = 4.0;
                     m.biteAnim = 1;
                     this._fxCircles.push({ x: m.x, y: m.y + 12, r: 10, maxR: 135, color: new Color(246, 214, 96, 195), life: 0.36, maxLife: 0.36 });
                     for (const ally of this._monsters) {
@@ -3605,7 +3605,7 @@ export class DefenseOverlay extends Component {
             if (m.kind === 'elite') {
                 m.skillCd -= dt;
                 if (m.skillCd <= 0) {
-                    m.skillCd = 5.4;
+                    m.skillCd = 4.6;
                     m.biteAnim = 1;
                     m.shieldShellTimer = 1.6;
                     this._fxCircles.push({ x: m.x, y: m.y + 10, r: 12, maxR: 145, color: new Color(255, 196, 98, 205), life: 0.36, maxLife: 0.36 });
@@ -3657,7 +3657,7 @@ export class DefenseOverlay extends Component {
             if (m.kind === 'boss') {
                 m.skillCd -= dt;
                 if (m.skillCd <= 0) {
-                    m.skillCd = 6.2;
+                    m.skillCd = 5.2;
                     m.biteAnim = 1;
                     if (bossProfile.skillType === 'quake_slow') {
                         AudioManager.inst.playSfx('wpn_heavy');
@@ -3757,7 +3757,7 @@ export class DefenseOverlay extends Component {
                         m.rangedWindup = m.skillCd;
                     }
                     if (m.skillCd <= 0) {
-                        m.skillCd = m.kind === 'fire_taoist' ? 2.7 : 2.3;
+                        m.skillCd = m.kind === 'fire_taoist' ? 2.2 : 1.9;
                         m.rangedWindup = 0;
                         m.biteAnim = 1;
                         const vp = this._cellPos(frontVictim.gx, frontVictim.gy);
@@ -3792,7 +3792,7 @@ export class DefenseOverlay extends Component {
                         m.rangedWindup = m.skillCd;
                     }
                     if (m.skillCd <= 0) {
-                        m.skillCd = 3.6;
+                        m.skillCd = 3.0;
                         m.rangedWindup = 0;
                         m.biteAnim = 1;
                         AudioManager.inst.playSfx('wpn_cannon');
@@ -3872,7 +3872,8 @@ export class DefenseOverlay extends Component {
                     if (m.kind === 'pearl_jelly') {
                         blocker.stunnedTimer = Math.max(blocker.stunnedTimer, 0.95);
                     }
-                    m.biteCd = 0.88;
+                    // 阶梯式近战啃咬频率：前期 0.80s -> 中期 0.74s -> 中后期 0.68s（稳步增加前排受压感）
+                    m.biteCd = this._stageNum <= 10 ? 0.80 : this._stageNum <= 40 ? 0.74 : 0.68;
                     m.biteAnim = 1;
                 }
             } else {
@@ -5561,8 +5562,8 @@ export class DefenseOverlay extends Component {
             else if (m.burnTimer > 0) tint = new Color(255, 168, 112, 255);
             else if (m.slowTimer > 0) tint = new Color(162, 228, 255, 255);
 
-            const isBlockedBiting = m.biteCd < 0.78 && m.biteAnim <= 0.05 && m.jumpArcTimer <= 0 && !m.isMoving;
-            const meleeWindup = isBlockedBiting && m.biteCd <= 0.28 ? m.biteCd : 0;
+            const isBlockedBiting = m.biteCd < 0.64 && m.biteAnim <= 0.05 && m.jumpArcTimer <= 0 && !m.isMoving;
+            const meleeWindup = isBlockedBiting && m.biteCd <= 0.24 ? m.biteCd : 0;
             const rangedWindup = m.rangedWindup ?? 0;
             const windup = Math.max(meleeWindup, rangedWindup);
             const moving = !!m.isMoving && m.stunTimer <= 0 && windup <= 0;
@@ -5818,23 +5819,26 @@ export class DefenseOverlay extends Component {
             }
         }
 
-        // 右上角：「🔓 试炼全开」开关
+        // 右上角：「🔓 试炼全开」开关（仅开启 DBG 调试模式时展示，正式发布隐藏）
+        const isDbgMode = DefenseStageSystem.inst.isDebugModeAvailable();
         const debugOn = DefenseStageSystem.inst.isDebugUnlockAll();
-        const dbgBtn = this._makeArtBtn(
-            this._pickerContent,
-            debugOn ? '🔓 试炼全开:已启' : '🔒 试炼全开:关闭',
-            168,
-            56,
-            debugOn ? 'ui_btn_emerald' : 'ui_btn_bronze',
-            debugOn ? new Color(36, 128, 92, 248) : new Color(92, 72, 52, 245),
-            () => {
-                const enabled = DefenseStageSystem.inst.toggleDebugUnlockAll();
-                this._toast(enabled ? '已开启【试炼全开】：全部 27 种守卫可自由选配！' : '已恢复农场实际种植解锁规则');
-                this._pendingPickerRefresh = true;
-            },
-            13
-        );
-        dbgBtn.node.setPosition(510, 296, 0);
+        if (isDbgMode) {
+            const dbgBtn = this._makeArtBtn(
+                this._pickerContent,
+                debugOn ? '🔓 试炼全开:已启' : '🔒 试炼全开:关闭',
+                168,
+                56,
+                debugOn ? 'ui_btn_emerald' : 'ui_btn_bronze',
+                debugOn ? new Color(36, 128, 92, 248) : new Color(92, 72, 52, 245),
+                () => {
+                    const enabled = DefenseStageSystem.inst.toggleDebugUnlockAll();
+                    this._toast(enabled ? '已开启【试炼全开】：全部 27 种守卫可自由选配！' : '已恢复农场实际种植解锁规则');
+                    this._pendingPickerRefresh = true;
+                },
+                13
+            );
+            dbgBtn.node.setPosition(510, 296, 0);
+        }
 
         // 2. 关卡章节快捷切换条
         const chapRow = this._uiNode('ChapBar', this._pickerContent);
@@ -6217,7 +6221,11 @@ export class DefenseOverlay extends Component {
             this._battleMode === 'endless' ? new Color(36, 128, 92, 248) : new Color(68, 56, 86, 242),
             () => {
                 if (!endlessUnlocked) {
-                    this._toast('通关第 30 关（或开启「试炼全开」）即可解锁【归墟无尽阵】！');
+                    this._toast(
+                        isDbgMode
+                            ? '通关第 30 关（或开启「试炼全开」）即可解锁【归墟无尽阵】！'
+                            : '通关第 30 关即可解锁【归墟无尽阵】！'
+                    );
                     return;
                 }
                 this._battleMode = this._battleMode === 'endless' ? 'stage' : 'endless';
